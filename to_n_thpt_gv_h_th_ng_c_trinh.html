@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Toán THPT — GV Hồ Thị Ngọc Trinh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2347;--mon:#1d4ed8;--mon-soft:#dbeafe;--chu:#14213d;--phu:#52607a;
+  --vien:#d6dfec;--nen:#f1f5fb;--card:#ffffff;
+  --hoc:#0f766e;--luyen:#1d4ed8;--thi:#be123c;--chieu:#6d28d9;
+  --dung:#11694a;--sai:#b3261e;
+  --shadow:0 10px 30px -12px rgba(15,35,71,.16);
+  --shadow-sm:0 4px 14px -6px rgba(15,35,71,.12);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:400 1rem/1.62 "Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);background:var(--nen);min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,.so,.brand{font-family:Lexend,system-ui,sans-serif;line-height:1.28;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mon);outline-offset:2px}
+.khung{max-width:74rem;margin:auto;padding:0 1.25rem;width:100%}
+
+/* Header */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(15,35,71,.22)}
+header .khung{display:flex;gap:1rem;align-items:center;justify-content:space-between;min-height:3.85rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-size:1.15rem;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.brand-dot{width:2rem;height:2rem;border-radius:.55rem;background:linear-gradient(135deg,#38bdf8,#2563eb);display:grid;place-items:center;font-size:1rem;font-weight:800;color:#fff}
+.gv{font-size:.9rem;font-weight:600;color:#dbeafe;background:rgba(255,255,255,.1);padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+
+main{flex:1;padding-bottom:4rem}
+main:focus{outline:0}
+
+/* Hero Banner */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f2347 0%,#1d4ed8 55%,#2563eb 100%);color:#fff;padding:3rem 0 4.25rem}
+.hero-sym{position:absolute;font-family:Lexend,serif;font-weight:700;color:rgba(255,255,255,.075);pointer-events:none;user-select:none}
+.hero .khung{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem}
+.hero h1{font-size:clamp(2rem,4.6vw,3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.75rem}
+.hero p{max-width:46rem;font-size:1.08rem;color:#e0edff}
+.kpi-row{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.75rem}
+.kpi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:.85rem;padding:.7rem 1.15rem;display:flex;flex-direction:column}
+.kpi b{font-family:Lexend,sans-serif;font-size:1.25rem;font-weight:800;line-height:1.2}
+.kpi span{font-size:.82rem;color:#dbeafe}
+
+/* Grade Filter Cards */
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:-2.2rem;position:relative;z-index:5}
+.gcard{position:relative;background:#fff;border-radius:1rem;padding:1.15rem 1.25rem;box-shadow:var(--shadow);border:2px solid transparent;cursor:pointer;transition:transform .16s ease,border-color .16s ease}
+.gcard:hover,.gcard.active{transform:translateY(-2px);border-color:var(--mon)}
+.gcard-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.gcard h2{font-size:1.15rem;font-weight:800;color:var(--navy)}
+.gcard .cnt{font-size:.8rem;font-weight:700;color:var(--mon);background:var(--mon-soft);padding:.2rem .6rem;border-radius:999px;white-space:nowrap}
+.gcard p{font-size:.85rem;color:var(--phu);margin-top:.35rem}
+.gmenu{display:none;position:absolute;left:0;right:0;top:calc(100% + .35rem);background:#fff;border:1px solid var(--vien);border-radius:.85rem;box-shadow:var(--shadow);padding:.45rem;z-index:15}
+.gcard:hover .gmenu,.gcard:focus-within .gmenu{display:grid;gap:.2rem}
+.gmenu button{border:0;background:transparent;text-align:left;padding:.45rem .7rem;border-radius:.5rem;font-size:.9rem;font-weight:600;color:var(--chu);cursor:pointer}
+.gmenu button:hover,.gmenu button.on{background:var(--mon-soft);color:var(--mon)}
+
+/* Card Grid */
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin:2.5rem 0 1.1rem}
+.sec-head h2{font-size:1.25rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--navy)}
+.sec-head span{font-size:.9rem;color:var(--phu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1.25rem}
+.card{background:#fff;border-radius:1.05rem;overflow:hidden;border:1px solid var(--vien);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cover{position:relative;padding:1.35rem 1.25rem;color:#fff;overflow:hidden;min-height:8.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.cover-sym{position:absolute;right:-.2rem;bottom:-.55rem;font-family:Lexend,serif;font-size:4.2rem;font-weight:800;color:rgba(255,255,255,.16);pointer-events:none;line-height:1}
+.cover .chip{align-self:flex-start;font-size:.76rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;background:rgba(255,255,255,.22);padding:.22rem .65rem;border-radius:999px}
+.cover .big{font-family:Lexend,sans-serif;font-size:1.45rem;font-weight:800;line-height:1.15;position:relative;z-index:1}
+.card-body{padding:1.15rem 1.2rem 1.2rem;display:flex;flex-direction:column;flex:1;gap:.55rem}
+.card-title{font-family:Lexend,sans-serif;font-size:1.05rem;font-weight:800;text-transform:uppercase;color:var(--navy);line-height:1.35}
+.card-meta{font-size:.88rem;color:var(--phu)}
+.card-src{font-size:.82rem;color:#64748b;font-style:italic;margin-bottom:.35rem}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:auto}
+.act{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.52rem .65rem;border-radius:.6rem;font-size:.86rem;font-weight:700;text-decoration:none;color:#fff;transition:filter .14s ease}
+.act:hover{filter:brightness(.92)}
+.act.hoc{background:var(--hoc)}.act.luyen{background:var(--luyen)}.act.thi{background:var(--thi)}.act.chieu{background:var(--chieu)}
+.empty{background:#fff;border:1px dashed var(--vien);border-radius:1rem;padding:2.25rem;text-align:center;color:var(--phu)}
+
+/* Inner View Banner */
+.dau{background:linear-gradient(135deg,#0f2347 0%,var(--mon) 100%);color:#fff;padding:1.5rem 0 0;margin-bottom:2rem}
+.back{display:inline-flex;align-items:center;gap:.35rem;color:#dbeafe;text-decoration:none;font-size:.9rem;font-weight:600;margin-bottom:.75rem}
+.back:hover{color:#fff;text-decoration:underline}
+.dau h1{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800}
+.dau .sub{font-size:.92rem;color:#dbeafe;margin-top:.2rem}
+.tab{display:flex;gap:.35rem;margin-top:1.25rem;overflow-x:auto}
+.tab a{color:#e0edff;text-decoration:none;padding:.7rem 1.15rem;border-radius:.65rem .65rem 0 0;font-weight:700;font-size:.92rem;white-space:nowrap;border-bottom:3px solid transparent}
+.tab a:hover{background:rgba(255,255,255,.12);color:#fff}
+.tab a[aria-current]{background:var(--nen);color:var(--navy)}
+
+/* Content Paper */
+.paper{background:#fff;border:1px solid var(--vien);border-radius:1rem;padding:1.75rem;box-shadow:var(--shadow-sm)}
+.bai{max-width:48rem;display:grid;gap:1.5rem}
+.bai section h2{font-size:1.3rem;color:var(--navy);margin-bottom:.7rem}
+.bai p,.bai ul{margin-bottom:.8rem}.bai ul{padding-left:1.3rem}
+.ct{background:var(--nen);padding:1rem;border-radius:.65rem;overflow-x:auto;text-align:center;margin:.7rem 0;border:1px solid var(--vien)}
+.vd{border:1px solid var(--vien);border-left:4px solid var(--hoc);border-radius:.65rem;padding:1rem 1.15rem;margin:.7rem 0;background:#fbfdff}
+.vd summary{cursor:pointer;font-weight:700;color:var(--hoc);margin-top:.45rem}
+.luuy{background:#fff7e0;border:1px solid #f5d88b;border-radius:.65rem;padding:.95rem 1.15rem;margin:.7rem 0}
+.cuon{overflow-x:auto;margin:.7rem 0}table{border-collapse:collapse;width:100%;font-size:.96rem}
+th,td{border:1px solid var(--vien);padding:.6rem .8rem;text-align:left}th{background:var(--nen);font-family:Lexend,sans-serif;font-weight:700;color:var(--navy)}
+figure{margin:.8rem 0}figure svg,.cau>svg{display:block;max-width:100%;height:auto;margin:auto}figcaption{text-align:center;color:var(--phu);font-size:.9rem;margin-top:.4rem}
+
+/* Buttons & Practice/Exam */
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.85rem;padding:.45rem 1.2rem;border-radius:.6rem;border:2px solid var(--mon);background:var(--mon);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.nut.nhat{background:#fff;color:var(--mon)}.nut:disabled{opacity:.48;cursor:not-allowed}
+.nut:not(:disabled):hover{filter:brightness(.93)}
+.lam{display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:1.5rem;align-items:start}
+.lam.don{grid-template-columns:minmax(0,50rem)}
+.phan{margin:1.5rem 0 .6rem;color:var(--navy);font-size:1.25rem}.phan:first-child{margin-top:0}
+.cau{border:1px solid var(--vien);border-radius:.9rem;background:#fff;padding:1.25rem 1.35rem;margin-bottom:1rem;min-width:0;scroll-margin-top:5rem;box-shadow:var(--shadow-sm)}
+.cau legend{float:left;width:100%;margin-bottom:.85rem;font-size:1.02rem}.cau legend+*{clear:both}
+.cau legend b{font-family:Lexend,sans-serif;color:var(--mon);margin-right:.45rem}
+.de,.gt p{white-space:pre-line}
+.pa{display:grid;grid-template-columns:2.15rem minmax(0,1fr);gap:.75rem;align-items:center;padding:.5rem .6rem;border-radius:.6rem;cursor:pointer;margin-bottom:.25rem;border:1px solid transparent}
+.pa:hover{background:var(--nen);border-color:var(--vien)}
+.pa input,.ds input{position:absolute;opacity:0;width:1px;height:1px}
+.o{display:grid;place-items:center;width:2.15rem;height:2.15rem;border:2px solid #7c879d;border-radius:50%;font:700 .9rem Lexend,sans-serif;background:#fff}
+input:checked+.o{background:var(--navy);border-color:var(--navy);color:#fff}
+input:focus-visible+.o{outline:3px solid var(--mon);outline-offset:2px}
+.o.dung{border-color:var(--dung)!important;box-shadow:0 0 0 3px #11694a40}
+input:checked+.o.dung{background:var(--dung)}input:checked+.o.sai{background:var(--sai);border-color:var(--sai)}
+.ds{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.5rem .65rem;align-items:center;padding:.6rem .25rem;border-top:1px dashed var(--vien)}
+.ds label{cursor:pointer}
+.tln{width:min(15rem,100%);min-height:2.85rem;padding:.45rem .85rem;border:2px solid #7c879d;border-radius:.6rem}
+.gt{margin-top:.85rem;padding:.9rem 1.1rem;border-radius:.65rem;background:var(--nen);border-left:4px solid var(--mon)}.gt b.d{color:var(--dung)}.gt b.s{color:var(--sai)}
+.cau .nut{margin-top:.85rem}
+.phieu{position:sticky;top:4.85rem;background:#fff;border:2px solid var(--mon);border-radius:.9rem;padding:1.1rem;box-shadow:var(--shadow-sm)}
+.gio{font:800 2.05rem Lexend,sans-serif;font-variant-numeric:tabular-nums;color:var(--navy)}.gio.gap{color:var(--sai)}
+.luoi{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.85rem 0 1rem}
+.luoi a{display:grid;place-items:center;aspect-ratio:1;border:2px solid #94a3b8;border-radius:50%;text-decoration:none;color:var(--chu);font:700 .84rem Lexend,sans-serif}
+.luoi a.co{background:var(--navy);border-color:var(--navy);color:#fff}
+.phieu .nut{width:100%}
+
+/* Score & Review */
+.diem{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:baseline;margin:.5rem 0 1rem}
+.diem .so{font-size:4.2rem;font-weight:800;color:var(--mon);line-height:1.05}
+.thanh{display:grid;grid-template-columns:minmax(0,1fr) 4.5rem;gap:.2rem 1rem;margin:.85rem 0}
+.thanh i{grid-column:1/-1;height:.65rem;background:var(--vien);border-radius:999px;overflow:hidden}
+.thanh i::after{content:"";display:block;height:100%;width:var(--p);background:var(--mon)}
+.thanh span+span{text-align:right;font-weight:700}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin:1.75rem 0}
+.bao{background:#fdeceb;color:#7d1a14;padding:.9rem 1.1rem;border-radius:.65rem;margin:1rem 0}
+
+/* Projection Mode (Trình chiếu) */
+.slide-wrap{display:grid;gap:1rem}
+.slide-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;background:#fff;border:1px solid var(--vien);border-radius:.85rem;padding:.75rem 1rem;box-shadow:var(--shadow-sm)}
+.slide-modes{display:flex;gap:.4rem;flex-wrap:wrap}
+.slide-modes button{border:1px solid var(--vien);background:var(--nen);padding:.4rem .85rem;border-radius:.5rem;font-weight:700;font-size:.88rem;cursor:pointer}
+.slide-modes button.on{background:var(--chieu);border-color:var(--chieu);color:#fff}
+.slide-count{font-family:Lexend,sans-serif;font-weight:800;font-size:1.05rem;color:var(--chieu)}
+.slide-stage{background:#fff;border:2px solid var(--vien);border-radius:1.15rem;padding:2.2rem 2.4rem;box-shadow:var(--shadow);min-height:24rem;display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(1.18rem,2vw,1.5rem);line-height:1.58}
+.slide-q-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+.pill{font-size:.78rem;font-weight:700;padding:.24rem .65rem;border-radius:999px;background:var(--mon-soft);color:var(--mon)}
+.pill.lv{background:#ede9fe;color:var(--chieu)}
+.slide-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.85rem;margin-top:1.35rem}
+.slide-opt{border:2px solid var(--vien);border-radius:.8rem;padding:.85rem 1.05rem;display:flex;gap:.75rem;align-items:center;background:#f8fafc}
+.slide-opt .k{width:2.3rem;height:2.3rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:Lexend,sans-serif;font-weight:800;flex-shrink:0}
+.slide-opt.right{border-color:var(--dung);background:#ecfdf5}.slide-opt.right .k{background:var(--dung)}
+.slide-ds{display:grid;gap:.65rem;margin-top:1.25rem}
+.slide-ds-row{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.7rem 1rem;border-radius:.7rem;border:1px solid var(--vien);background:#f8fafc}
+.slide-ds-row .tag{font-family:Lexend,sans-serif;font-weight:800;font-size:.9rem;padding:.2rem .65rem;border-radius:999px;white-space:nowrap}
+.tag.d{background:#dcfce7;color:var(--dung)}.tag.s{background:#fee2e2;color:var(--sai)}
+.slide-ans{margin-top:1.5rem;padding:1.1rem 1.3rem;border-radius:.85rem;background:#ecfdf5;border:2px solid var(--dung);font-size:.95em}
+.slide-ans b{color:var(--dung)}
+.slide-nav{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center;margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid var(--vien)}
+.slide-hint{font-size:.82rem;color:var(--phu);text-align:center}
+
+footer{background:var(--navy);color:#cbd5e1;padding:1.4rem 0;font-size:.88rem;margin-top:auto}
+footer .khung{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;align-items:center}
+
+@media(max-width:860px){
+  .grades{grid-template-columns:1fr;margin-top:-1.75rem}
+  .gcard:hover .gmenu{display:none}
+  .gcard.open .gmenu{display:grid;position:static;margin-top:.65rem;box-shadow:none}
+  .lam,.hai{grid-template-columns:minmax(0,1fr);gap:1.15rem}
+  .phieu{order:-1;top:3.85rem;z-index:10;display:grid;grid-template-columns:1fr auto;align-items:center;padding:.6rem .9rem}
+  .phieu .luoi{display:none}.phieu .nut{width:auto}.gio{font-size:1.5rem}
+  .slide-stage{padding:1.35rem 1.2rem;min-height:18rem}
+}
+@media print{header,.tab,.nut,.back,footer{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="khung">
+    <a class="brand" href="#/"><span class="brand-dot">∑</span><span>Toán THPT</span></a>
+    <span class="gv" id="tacgia"></span>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer><div class="khung"><span id="chan"></span></div></footer>
+<script type="application/json" id="dulieu">{"tenTrang": "Toán THPT", "gioiThieu": "Hệ thống bài giảng, luyện tập trắc nghiệm, kiểm tra tính giờ và trình chiếu trên lớp theo chương trình GDPT 2018.", "tacGia": "GV Hồ Thị Ngọc Trinh", "bai": [{"ma": "toan-10-vecto", "mon": "Toán", "lop": "10", "ten": "Chương IV: Vectơ", "muc": [{"tieuDe": "1. Khái niệm vectơ", "khoi": [{"loai": "doan", "noiDung": "Vectơ là một đoạn thẳng có hướng. Vectơ có điểm đầu \\(A\\) và điểm cuối \\(B\\) được kí hiệu là \\(\\overrightarrow{AB}\\), có độ dài \\(|\\overrightarrow{AB}| = AB\\)."}, {"loai": "y", "cacY": ["Hai vectơ cùng phương nếu giá của chúng song song hoặc trùng nhau.", "Hai vectơ bằng nhau khi và chỉ khi chúng cùng hướng và cùng độ dài.", "Vectơ-không \\(\\vec{0}\\) có độ dài bằng \\(0\\) và cùng hướng với mọi vectơ."]}, {"loai": "luuy", "noiDung": "Hai vectơ cùng phương có thể cùng hướng hoặc ngược hướng."}]}, {"tieuDe": "2. Tổng, hiệu và tích với một số", "khoi": [{"loai": "congthuc", "noiDung": "\\[\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC} \\qquad \\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}\\]"}, {"loai": "hinh", "svg": "\u003csvg viewBox=\"0 0 360 180\" width=\"360\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1f4fbf\"/>\u003c/marker>\u003cmarker id=\"arr2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#b3261e\"/>\u003c/marker>\u003c/defs>\u003crect width=\"360\" height=\"180\" fill=\"#f8fafc\" rx=\"8\"/>\u003cline x1=\"210\" y1=\"140\" x2=\"290\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\u003cline x1=\"130\" y1=\"50\" x2=\"290\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\u003cline x1=\"50\" y1=\"140\" x2=\"206\" y2=\"140\" stroke=\"#1f4fbf\" stroke-width=\"2.5\" marker-end=\"url(#arr)\"/>\u003cline x1=\"50\" y1=\"140\" x2=\"127\" y2=\"53\" stroke=\"#1f4fbf\" stroke-width=\"2.5\" marker-end=\"url(#arr)\"/>\u003cline x1=\"50\" y1=\"140\" x2=\"286\" y2=\"52\" stroke=\"#b3261e\" stroke-width=\"2.8\" marker-end=\"url(#arr2)\"/>\u003ccircle cx=\"50\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"210\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"130\" cy=\"50\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"290\" cy=\"50\" r=\"3.5\" fill=\"#172033\"/>\u003ctext x=\"36\" y=\"156\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">A\u003c/text>\u003ctext x=\"210\" y=\"160\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">B\u003c/text>\u003ctext x=\"115\" y=\"42\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">D\u003c/text>\u003ctext x=\"296\" y=\"46\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">C\u003c/text>\u003ctext x=\"120\" y=\"158\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" fill=\"#1f4fbf\">a\u003c/text>\u003ctext x=\"72\" y=\"90\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" fill=\"#1f4fbf\">b\u003c/text>\u003ctext x=\"175\" y=\"88\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#b3261e\">a + b\u003c/text>\u003c/svg>", "moTa": "Quy tắc hình bình hành: \\(\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}\\)."}, {"loai": "y", "cacY": ["Trung điểm \\(I\\) của đoạn \\(AB\\): \\(\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}\\).", "Trọng tâm \\(G\\) của tam giác \\(ABC\\): \\(\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}\\)."]}, {"loai": "vidu", "noiDung": "Cho hình bình hành \\(ABCD\\). Rút gọn \\(\\overrightarrow{AB} + \\overrightarrow{AD} - \\overrightarrow{AC}\\).", "loiGiai": "Theo quy tắc hình bình hành, \\(\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}\\).\nDo đó \\(\\overrightarrow{AB} + \\overrightarrow{AD} - \\overrightarrow{AC} = \\overrightarrow{AC} - \\overrightarrow{AC} = \\vec{0}\\)."}]}, {"tieuDe": "3. Tọa độ của vectơ", "khoi": [{"loai": "bang", "dau": ["Đại lượng", "Công thức"], "hang": [["\\(\\overrightarrow{AB}\\) với \\(A(x_A;y_A), B(x_B;y_B)\\)", "\\((x_B - x_A;\\, y_B - y_A)\\)"], ["Độ dài \\(\\vec{u} = (x; y)\\)", "\\(|\\vec{u}| = \\sqrt{x^2 + y^2}\\)"], ["Trung điểm \\(I\\) của \\(AB\\)", "\\(\\left(\\dfrac{x_A+x_B}{2};\\, \\dfrac{y_A+y_B}{2}\\right)\\)"], ["Trọng tâm \\(G\\) của \\(\\triangle ABC\\)", "\\(\\left(\\dfrac{x_A+x_B+x_C}{3};\\, \\dfrac{y_A+y_B+y_C}{3}\\right)\\)"]]}]}, {"tieuDe": "4. Tích vô hướng của hai vectơ", "khoi": [{"loai": "congthuc", "noiDung": "\\[\\vec{u} \\cdot \\vec{v} = |\\vec{u}|\\,|\\vec{v}|\\,\\cos(\\vec{u}, \\vec{v}) = x_1x_2 + y_1y_2\\]"}, {"loai": "luuy", "noiDung": "Hai vectơ \\(\\vec{u}, \\vec{v}\\) vuông góc khi và chỉ khi \\(\\vec{u} \\cdot \\vec{v} = 0\\)."}, {"loai": "vidu", "noiDung": "Tính tích vô hướng của \\(\\vec{u} = (3; -2)\\) và \\(\\vec{v} = (4; 6)\\).", "loiGiai": "\\(\\vec{u} \\cdot \\vec{v} = 3 \\cdot 4 + (-2) \\cdot 6 = 12 - 12 = 0\\), nên hai vectơ vuông góc."}]}], "luyenTap": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "de": "Khẳng định nào sau đây đúng về hai vectơ bằng nhau?", "pa": ["Cùng hướng và cùng độ dài", "Cùng phương và khác độ dài", "Cùng độ dài và ngược hướng", "Chỉ cần có giá song song"], "dung": 0, "giaiThich": "Theo định nghĩa, hai vectơ bằng nhau khi và chỉ khi chúng cùng hướng và cùng độ dài.", "id": "L1", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "de": "Vectơ nào sau đây cùng hướng với mọi vectơ?", "pa": ["Vectơ đơn vị", "Vectơ-không", "Vectơ đối của vectơ đơn vị", "Không có vectơ nào"], "dung": 1, "giaiThich": "Theo quy ước, vectơ-không \\(\\vec{0}\\) cùng phương, cùng hướng với mọi vectơ.", "id": "L2", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tổng, hiệu và tích với số", "de": "Với ba điểm \\(A, B, C\\) bất kì, đẳng thức nào sau đây đúng?", "pa": ["\\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CA}\\)", "\\(\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{BC}\\)", "\\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}\\)", "\\(\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}\\)"], "dung": 2, "giaiThich": "Theo quy tắc ba điểm, \\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}\\).", "id": "L3", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tổng, hiệu và tích với số", "de": "Cho hình bình hành \\(ABCD\\). Vectơ nào bằng vectơ \\(\\overrightarrow{AB} + \\overrightarrow{AD}\\)?", "pa": ["\\(\\overrightarrow{BD}\\)", "\\(\\overrightarrow{DB}\\)", "\\(\\overrightarrow{CA}\\)", "\\(\\overrightarrow{AC}\\)"], "dung": 3, "giaiThich": "Theo quy tắc hình bình hành, \\(\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}\\).", "id": "L4", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "de": "Trong mặt phẳng tọa độ \\(Oxy\\), cho \\(A(1; 2)\\) và \\(B(4; 6)\\). Độ dài vectơ \\(\\overrightarrow{AB}\\) là", "pa": ["\\(5\\)", "\\(4\\)", "\\(3\\)", "\\(7\\)"], "dung": 0, "giaiThich": "\\(\\overrightarrow{AB} = (4-1; 6-2) = (3; 4)\\), nên \\(|\\overrightarrow{AB}| = \\sqrt{3^2+4^2} = 5\\).", "id": "L5", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "de": "Cho \\(\\vec{u} = (2; -1)\\) và \\(\\vec{v} = (1; 3)\\). Tọa độ của vectơ \\(2\\vec{u} - \\vec{v}\\) là", "pa": ["\\((5; 1)\\)", "\\((3; -5)\\)", "\\((3; 1)\\)", "\\((1; -4)\\)"], "dung": 1, "giaiThich": "\\(2\\vec{u} = (4; -2)\\), suy ra \\(2\\vec{u} - \\vec{v} = (4-1; -2-3) = (3; -5)\\).", "id": "L6", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tích vô hướng", "de": "Cho \\(\\vec{u} = (3; -2)\\) và \\(\\vec{v} = (4; 6)\\). Tích vô hướng \\(\\vec{u} \\cdot \\vec{v}\\) bằng", "pa": ["\\(24\\)", "\\(-24\\)", "\\(0\\)", "\\(12\\)"], "dung": 2, "giaiThich": "\\(\\vec{u} \\cdot \\vec{v} = 3\\cdot 4 + (-2)\\cdot 6 = 12 - 12 = 0\\).", "id": "L7", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tích vô hướng", "de": "Cho \\(|\\vec{a}| = 3\\), \\(|\\vec{b}| = 4\\) và góc \\((\\vec{a}, \\vec{b}) = 60^\\circ\\). Giá trị \\(\\vec{a} \\cdot \\vec{b}\\) là", "pa": ["\\(12\\)", "\\(6\\sqrt{3}\\)", "\\(-6\\)", "\\(6\\)"], "dung": 3, "giaiThich": "\\(\\vec{a} \\cdot \\vec{b} = 3 \\cdot 4 \\cdot \\cos 60^\\circ = 12 \\cdot \\dfrac{1}{2} = 6\\).", "id": "L8", "diem": 0.25}, {"loai": "tln", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "de": "Cho tam giác \\(ABC\\) với \\(A(1; 1), B(5; 1), C(3; 4)\\). Tung độ trọng tâm \\(G\\) của tam giác bằng bao nhiêu?", "dapAn": ["2"], "giaiThich": "\\(y_G = \\dfrac{1+1+4}{3} = 2\\).", "id": "L9", "diem": 0.25}, {"loai": "tln", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "de": "Tìm số thực \\(m\\) để hai vectơ \\(\\vec{u} = (1; 2)\\) và \\(\\vec{v} = (m; -3)\\) vuông góc với nhau.", "dapAn": ["6"], "giaiThich": "\\(\\vec{u} \\perp \\vec{v} \\Leftrightarrow 1\\cdot m + 2\\cdot(-3) = 0 \\Leftrightarrow m = 6\\).", "id": "L10", "diem": 0.25}], "kiemTra": {"phut": 15, "cham": "trang", "cauHoi": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "diem": 0.25, "de": "Cho lục giác đều \\(ABCDEF\\) tâm \\(O\\). Số vectơ khác \\(\\vec{0}\\) cùng phương với \\(\\overrightarrow{OA}\\) có điểm đầu và điểm cuối là các đỉnh của lục giác là", "pa": ["\\(2\\)", "\\(3\\)", "\\(4\\)", "\\(6\\)"], "dung": 3, "giaiThich": "Các cặp điểm tạo vectơ cùng phương với \\(\\overrightarrow{OA}\\) là \\(A, D\\); \\(B, C\\); \\(E, F\\). Mỗi cặp có 2 vectơ ngược hướng, tổng cộng 6 vectơ.", "id": "K1"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "diem": 0.25, "de": "Hai vectơ \\(\\vec{a}\\) và \\(\\vec{b}\\) được gọi là đối nhau nếu chúng", "pa": ["Cùng hướng và cùng độ dài", "Ngược hướng và cùng độ dài", "Cùng phương và khác độ dài", "Vuông góc với nhau"], "dung": 1, "giaiThich": "Hai vectơ đối nhau khi chúng ngược hướng và có cùng độ dài.", "id": "K2"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.25, "de": "Với bốn điểm bất kì \\(M, N, P, Q\\), tổng \\(\\overrightarrow{MN} + \\overrightarrow{NP} + \\overrightarrow{PQ}\\) bằng", "pa": ["\\(\\overrightarrow{MQ}\\)", "\\(\\overrightarrow{QM}\\)", "\\(\\overrightarrow{MP}\\)", "\\(\\vec{0}\\)"], "dung": 0, "giaiThich": "Áp dụng quy tắc ba điểm liên tiếp: \\((\\overrightarrow{MN} + \\overrightarrow{NP}) + \\overrightarrow{PQ} = \\overrightarrow{MP} + \\overrightarrow{PQ} = \\overrightarrow{MQ}\\).", "id": "K3"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.25, "de": "Nếu \\(I\\) là trung điểm của đoạn thẳng \\(AB\\) thì với điểm \\(M\\) bất kì ta có", "pa": ["\\(\\overrightarrow{MA} + \\overrightarrow{MB} = \\overrightarrow{MI}\\)", "\\(\\overrightarrow{MA} - \\overrightarrow{MB} = 2\\overrightarrow{MI}\\)", "\\(\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}\\)", "\\(\\overrightarrow{MA} + \\overrightarrow{MB} = \\vec{0}\\)"], "dung": 2, "giaiThich": "Theo tính chất trung điểm, \\(\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}\\).", "id": "K4"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Trung điểm \\(I\\) của đoạn thẳng \\(AB\\) với \\(A(-2; 3)\\) và \\(B(4; -5)\\) có tọa độ là", "pa": ["\\((1; -1)\\)", "\\((3; -4)\\)", "\\((2; -2)\\)", "\\((-3; 4)\\)"], "dung": 0, "giaiThich": "\\(I\\left(\\dfrac{-2+4}{2}; \\dfrac{3+(-5)}{2}\\right) = (1; -1)\\).", "id": "K5"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Cho \\(\\vec{a} = (1; -2)\\) và \\(\\vec{b} = (3; 4)\\). Độ dài của vectơ \\(\\vec{a} + \\vec{b}\\) là", "pa": ["\\(20\\)", "\\(\\sqrt{10}\\)", "\\(6\\)", "\\(2\\sqrt{5}\\)"], "dung": 3, "giaiThich": "\\(\\vec{a} + \\vec{b} = (4; 2)\\), nên \\(|\\vec{a} + \\vec{b}| = \\sqrt{4^2 + 2^2} = \\sqrt{20} = 2\\sqrt{5}\\).", "id": "K6"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Tìm \\(m\\) để hai vectơ \\(\\vec{a} = (-1; 2)\\) và \\(\\vec{b} = (4; m)\\) cùng phương.", "pa": ["\\(m = 8\\)", "\\(m = -8\\)", "\\(m = 2\\)", "\\(m = -2\\)"], "dung": 1, "giaiThich": "Hai vectơ cùng phương khi \\((-1)\\cdot m - 2\\cdot 4 = 0 \\Leftrightarrow m = -8\\).", "id": "K7"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tích vô hướng", "diem": 0.25, "de": "Cho \\(\\vec{u} = (1; 3)\\) và \\(\\vec{v} = (2; -1)\\). Giá trị của \\(\\vec{u} \\cdot \\vec{v}\\) là", "pa": ["\\(5\\)", "\\(1\\)", "\\(-1\\)", "\\(-5\\)"], "dung": 2, "giaiThich": "\\(\\vec{u} \\cdot \\vec{v} = 1\\cdot 2 + 3\\cdot(-1) = -1\\).", "id": "K8"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tích vô hướng", "diem": 0.25, "de": "Cho \\(|\\vec{a}| = 2\\), \\(|\\vec{b}| = 5\\) và \\(\\cos(\\vec{a}, \\vec{b}) = \\dfrac{1}{2}\\). Giá trị của \\(|\\vec{a} + \\vec{b}|^2\\) là", "pa": ["\\(29\\)", "\\(49\\)", "\\(19\\)", "\\(39\\)"], "dung": 3, "giaiThich": "\\(|\\vec{a}+\\vec{b}|^2 = |\\vec{a}|^2 + |\\vec{b}|^2 + 2\\vec{a}\\cdot\\vec{b} = 4 + 25 + 2\\cdot 2\\cdot 5\\cdot\\dfrac{1}{2} = 39\\).", "id": "K9"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "diem": 0.25, "de": "Trong mặt phẳng \\(Oxy\\), cho tam giác \\(ABC\\) với \\(A(0; 0), B(3; 4), C(6; 0)\\). Giá trị \\(\\cos A\\) bằng", "pa": ["\\(\\dfrac{3}{5}\\)", "\\(\\dfrac{4}{5}\\)", "\\(\\dfrac{1}{2}\\)", "\\(0\\)"], "dung": 0, "giaiThich": "\\(\\overrightarrow{AB} = (3; 4)\\), \\(\\overrightarrow{AC} = (6; 0)\\). Ta có \\(\\cos A = \\dfrac{3\\cdot 6 + 4\\cdot 0}{5\\cdot 6} = \\dfrac{18}{30} = \\dfrac{3}{5}\\).", "id": "K10"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.25, "de": "Cho \\(\\vec{a} = (2; -1)\\), \\(\\vec{b} = (1; 3)\\) và \\(\\vec{c} = (4; 5)\\). Nếu \\(\\vec{c} = x\\vec{a} + y\\vec{b}\\) thì \\(x + y\\) bằng", "pa": ["\\(2\\)", "\\(4\\)", "\\(3\\)", "\\(5\\)"], "dung": 2, "giaiThich": "Giải hệ \\(2x+y=4\\) và \\(-x+3y=5\\), được \\(x=1, y=2\\). Suy ra \\(x+y=3\\).", "id": "K11"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Cho \\(A(2; 1)\\) và \\(B(6; 4)\\). Điểm \\(M\\) trên trục \\(Ox\\) sao cho \\(MA + MB\\) nhỏ nhất có hoành độ là", "pa": ["\\(2\\)", "\\(2{,}8\\)", "\\(3\\)", "\\(4\\)"], "dung": 1, "giaiThich": "Lấy \\(B'(6; -4)\\) đối xứng với \\(B\\) qua \\(Ox\\). Khi đó \\(M\\) là giao điểm của \\(AB'\\) với \\(Ox\\). Phương trình \\(AB'\\): \\(y-1 = -\\dfrac{5}{4}(x-2)\\). Cho \\(y=0\\) được \\(x = 2{,}8\\).", "id": "K12"}, {"loai": "ds", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 2.0, "svg": "\u003csvg viewBox=\"0 0 280 180\" width=\"280\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect width=\"280\" height=\"180\" fill=\"#f8fafc\" rx=\"8\"/>\u003cpolygon points=\"60,140 220,140 140,60\" fill=\"#e0e7ff\" stroke=\"#1f4fbf\" stroke-width=\"2.2\"/>\u003ccircle cx=\"60\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"140\" cy=\"60\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"220\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ctext x=\"42\" y=\"152\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#172033\">A(1;2)\u003c/text>\u003ctext x=\"120\" y=\"46\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#172033\">B(3;4)\u003c/text>\u003ctext x=\"200\" y=\"156\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#172033\">C(5;2)\u003c/text>\u003c/svg>", "de": "Trong mặt phẳng tọa độ \\(Oxy\\), cho ba điểm \\(A(1; 2), B(3; 4), C(5; 2)\\). Xét tính đúng sai của các khẳng định sau:", "y": [{"noiDung": "\\(\\overrightarrow{AB} = (2; 2)\\).", "dung": true}, {"noiDung": "\\(\\overrightarrow{AC} = (4; 2)\\).", "dung": false}, {"noiDung": "Tam giác \\(ABC\\) vuông tại \\(B\\).", "dung": true}, {"noiDung": "Tam giác \\(ABC\\) có \\(AB = BC\\).", "dung": true}], "giaiThich": "\\(\\overrightarrow{AB}=(2;2)\\), \\(\\overrightarrow{AC}=(4;0)\\), \\(\\overrightarrow{CB}=(-2;2)\\). Ta có \\(\\overrightarrow{AB}\\cdot\\overrightarrow{CB} = -4+4=0\\) và \\(|\\overrightarrow{AB}|=|\\overrightarrow{CB}|=2\\sqrt{2}\\).", "id": "K13"}, {"loai": "ds", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "diem": 2.0, "de": "Cho hai vectơ \\(\\vec{u} = (3; 4)\\) và \\(\\vec{v} = (-4; 3)\\). Xét tính đúng sai của các khẳng định sau:", "y": [{"noiDung": "\\(|\\vec{u}| = |\\vec{v}| = 5\\).", "dung": true}, {"noiDung": "\\(\\vec{u}\\) và \\(\\vec{v}\\) vuông góc với nhau.", "dung": true}, {"noiDung": "\\(|\\vec{u} + \\vec{v}| = 10\\).", "dung": false}, {"noiDung": "\\((\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) = 0\\).", "dung": true}], "giaiThich": "\\(|\\vec{u}|=|\\vec{v}|=5\\) và \\(\\vec{u}\\cdot\\vec{v}=-12+12=0\\). Do đó \\(|\\vec{u}+\\vec{v}|=\\sqrt{5^2+5^2}=5\\sqrt{2}\\), còn \\((\\vec{u}+\\vec{v})\\cdot(\\vec{u}-\\vec{v})=|\\vec{u}|^2-|\\vec{v}|^2=0\\).", "id": "K14"}, {"loai": "tln", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "diem": 0.75, "de": "Tính độ dài của vectơ \\(\\vec{u} = (6; -8)\\).", "dapAn": ["10"], "giaiThich": "\\(|\\vec{u}| = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = 10\\).", "id": "K15"}, {"loai": "tln", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 0.75, "de": "Tính khoảng cách giữa hai điểm \\(A(1; 3)\\) và \\(B(-2; 7)\\).", "dapAn": ["5"], "giaiThich": "\\(\\overrightarrow{AB} = (-3; 4)\\), nên \\(AB = \\sqrt{(-3)^2 + 4^2} = 5\\).", "id": "K16"}, {"loai": "tln", "mucDo": "Thông hiểu", "chuDe": "Tích vô hướng", "diem": 0.75, "de": "Tính tích vô hướng \\(\\vec{u} \\cdot \\vec{v}\\) biết \\(\\vec{u} = (2; 1)\\) và \\(\\vec{v} = (3; -4)\\).", "dapAn": ["2"], "giaiThich": "\\(\\vec{u} \\cdot \\vec{v} = 2\\cdot 3 + 1\\cdot(-4) = 6 - 4 = 2\\).", "id": "K17"}, {"loai": "tln", "mucDo": "Vận dụng", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.75, "de": "Hai lực \\(\\vec{F}_1, \\vec{F}_2\\) vuông góc với nhau có độ lớn lần lượt là \\(30\\text{ N}\\) và \\(40\\text{ N}\\), cùng tác dụng vào một vật. Độ lớn hợp lực bằng bao nhiêu Niutơn?", "dapAn": ["50", "50N", "50 N"], "giaiThich": "Vì \\(\\vec{F}_1 \\perp \\vec{F}_2\\) nên \\(|\\vec{F}_1 + \\vec{F}_2| = \\sqrt{30^2 + 40^2} = 50\\text{ N}\\).", "id": "K18"}]}, "ky": "Cuối kỳ 1", "nguon": "GDPT 2018 • Tự ôn tập"}], "chanTrang": "GV Hồ Thị Ngọc Trinh — Trung tâm GDNN - GDTX huyện Hóc Môn, TP. Hồ Chí Minh • Bản tự ôn: đáp án nằm trong trang nên không dùng để lấy điểm chính thức."}</script>
+<script>
+// Phần chấm điểm dùng chung cho trang web và Google Apps Script.
+function chuanHoa(s) {
+  return String(s == null ? '' : s).normalize('NFC').trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, ' ');
+}
+function thanhSo(s) {
+  var t = chuanHoa(s).replace(/ /g, '').replace(',', '.');
+  return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : null;
+}
+function khopDapAn(q, tl) {
+  if (chuanHoa(tl) === '') return false;
+  var x = thanhSo(tl);
+  return q.dapAn.some(function (d) {
+    var y = thanhSo(d);
+    if (x !== null && y !== null) return Math.abs(x - y) <= (q.saiSo || 0) + 1e-9;
+    return chuanHoa(tl) === chuanHoa(d);
+  });
+}
+// Trả về tỉ lệ đạt 0..1 của một câu
+function chamCau(q, tl) {
+  if (q.loai === 'tn') return tl === q.dung ? 1 : 0;
+  if (q.loai === 'tln') return khopDapAn(q, tl) ? 1 : 0;
+  var a = Array.isArray(tl) ? tl : [];
+  var n = q.y.filter(function (y, i) { return a[i] === y.dung; }).length;
+  return [0, 0.1, 0.25, 0.5, 1][n];
+}
+function chamBai(ds, traLoi) {
+  var kq = { dat: 0, tong: 0, soDung: 0, soCau: ds.length, cau: {}, chuDe: [], mucDo: [] };
+  function cong(nhom, ten, d, t) {
+    var g = nhom.filter(function (x) { return x.ten === ten; })[0];
+    if (!g) nhom.push(g = { ten: ten, dat: 0, tong: 0, so: 0 });
+    g.dat += d; g.tong += t; g.so++;
+  }
+  ds.forEach(function (q) {
+    var r = chamCau(q, (traLoi || {})[q.id]);
+    kq.cau[q.id] = r;
+    kq.dat += r * q.diem; kq.tong += q.diem;
+    if (r === 1) kq.soDung++;
+    cong(kq.chuDe, q.chuDe, r * q.diem, q.diem);
+    cong(kq.mucDo, q.mucDo, r * q.diem, q.diem);
+  });
+  kq.diem = kq.tong ? Math.round(kq.dat / kq.tong * 1000 + 1e-6) / 100 : 0;
+  kq.xepLoai = kq.diem >= 8 ? 'Tốt' : kq.diem >= 6.5 ? 'Khá' : kq.diem >= 5 ? 'Đạt' : 'Chưa đạt';
+  kq.canOn = kq.chuDe.filter(function (c) { return c.dat / c.tong < 0.6; }).map(function (c) { return c.ten; });
+  return kq;
+}
+
+(function () {
+'use strict';
+var D = JSON.parse(document.getElementById('dulieu').textContent), main = document.getElementById('main'), hen = null, keyHandler = null;
+var PHAN = { tn: 'Trắc nghiệm nhiều lựa chọn', ds: 'Trắc nghiệm đúng sai', tln: 'Trả lời ngắn' };
+var COVER_BG = ['linear-gradient(135deg,#1d4ed8,#0284c7)','linear-gradient(135deg,#0f766e,#0d9488)','linear-gradient(135deg,#c2410c,#ea580c)','linear-gradient(135deg,#6d28d9,#9333ea)','linear-gradient(135deg,#be123c,#e11d48)'];
+var COVER_SYM = ['→','∫','Δ','∑','π'];
+var TERMS = ['Tất cả', 'Giữa kỳ 1', 'Cuối kỳ 1', 'Giữa kỳ 2', 'Cuối kỳ 2'];
+var state = { lop: '10', ky: 'Tất cả' };
+
+document.getElementById('tacgia').textContent = D.tacGia || '';
+document.getElementById('chan').textContent = D.chanTrang || 'Bản tự ôn: đáp án nằm trong trang nên không dùng để lấy điểm chính thức.';
+
+function h(tag, tt) {
+  var e = document.createElement(tag), k;
+  for (k in tt || {}) {
+    if (k === 'on') for (var s in tt.on) e.addEventListener(s, tt.on[s]);
+    else if (tt[k] === true) e.setAttribute(k, '');
+    else if (tt[k] !== false && tt[k] != null) e.setAttribute(k, tt[k]);
+  }
+  [].slice.call(arguments, 2).flat(Infinity).forEach(function (c) { if (c != null && c !== false) e.append(c); });
+  return e;
+}
+function svg(s) { var d = h('div'); d.innerHTML = s; return d.firstElementChild; }
+function so(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
+function luu(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function doc(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+function clearKey() { if (keyHandler) { removeEventListener('keydown', keyHandler); keyHandler = null; } }
+
+var coToan = /\\\\[(\[]/.test(document.getElementById('dulieu').textContent);
+if (coToan) {
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, startup: { typeset: false } };
+  document.head.append(h('script', { src: 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js', async: true, on: { load: function () { toan(main); } } }));
+}
+function toan(e) {
+  if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+    MathJax.startup.promise = MathJax.startup.promise.then(function () { return e.isConnected && MathJax.typesetPromise([e]); }).catch(function () {});
+  }
+}
+function hien() { clearInterval(hen); clearKey(); main.replaceChildren.apply(main, [].slice.call(arguments).flat()); toan(main); }
+
+function countBai(b) {
+  return (b.luyenTap ? b.luyenTap.length : 0) + (b.kiemTra && b.kiemTra.cauHoi ? b.kiemTra.cauHoi.length : 0);
+}
+
+function trangChu() {
+  document.title = D.tenTrang + ' — ' + (D.tacGia || '');
+  var totalDe = D.bai.length;
+  var totalCau = D.bai.reduce(function (s, b) { return s + countBai(b); }, 0);
+  var filtered = D.bai.filter(function (b) {
+    return b.lop === state.lop && (state.ky === 'Tất cả' || b.ky === state.ky);
+  });
+
+  var hero = h('section', { class: 'hero' },
+    h('span', { class: 'hero-sym', style: 'top:1rem;right:7%;font-size:6.5rem' }, '∫'),
+    h('span', { class: 'hero-sym', style: 'bottom:-1.2rem;right:20%;font-size:5rem' }, '√x'),
+    h('span', { class: 'hero-sym', style: 'top:1.5rem;right:31%;font-size:2.6rem' }, 'π'),
+    h('span', { class: 'hero-sym', style: 'bottom:2rem;left:3%;font-size:2rem' }, 'u·v = |u||v|cos φ'),
+    h('div', { class: 'khung' },
+      h('span', { class: 'hero-badge' }, 'Chương trình GDPT 2018'),
+      h('h1', 0, 'Toán THPT — Ôn tập & Trình chiếu'),
+      h('p', 0, D.gioiThieu || ''),
+      h('div', { class: 'kpi-row' },
+        h('div', { class: 'kpi' }, h('b', 0, totalDe + ' chuyên đề'), h('span', 0, 'Cập nhật liên tục')),
+        h('div', { class: 'kpi' }, h('b', 0, totalCau + ' câu hỏi'), h('span', 0, 'Kèm lời giải chi tiết')),
+        h('div', { class: 'kpi' }, h('b', 0, '4 chế độ'), h('span', 0, 'Bài giảng · Luyện tập · Làm bài · Trình chiếu'))
+      )
+    )
+  );
+
+  var grades = h('div', { class: 'khung' },
+    h('div', { class: 'grades' }, ['10', '11', '12'].map(function (lop) {
+      var n = D.bai.filter(function (b) { return b.lop === lop; }).length;
+      var card = h('div', {
+        class: 'gcard' + (state.lop === lop ? ' active' : ''),
+        on: { click: function (e) {
+          if (e.target.tagName === 'BUTTON') return;
+          state.lop = lop; state.ky = 'Tất cả'; trangChu();
+        } }
+      },
+        h('div', { class: 'gcard-top' },
+          h('h2', 0, 'Toán ' + lop),
+          h('span', { class: 'cnt' }, n ? n + ' chuyên đề' : 'Sắp ra mắt')
+        ),
+        h('p', 0, 'Rê chuột hoặc bấm để chọn kỳ ôn tập'),
+        h('div', { class: 'gmenu' }, TERMS.map(function (ky) {
+          return h('button', {
+            type: 'button',
+            class: (state.lop === lop && state.ky === ky) ? 'on' : '',
+            on: { click: function (ev) {
+              ev.stopPropagation(); state.lop = lop; state.ky = ky; trangChu();
+            } }
+          }, ky);
+        }))
+      );
+      return card;
+    }))
+  );
+
+  var label = 'TOÁN ' + state.lop + (state.ky !== 'Tất cả' ? ' · ' + state.ky.toUpperCase() : '');
+  var list = h('div', { class: 'khung' },
+    h('div', { class: 'sec-head' },
+      h('h2', 0, label),
+      h('span', 0, filtered.length + ' bài / đề hiển thị')
+    ),
+    filtered.length ? h('div', { class: 'grid' }, filtered.map(function (b, idx) {
+      var phut = b.kiemTra ? b.kiemTra.phut + ' phút kiểm tra' : 'Tự luyện tập';
+      return h('article', { class: 'card' },
+        h('div', { class: 'cover', style: 'background:' + COVER_BG[idx % COVER_BG.length] },
+          h('span', { class: 'cover-sym' }, COVER_SYM[idx % COVER_SYM.length]),
+          h('span', { class: 'chip' }, 'Toán ' + b.lop + ' · ' + (b.ky || 'Ôn tập')),
+          h('div', { class: 'big' }, b.ten)
+        ),
+        h('div', { class: 'card-body' },
+          h('div', { class: 'card-title' }, b.ten),
+          h('div', { class: 'card-meta' }, countBai(b) + ' câu hỏi · ' + phut + ' · Toán ' + b.lop),
+          h('div', { class: 'card-src' }, b.nguon || 'GDPT 2018 • Tự ôn tập'),
+          h('div', { class: 'acts' },
+            b.muc && b.muc.length && h('a', { class: 'act hoc', href: '#/' + b.ma + '/hoc' }, 'Bài giảng'),
+            b.luyenTap && b.luyenTap.length && h('a', { class: 'act luyen', href: '#/' + b.ma + '/luyen' }, 'Luyện tập'),
+            b.kiemTra && h('a', { class: 'act thi', href: '#/' + b.ma + '/thi' }, 'Làm bài'),
+            h('a', { class: 'act chieu', href: '#/' + b.ma + '/trinh-chieu' }, 'Trình chiếu')
+          )
+        )
+      );
+    })) : h('div', { class: 'empty' }, h('b', 0, 'Chưa có chuyên đề nào ở mục ' + label + '.'), h('p', 0, 'Hãy chọn khối Toán 10 hoặc thêm dữ liệu mới vào file JSON.'))
+  );
+
+  hien(hero, grades, list);
+}
+
+function khoi(x) {
+  if (x.loai === 'doan') return h('p', { class: 'de' }, x.noiDung);
+  if (x.loai === 'y') return h('ul', 0, x.cacY.map(function (y) { return h('li', 0, y); }));
+  if (x.loai === 'congthuc') return h('div', { class: 'ct' }, x.noiDung);
+  if (x.loai === 'luuy') return h('div', { class: 'luuy de' }, h('b', 0, 'Lưu ý: '), x.noiDung);
+  if (x.loai === 'hinh') return h('figure', { role: 'group' }, svg(x.svg), h('figcaption', 0, x.moTa));
+  if (x.loai === 'vidu') return h('div', { class: 'vd' }, h('b', 0, 'Ví dụ'), h('p', { class: 'de' }, x.noiDung), x.loiGiai && h('details', 0, h('summary', 0, 'Xem lời giải'), h('p', { class: 'de' }, x.loiGiai)));
+  return h('div', { class: 'cuon' }, h('table', 0, x.dau && h('thead', 0, h('tr', 0, x.dau.map(function (c) { return h('th', { scope: 'col' }, c); }))),
+    h('tbody', 0, x.hang.map(function (r) { return h('tr', 0, r.map(function (c) { return h('td', 0, c); })); }))));
+}
+
+function veCau(q, so_, gt, doi, tienTo, thuTu) {
+  var ten = tienTo + q.id, than;
+  if (q.loai === 'tn') {
+    than = (thuTu || [0, 1, 2, 3]).map(function (goc, i) {
+      return h('label', { class: 'pa' }, h('input', { type: 'radio', name: ten, value: goc, checked: gt === goc, on: { change: function () { doi(goc); } } }), h('span', { class: 'o', 'data-g': goc }, 'ABCD'[i]), h('span', 0, q.pa[goc]));
+    });
+  } else if (q.loai === 'ds') {
+    var v = Array.isArray(gt) ? gt.slice() : [null, null, null, null];
+    than = q.y.map(function (y, i) {
+      return h('div', { class: 'ds', role: 'radiogroup', 'aria-label': 'Ý ' + 'abcd'[i] }, h('span', 0, 'abcd'[i] + ') ', y.noiDung), [true, false].map(function (b) {
+        return h('label', { title: b ? 'Đúng' : 'Sai' }, h('input', { type: 'radio', name: ten + i, 'aria-label': b ? 'Đúng' : 'Sai', checked: v[i] === b, on: { change: function () { v[i] = b; doi(v.slice()); } } }), h('span', { class: 'o', 'data-y': i, 'data-b': String(b) }, b ? 'Đ' : 'S'));
+      }));
+    });
+  } else than = h('input', { class: 'tln', type: 'text', maxlength: 100, autocomplete: 'off', 'aria-label': 'Đáp án câu ' + so_, placeholder: 'Nhập đáp án', value: gt || '', on: { input: function (e) { doi(e.target.value); } } });
+  return h('fieldset', { class: 'cau', id: ten }, h('legend', 0, h('b', 0, 'Câu ' + so_ + '.'), h('span', { class: 'de' }, q.de)), q.svg && svg(q.svg), than);
+}
+function chua(el, q, tl) {
+  var r = chamCau(q, tl);
+  el.querySelectorAll('input').forEach(function (i) { i.disabled = true; });
+  el.querySelectorAll('.o').forEach(function (o) {
+    var dung = q.loai === 'tn' ? +o.dataset.g === q.dung : (o.dataset.b === 'true') === q.y[o.dataset.y].dung;
+    o.classList.add(dung ? 'dung' : 'sai');
+  });
+  el.append(h('div', { class: 'gt', role: 'status' }, h('b', { class: r === 1 ? 'd' : 's' }, r === 1 ? 'Đúng. ' : r > 0 ? 'Đúng một phần. ' : 'Chưa đúng. '),
+    q.loai === 'tln' && 'Đáp án: ' + q.dapAn[0] + '. ', q.giaiThich && h('p', 0, q.giaiThich)));
+  toan(el);
+}
+function daLam(q, v) { return q.loai === 'ds' ? Array.isArray(v) && v.every(function (x) { return x !== null; }) : q.loai === 'tln' ? !!String(v || '').trim() : typeof v === 'number'; }
+function tron(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+function danhGia(kq, b, them) {
+  var thanh = function (g) { return h('div', { class: 'thanh' }, h('span', 0, g.ten + ' (' + g.so + ' câu)'), h('span', 0, Math.round(g.dat / g.tong * 100) + '%'), h('i', { style: '--p:' + g.dat / g.tong * 100 + '%' })); };
+  var manh = kq.chuDe.filter(function (c) { return c.dat / c.tong >= 0.8; }).map(function (c) { return c.ten; });
+  return h('div', { class: 'paper' }, h('h2', 0, 'Kết quả'), h('div', { class: 'diem' }, h('span', { class: 'so' }, so(kq.diem)), h('span', 0, h('b', 0, 'Mức ' + kq.xepLoai.toLowerCase()), h('br'), 'Đúng hoàn toàn ' + kq.soDung + '/' + kq.soCau + ' câu')),
+    manh.length > 0 && h('p', 0, h('b', 0, 'Đã nắm tốt: '), manh.join(', ') + '.'),
+    kq.canOn.length ? h('p', 0, h('b', 0, 'Cần ôn thêm: '), kq.canOn.join(', ') + '. ', b.muc && b.muc.length && h('a', { href: '#/' + b.ma + '/hoc' }, 'Xem lại bài giảng')) : h('p', 0, 'Không có chủ đề nào dưới 60%.'),
+    h('div', { class: 'hai' }, h('section', 0, h('h3', 0, 'Theo chủ đề'), kq.chuDe.map(thanh)), h('section', 0, h('h3', 0, 'Theo mức độ'), kq.mucDo.map(thanh))), them);
+}
+
+function luyenTap(b) {
+  var tl = {}, xong = 0, cuoi = h('div'), ds = b.luyenTap;
+  return h('div', { class: 'lam don' }, h('div', 0, h('p', { style: 'color:var(--phu);margin-bottom:1rem' }, 'Làm từng câu theo thứ tự gốc và xem giải thích ngay.'), ds.map(function (q, i) {
+    var nut = h('button', { class: 'nut nhat', type: 'button', disabled: true, on: { click: function () {
+      nut.remove(); chua(el, q, tl[q.id]);
+      if (++xong === ds.length) cuoi.replaceChildren(danhGia(chamBai(ds, tl), b, h('button', { class: 'nut nhat', type: 'button', on: { click: dinhTuyen } }, 'Làm lại từ đầu')));
+    } } }, 'Kiểm tra câu này');
+    var el = veCau(q, i + 1, null, function (v) { tl[q.id] = v; nut.disabled = !daLam(q, v); }, 'lt-');
+    el.append(nut); return el;
+  }), cuoi));
+}
+
+function kiemTra(b) {
+  var K = b.kiemTra, o = h('div'), khoa = 'wht-pro:' + b.ma;
+  var tt = doc(khoa);
+  if (tt && tt.kq) xemKQ(tt.kq, tt.dapAn); else if (tt) lam(); else moDau();
+  return o;
+
+  function moDau() {
+    o.replaceChildren(h('div', { class: 'paper' },
+      h('h2', 0, 'Kiểm tra: ' + b.ten),
+      h('p', { style: 'margin:.6rem 0' }, K.cauHoi.length + ' câu, ' + K.phut + ' phút. Thứ tự câu và phương án được trộn tự động. Hết giờ bài tự nộp.'),
+      h('p', { style: 'color:var(--phu);margin-bottom:1.25rem' }, 'Bản tự ôn: chấm ngay trên máy, không gửi đi đâu.'),
+      h('button', { class: 'nut', type: 'button', on: { click: function () {
+        tt = { bd: Date.now(), tl: {}, pa: {}, cau: [] };
+        ['tn', 'ds', 'tln'].forEach(function (l) { tt.cau = tt.cau.concat(tron(K.cauHoi.filter(function (q) { return q.loai === l; }).map(function (q) { return q.id; }))); });
+        K.cauHoi.forEach(function (q) { if (q.loai === 'tn') tt.pa[q.id] = tron([0, 1, 2, 3]); });
+        luu(khoa, tt); lam();
+      } } }, 'Bắt đầu làm bài')
+    ));
+  }
+  function lam() {
+    var ds = tt.cau.map(function (id) { return K.cauHoi.filter(function (q) { return q.id === id; })[0]; });
+    if (ds.some(function (q) { return !q; }) || ds.length !== K.cauHoi.length) { luu(khoa, null); return moDau(); }
+    var gio = h('div', { class: 'gio', role: 'timer' }), dem = h('p', { style: 'color:var(--phu);font-size:.9rem' }), truoc = '';
+    var o_ = ds.map(function (q, i) { return h('a', { href: '#kt-' + q.id, on: { click: function (e) { e.preventDefault(); document.getElementById('kt-' + q.id).scrollIntoView(); } } }, i + 1); });
+    var nut = h('button', { class: 'nut', type: 'button', on: { click: function () {
+      var con = ds.filter(function (q) { return !daLam(q, tt.tl[q.id]); }).length;
+      if (confirm(con ? 'Còn ' + con + ' câu chưa làm xong. Bạn vẫn muốn nộp?' : 'Nộp bài ngay?')) xong();
+    } } }, 'Nộp bài');
+    var de = h('div', 0, ds.map(function (q, i) {
+      var dau = q.loai !== truoc; truoc = q.loai;
+      return [dau && h('h2', { class: 'phan' }, PHAN[q.loai]), veCau(q, i + 1, tt.tl[q.id], function (v) { tt.tl[q.id] = v; luu(khoa, tt); capNhat(); }, 'kt-', tt.pa[q.id])];
+    }));
+    function capNhat() {
+      var n = 0; ds.forEach(function (q, i) { var c = daLam(q, tt.tl[q.id]); n += c; o_[i].classList.toggle('co', c); });
+      dem.textContent = 'Đã làm ' + n + '/' + ds.length + ' câu';
+    }
+    function tich() {
+      var s = Math.max(0, Math.ceil((tt.bd + K.phut * 60000 - Date.now()) / 1000));
+      gio.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      gio.classList.toggle('gap', s <= 60);
+      if (!s) xong();
+    }
+    function xong() { clearInterval(hen); tt.kq = chamBai(K.cauHoi, tt.tl); tt.dapAn = K.cauHoi; luu(khoa, tt); xemKQ(tt.kq, tt.dapAn); toan(o); scrollTo(0, 0); }
+    o.replaceChildren(h('div', { class: 'lam' }, de, h('aside', { class: 'phieu' }, h('div', 0, gio, dem), h('div', { class: 'luoi' }, o_), nut)));
+    capNhat(); clearInterval(hen); hen = setInterval(tich, 500); tich(); toan(o);
+  }
+  function xemKQ(kq, dapAn) {
+    var lai = h('button', { class: 'nut nhat', type: 'button', on: { click: function () { luu(khoa, null); tt = null; moDau(); } } }, 'Làm lại');
+    o.replaceChildren(h('div', { class: 'bai', style: 'max-width:52rem' }, danhGia(kq, b, lai),
+      h('h2', { class: 'phan' }, 'Chữa bài chi tiết'),
+      tt.cau.map(function (id, i) {
+        var q = dapAn.filter(function (x) { return x.id === id; })[0], el = veCau(q, i + 1, tt.tl[id], function () {}, 'cb-', tt.pa[id]); chua(el, q, tt.tl[id]); return el;
+      })
+    ));
+  }
+}
+
+function trinhChieu(b) {
+  var src = 'lt', idx = 0, showAns = false, wrap = h('div', { class: 'slide-wrap' });
+  function getList() {
+    if (src === 'kt' && b.kiemTra && b.kiemTra.cauHoi) return b.kiemTra.cauHoi;
+    return b.luyenTap || [];
+  }
+  function render() {
+    var ds = getList();
+    if (!ds.length) { wrap.replaceChildren(h('div', { class: 'empty' }, 'Chưa có câu hỏi để trình chiếu.')); return; }
+    if (idx >= ds.length) idx = ds.length - 1;
+    if (idx < 0) idx = 0;
+    var q = ds[idx];
+
+    var body = null;
+    if (q.loai === 'tn') {
+      body = h('div', { class: 'slide-opts' }, q.pa.map(function (p, i) {
+        return h('div', { class: 'slide-opt' + (showAns && i === q.dung ? ' right' : '') },
+          h('span', { class: 'k' }, 'ABCD'[i]), h('span', 0, p)
+        );
+      }));
+    } else if (q.loai === 'ds') {
+      body = h('div', { class: 'slide-ds' }, q.y.map(function (y, i) {
+        return h('div', { class: 'slide-ds-row' },
+          h('span', 0, 'abcd'[i] + ') ', y.noiDung),
+          showAns && h('span', { class: 'tag ' + (y.dung ? 'd' : 's') }, y.dung ? 'ĐÚNG' : 'SAI')
+        );
+      }));
+    }
+
+    var ansBox = showAns && h('div', { class: 'slide-ans' },
+      h('b', 0, 'Đáp án: '),
+      q.loai === 'tn' ? 'ABCD'[q.dung] : q.loai === 'tln' ? q.dapAn[0] : q.y.map(function (y, i) { return 'abcd'[i] + ': ' + (y.dung ? 'Đ' : 'S'); }).join(' · '),
+      q.giaiThich && h('p', { style: 'margin-top:.45rem;white-space:pre-line' }, q.giaiThich)
+    );
+
+    var bar = h('div', { class: 'slide-bar' },
+      h('div', { class: 'slide-modes' },
+        b.luyenTap && b.luyenTap.length && h('button', { type: 'button', class: src === 'lt' ? 'on' : '', on: { click: function () { src = 'lt'; idx = 0; showAns = false; render(); } } }, 'Luyện tập (' + b.luyenTap.length + ' câu)'),
+        b.kiemTra && b.kiemTra.cauHoi && h('button', { type: 'button', class: src === 'kt' ? 'on' : '', on: { click: function () { src = 'kt'; idx = 0; showAns = false; render(); } } }, 'Đề kiểm tra (' + b.kiemTra.cauHoi.length + ' câu)')
+      ),
+      h('span', { class: 'slide-count' }, 'Câu ' + (idx + 1) + ' / ' + ds.length),
+      h('button', { type: 'button', class: 'nut nhat', style: 'min-height:2.4rem;padding:.3rem .85rem;font-size:.88rem', on: { click: function () {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        else document.exitFullscreen && document.exitFullscreen();
+      } } }, '⛶ Toàn màn hình')
+    );
+
+    var stage = h('div', { class: 'slide-stage' },
+      h('div', 0,
+        h('div', { class: 'slide-q-head' },
+          h('span', { class: 'pill' }, PHAN[q.loai]),
+          h('span', { class: 'pill lv' }, q.mucDo),
+          h('span', { class: 'pill', style: 'background:#f1f5f9;color:var(--phu)' }, q.chuDe)
+        ),
+        h('div', { class: 'de', style: 'font-weight:600;color:var(--navy)' }, 'Câu ' + (idx + 1) + '. ' + q.de),
+        q.svg && h('div', { style: 'margin:1rem 0' }, svg(q.svg)),
+        body,
+        ansBox
+      ),
+      h('div', { class: 'slide-nav' },
+        h('button', { type: 'button', class: 'nut nhat', disabled: idx === 0, on: { click: function () { idx--; showAns = false; render(); } } }, '← Câu trước'),
+        h('button', { type: 'button', class: 'nut', style: 'background:var(--chieu);border-color:var(--chieu)', on: { click: function () { showAns = !showAns; render(); } } }, showAns ? 'Ẩn đáp án' : 'Hiện đáp án và lời giải'),
+        h('button', { type: 'button', class: 'nut nhat', disabled: idx === ds.length - 1, on: { click: function () { idx++; showAns = false; render(); } } }, 'Câu sau →')
+      )
+    );
+
+    wrap.replaceChildren(bar, stage, h('p', { class: 'slide-hint' }, 'Phím tắt khi trình chiếu: ← / → để chuyển câu · Phím Space để hiện/ẩn đáp án'));
+    toan(wrap);
+  }
+
+  clearKey();
+  keyHandler = function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight') { idx++; showAns = false; render(); }
+    else if (e.key === 'ArrowLeft') { idx--; showAns = false; render(); }
+    else if (e.code === 'Space') { e.preventDefault(); showAns = !showAns; render(); }
+  };
+  addEventListener('keydown', keyHandler);
+  render();
+  return wrap;
+}
+
+function dinhTuyen() {
+  var p = location.hash.replace(/^#\//, '').split('/'), b = D.bai.filter(function (x) { return x.ma === p[0]; })[0];
+  scrollTo(0, 0);
+  if (!b) return trangChu();
+  document.title = b.ten + ' | ' + D.tenTrang;
+  var tab = [
+    b.muc && b.muc.length && ['hoc', 'Bài giảng'],
+    b.luyenTap && b.luyenTap.length && ['luyen', 'Luyện tập'],
+    b.kiemTra && ['thi', 'Làm bài'],
+    ['trinh-chieu', 'Trình chiếu']
+  ].filter(Boolean);
+  var t = tab.some(function (x) { return x[0] === p[1]; }) ? p[1] : tab[0][0];
+  clearInterval(hen); clearKey();
+
+  var than = null;
+  if (t === 'hoc') {
+    var ltCount = b.luyenTap ? b.luyenTap.length : 0;
+    var ktCount = b.kiemTra && b.kiemTra.cauHoi ? b.kiemTra.cauHoi.length : 0;
+    than = h('div', { class: 'paper bai' },
+      h('section', 0,
+        h('h2', 0, 'Cấu trúc chuyên đề'),
+        h('table', 0,
+          h('thead', 0, h('tr', 0, h('th', 0, 'Phần'), h('th', 0, 'Số câu'), h('th', 0, 'Ghi chú'))),
+          h('tbody', 0,
+            h('tr', 0, h('td', 0, 'Luyện tập'), h('td', 0, ltCount + ' câu'), h('td', 0, 'Giải thích ngay sau mỗi câu')),
+            b.kiemTra && h('tr', 0, h('td', 0, 'Kiểm tra tính giờ'), h('td', 0, ktCount + ' câu'), h('td', 0, b.kiemTra.phut + ' phút · Tự trộn câu & phương án'))
+          )
+        )
+      ),
+      b.muc.map(function (m) { return h('section', 0, h('h2', 0, m.tieuDe), (m.khoi || []).map(khoi)); })
+    );
+  }
+
+  hien(
+    h('div', { class: 'dau' }, h('div', { class: 'khung' },
+      h('a', { class: 'back', href: '#/' }, '← Quay về trang chính'),
+      h('h1', 0, b.ten),
+      h('div', { class: 'sub' }, b.mon + ' ' + b.lop + ' · ' + (b.ky || 'Ôn tập') + ' · ' + countBai(b) + ' câu hỏi'),
+      h('nav', { class: 'tab', 'aria-label': 'Chế độ học' }, tab.map(function (x) {
+        return h('a', { href: '#/' + b.ma + '/' + x[0], 'aria-current': x[0] === t && 'page' }, x[1]);
+      }))
+    )),
+    h('div', { class: 'khung', id: 'than' }, than)
+  );
+  if (t !== 'hoc') {
+    var e = document.getElementById('than');
+    e.append(t === 'luyen' ? luyenTap(b) : t === 'thi' ? kiemTra(b) : trinhChieu(b));
+    toan(e);
+  }
+}
+addEventListener('hashchange', function () { dinhTuyen(); main.focus(); });
+dinhTuyen();
+})();
+</script>
+</body>
+</html>
