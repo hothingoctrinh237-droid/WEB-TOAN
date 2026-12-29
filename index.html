@@ -26,17 +26,17 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--mon);outline-offset:2px}
 .khung{max-width:74rem;margin:auto;padding:0 1.25rem;width:100%}
 
-/* Header */
 header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(15,35,71,.22)}
-header .khung{display:flex;gap:1rem;align-items:center;justify-content:space-between;min-height:3.85rem}
-.brand{display:inline-flex;align-items:center;gap:.6rem;font-size:1.15rem;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.01em}
+header .khung{display:flex;gap:.75rem;align-items:center;justify-content:space-between;min-height:3.85rem;flex-wrap:wrap;padding-top:.4rem;padding-bottom:.4rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-size:1.15rem;font-weight:800;color:#fff;text-decoration:none}
 .brand-dot{width:2rem;height:2rem;border-radius:.55rem;background:linear-gradient(135deg,#38bdf8,#2563eb);display:grid;place-items:center;font-size:1rem;font-weight:800;color:#fff}
-.gv{font-size:.9rem;font-weight:600;color:#dbeafe;background:rgba(255,255,255,.1);padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+.hdr-right{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.stats-btn{font-size:.86rem;font-weight:700;color:#fff;text-decoration:none;background:#0f766e;padding:.35rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.stats-btn:hover{filter:brightness(1.08)}
+.gv{font-size:.86rem;font-weight:600;color:#dbeafe;background:rgba(255,255,255,.1);padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
 
-main{flex:1;padding-bottom:4rem}
-main:focus{outline:0}
+main{flex:1;padding-bottom:4rem}main:focus{outline:0}
 
-/* Hero Banner */
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f2347 0%,#1d4ed8 55%,#2563eb 100%);color:#fff;padding:3rem 0 4.25rem}
 .hero-sym{position:absolute;font-family:Lexend,serif;font-weight:700;color:rgba(255,255,255,.075);pointer-events:none;user-select:none}
 .hero .khung{position:relative;z-index:1}
@@ -44,11 +44,10 @@ main:focus{outline:0}
 .hero h1{font-size:clamp(2rem,4.6vw,3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.75rem}
 .hero p{max-width:46rem;font-size:1.08rem;color:#e0edff}
 .kpi-row{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.75rem}
-.kpi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:.85rem;padding:.7rem 1.15rem;display:flex;flex-direction:column}
+.kpi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:.85rem;padding:.7rem 1.15rem;display:flex;flex-direction:column}
 .kpi b{font-family:Lexend,sans-serif;font-size:1.25rem;font-weight:800;line-height:1.2}
 .kpi span{font-size:.82rem;color:#dbeafe}
 
-/* Grade Filter Cards */
 .grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:-2.2rem;position:relative;z-index:5}
 .gcard{position:relative;background:#fff;border-radius:1rem;padding:1.15rem 1.25rem;box-shadow:var(--shadow);border:2px solid transparent;cursor:pointer;transition:transform .16s ease,border-color .16s ease}
 .gcard:hover,.gcard.active{transform:translateY(-2px);border-color:var(--mon)}
@@ -61,53 +60,47 @@ main:focus{outline:0}
 .gmenu button{border:0;background:transparent;text-align:left;padding:.45rem .7rem;border-radius:.5rem;font-size:.9rem;font-weight:600;color:var(--chu);cursor:pointer}
 .gmenu button:hover,.gmenu button.on{background:var(--mon-soft);color:var(--mon)}
 
-/* Card Grid */
 .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin:2.5rem 0 1.1rem}
-.sec-head h2{font-size:1.25rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--navy)}
+.sec-head h2{font-size:1.25rem;font-weight:800;text-transform:uppercase;color:var(--navy)}
 .sec-head span{font-size:.9rem;color:var(--phu)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1.25rem}
-.card{background:#fff;border-radius:1.05rem;overflow:hidden;border:1px solid var(--vien);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card{background:#fff;border-radius:1.05rem;overflow:hidden;border:1px solid var(--vien);box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
 .cover{position:relative;padding:1.35rem 1.25rem;color:#fff;overflow:hidden;min-height:8.5rem;display:flex;flex-direction:column;justify-content:space-between}
 .cover-sym{position:absolute;right:-.2rem;bottom:-.55rem;font-family:Lexend,serif;font-size:4.2rem;font-weight:800;color:rgba(255,255,255,.16);pointer-events:none;line-height:1}
-.cover .chip{align-self:flex-start;font-size:.76rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;background:rgba(255,255,255,.22);padding:.22rem .65rem;border-radius:999px}
-.cover .big{font-family:Lexend,sans-serif;font-size:1.45rem;font-weight:800;line-height:1.15;position:relative;z-index:1}
+.cover .chip{align-self:flex-start;font-size:.76rem;font-weight:700;text-transform:uppercase;background:rgba(255,255,255,.22);padding:.22rem .65rem;border-radius:999px}
+.cover .big{font-family:Lexend,sans-serif;font-size:1.28rem;font-weight:800;line-height:1.2;position:relative;z-index:1}
 .card-body{padding:1.15rem 1.2rem 1.2rem;display:flex;flex-direction:column;flex:1;gap:.55rem}
-.card-title{font-family:Lexend,sans-serif;font-size:1.05rem;font-weight:800;text-transform:uppercase;color:var(--navy);line-height:1.35}
+.card-title{font-family:Lexend,sans-serif;font-size:1rem;font-weight:800;text-transform:uppercase;color:var(--navy);line-height:1.35}
 .card-meta{font-size:.88rem;color:var(--phu)}
 .card-src{font-size:.82rem;color:#64748b;font-style:italic;margin-bottom:.35rem}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:auto}
-.act{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.52rem .65rem;border-radius:.6rem;font-size:.86rem;font-weight:700;text-decoration:none;color:#fff;transition:filter .14s ease}
+.act{display:inline-flex;align-items:center;justify-content:center;padding:.52rem .65rem;border-radius:.6rem;font-size:.86rem;font-weight:700;text-decoration:none;color:#fff}
 .act:hover{filter:brightness(.92)}
 .act.hoc{background:var(--hoc)}.act.luyen{background:var(--luyen)}.act.thi{background:var(--thi)}.act.chieu{background:var(--chieu)}
-.empty{background:#fff;border:1px dashed var(--vien);border-radius:1rem;padding:2.25rem;text-align:center;color:var(--phu)}
+.empty{background:#fff;border:1px dashed var(--vien);border-radius:1rem;padding:2rem;text-align:center;color:var(--phu)}
 
-/* Inner View Banner */
 .dau{background:linear-gradient(135deg,#0f2347 0%,var(--mon) 100%);color:#fff;padding:1.5rem 0 0;margin-bottom:2rem}
 .back{display:inline-flex;align-items:center;gap:.35rem;color:#dbeafe;text-decoration:none;font-size:.9rem;font-weight:600;margin-bottom:.75rem}
 .back:hover{color:#fff;text-decoration:underline}
-.dau h1{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800}
+.dau h1{font-size:clamp(1.45rem,3.4vw,2.15rem);font-weight:800}
 .dau .sub{font-size:.92rem;color:#dbeafe;margin-top:.2rem}
 .tab{display:flex;gap:.35rem;margin-top:1.25rem;overflow-x:auto}
-.tab a{color:#e0edff;text-decoration:none;padding:.7rem 1.15rem;border-radius:.65rem .65rem 0 0;font-weight:700;font-size:.92rem;white-space:nowrap;border-bottom:3px solid transparent}
-.tab a:hover{background:rgba(255,255,255,.12);color:#fff}
+.tab a{color:#e0edff;text-decoration:none;padding:.7rem 1.15rem;border-radius:.65rem .65rem 0 0;font-weight:700;font-size:.92rem;white-space:nowrap}
 .tab a[aria-current]{background:var(--nen);color:var(--navy)}
 
-/* Content Paper */
-.paper{background:#fff;border:1px solid var(--vien);border-radius:1rem;padding:1.75rem;box-shadow:var(--shadow-sm)}
-.bai{max-width:48rem;display:grid;gap:1.5rem}
+.paper{background:#fff;border:1px solid var(--vien);border-radius:1rem;padding:1.6rem;box-shadow:var(--shadow-sm)}
+.bai{max-width:50rem;display:grid;gap:1.4rem}
 .bai section h2{font-size:1.3rem;color:var(--navy);margin-bottom:.7rem}
 .bai p,.bai ul{margin-bottom:.8rem}.bai ul{padding-left:1.3rem}
 .ct{background:var(--nen);padding:1rem;border-radius:.65rem;overflow-x:auto;text-align:center;margin:.7rem 0;border:1px solid var(--vien)}
 .vd{border:1px solid var(--vien);border-left:4px solid var(--hoc);border-radius:.65rem;padding:1rem 1.15rem;margin:.7rem 0;background:#fbfdff}
 .vd summary{cursor:pointer;font-weight:700;color:var(--hoc);margin-top:.45rem}
 .luuy{background:#fff7e0;border:1px solid #f5d88b;border-radius:.65rem;padding:.95rem 1.15rem;margin:.7rem 0}
-.cuon{overflow-x:auto;margin:.7rem 0}table{border-collapse:collapse;width:100%;font-size:.96rem}
-th,td{border:1px solid var(--vien);padding:.6rem .8rem;text-align:left}th{background:var(--nen);font-family:Lexend,sans-serif;font-weight:700;color:var(--navy)}
+.cuon{overflow-x:auto;margin:.7rem 0}table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border:1px solid var(--vien);padding:.6rem .75rem;text-align:left}th{background:var(--nen);font-family:Lexend,sans-serif;font-weight:700;color:var(--navy)}
 figure{margin:.8rem 0}figure svg,.cau>svg{display:block;max-width:100%;height:auto;margin:auto}figcaption{text-align:center;color:var(--phu);font-size:.9rem;margin-top:.4rem}
 
-/* Buttons & Practice/Exam */
-.nut{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.85rem;padding:.45rem 1.2rem;border-radius:.6rem;border:2px solid var(--mon);background:var(--mon);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.8rem;padding:.45rem 1.2rem;border-radius:.6rem;border:2px solid var(--mon);background:var(--mon);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
 .nut.nhat{background:#fff;color:var(--mon)}.nut:disabled{opacity:.48;cursor:not-allowed}
 .nut:not(:disabled):hover{filter:brightness(.93)}
 .lam{display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:1.5rem;align-items:start}
@@ -122,7 +115,6 @@ figure{margin:.8rem 0}figure svg,.cau>svg{display:block;max-width:100%;height:au
 .pa input,.ds input{position:absolute;opacity:0;width:1px;height:1px}
 .o{display:grid;place-items:center;width:2.15rem;height:2.15rem;border:2px solid #7c879d;border-radius:50%;font:700 .9rem Lexend,sans-serif;background:#fff}
 input:checked+.o{background:var(--navy);border-color:var(--navy);color:#fff}
-input:focus-visible+.o{outline:3px solid var(--mon);outline-offset:2px}
 .o.dung{border-color:var(--dung)!important;box-shadow:0 0 0 3px #11694a40}
 input:checked+.o.dung{background:var(--dung)}input:checked+.o.sai{background:var(--sai);border-color:var(--sai)}
 .ds{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.5rem .65rem;align-items:center;padding:.6rem .25rem;border-top:1px dashed var(--vien)}
@@ -137,7 +129,10 @@ input:checked+.o.dung{background:var(--dung)}input:checked+.o.sai{background:var
 .luoi a.co{background:var(--navy);border-color:var(--navy);color:#fff}
 .phieu .nut{width:100%}
 
-/* Score & Review */
+.form{max-width:30rem;display:grid;gap:1rem;margin-top:1rem}
+.form input,.form select{width:100%;min-height:2.8rem;padding:.45rem .8rem;border:2px solid #94a3b8;border-radius:.6rem;background:#fff}
+.form label{font-weight:700;display:block;margin-bottom:.25rem}
+
 .diem{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:baseline;margin:.5rem 0 1rem}
 .diem .so{font-size:4.2rem;font-weight:800;color:var(--mon);line-height:1.05}
 .thanh{display:grid;grid-template-columns:minmax(0,1fr) 4.5rem;gap:.2rem 1rem;margin:.85rem 0}
@@ -145,14 +140,23 @@ input:checked+.o.dung{background:var(--dung)}input:checked+.o.sai{background:var
 .thanh i::after{content:"";display:block;height:100%;width:var(--p);background:var(--mon)}
 .thanh span+span{text-align:right;font-weight:700}
 .hai{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin:1.75rem 0}
-.bao{background:#fdeceb;color:#7d1a14;padding:.9rem 1.1rem;border-radius:.65rem;margin:1rem 0}
+.bao{background:#fdeceb;color:#7d1a14;padding:.9rem 1.1rem;border-radius:.65rem;margin:1rem 0;border:1px solid #f5c2be}
+.okbox{background:#ecfdf5;color:#065f46;padding:.9rem 1.1rem;border-radius:.65rem;margin:1rem 0;border:1px solid #a7f3d0}
 
-/* Projection Mode (Trình chiếu) */
+/* Dashboard Thống kê */
+.stat-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;margin:1.25rem 0}
+.stat-kpi{background:#fff;border:1px solid var(--vien);border-radius:.9rem;padding:1.1rem 1.25rem;box-shadow:var(--shadow-sm)}
+.stat-kpi b{display:block;font-family:Lexend,sans-serif;font-size:2rem;color:var(--navy);line-height:1.15}
+.stat-kpi span{font-size:.86rem;color:var(--phu)}
+.filters{display:flex;flex-wrap:wrap;gap:.85rem;align-items:end;margin:1rem 0 1.25rem}
+.filters label{font-size:.82rem;font-weight:700;color:var(--phu);display:block;margin-bottom:.25rem}
+.filters select{min-height:2.5rem;padding:.3rem .75rem;border:1.5px solid #94a3b8;border-radius:.55rem;background:#fff}
+.badge-warn{background:#fee2e2;color:#b91c1c;font-size:.78rem;font-weight:700;padding:.18rem .55rem;border-radius:999px;white-space:nowrap}
+.badge-ok{background:#dcfce7;color:#166534;font-size:.78rem;font-weight:700;padding:.18rem .55rem;border-radius:999px;white-space:nowrap}
+
+/* Trình chiếu */
 .slide-wrap{display:grid;gap:1rem}
 .slide-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;background:#fff;border:1px solid var(--vien);border-radius:.85rem;padding:.75rem 1rem;box-shadow:var(--shadow-sm)}
-.slide-modes{display:flex;gap:.4rem;flex-wrap:wrap}
-.slide-modes button{border:1px solid var(--vien);background:var(--nen);padding:.4rem .85rem;border-radius:.5rem;font-weight:700;font-size:.88rem;cursor:pointer}
-.slide-modes button.on{background:var(--chieu);border-color:var(--chieu);color:#fff}
 .slide-count{font-family:Lexend,sans-serif;font-weight:800;font-size:1.05rem;color:var(--chieu)}
 .slide-stage{background:#fff;border:2px solid var(--vien);border-radius:1.15rem;padding:2.2rem 2.4rem;box-shadow:var(--shadow);min-height:24rem;display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(1.18rem,2vw,1.5rem);line-height:1.58}
 .slide-q-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
@@ -162,22 +166,15 @@ input:checked+.o.dung{background:var(--dung)}input:checked+.o.sai{background:var
 .slide-opt{border:2px solid var(--vien);border-radius:.8rem;padding:.85rem 1.05rem;display:flex;gap:.75rem;align-items:center;background:#f8fafc}
 .slide-opt .k{width:2.3rem;height:2.3rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:Lexend,sans-serif;font-weight:800;flex-shrink:0}
 .slide-opt.right{border-color:var(--dung);background:#ecfdf5}.slide-opt.right .k{background:var(--dung)}
-.slide-ds{display:grid;gap:.65rem;margin-top:1.25rem}
-.slide-ds-row{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.7rem 1rem;border-radius:.7rem;border:1px solid var(--vien);background:#f8fafc}
-.slide-ds-row .tag{font-family:Lexend,sans-serif;font-weight:800;font-size:.9rem;padding:.2rem .65rem;border-radius:999px;white-space:nowrap}
-.tag.d{background:#dcfce7;color:var(--dung)}.tag.s{background:#fee2e2;color:var(--sai)}
 .slide-ans{margin-top:1.5rem;padding:1.1rem 1.3rem;border-radius:.85rem;background:#ecfdf5;border:2px solid var(--dung);font-size:.95em}
-.slide-ans b{color:var(--dung)}
 .slide-nav{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center;margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid var(--vien)}
 .slide-hint{font-size:.82rem;color:var(--phu);text-align:center}
 
 footer{background:var(--navy);color:#cbd5e1;padding:1.4rem 0;font-size:.88rem;margin-top:auto}
-footer .khung{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;align-items:center}
 
 @media(max-width:860px){
   .grades{grid-template-columns:1fr;margin-top:-1.75rem}
   .gcard:hover .gmenu{display:none}
-  .gcard.open .gmenu{display:grid;position:static;margin-top:.65rem;box-shadow:none}
   .lam,.hai{grid-template-columns:minmax(0,1fr);gap:1.15rem}
   .phieu{order:-1;top:3.85rem;z-index:10;display:grid;grid-template-columns:1fr auto;align-items:center;padding:.6rem .9rem}
   .phieu .luoi{display:none}.phieu .nut{width:auto}.gio{font-size:1.5rem}
@@ -190,12 +187,15 @@ footer .khung{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space
 <header>
   <div class="khung">
     <a class="brand" href="#/"><span class="brand-dot">∑</span><span>Toán THPT</span></a>
-    <span class="gv" id="tacgia"></span>
+    <div class="hdr-right">
+      <a class="stats-btn" href="#/thong-ke">📊 Thống kê GV</a>
+      <span class="gv" id="tacgia"></span>
+    </div>
   </div>
 </header>
 <main id="main" tabindex="-1"></main>
 <footer><div class="khung"><span id="chan"></span></div></footer>
-<script type="application/json" id="dulieu">{"tenTrang": "Toán THPT", "gioiThieu": "Hệ thống bài giảng, luyện tập trắc nghiệm, kiểm tra tính giờ và trình chiếu trên lớp theo chương trình GDPT 2018.", "tacGia": "GV Hồ Thị Ngọc Trinh", "bai": [{"ma": "toan-10-vecto", "mon": "Toán", "lop": "10", "ten": "Chương IV: Vectơ", "muc": [{"tieuDe": "1. Khái niệm vectơ", "khoi": [{"loai": "doan", "noiDung": "Vectơ là một đoạn thẳng có hướng. Vectơ có điểm đầu \\(A\\) và điểm cuối \\(B\\) được kí hiệu là \\(\\overrightarrow{AB}\\), có độ dài \\(|\\overrightarrow{AB}| = AB\\)."}, {"loai": "y", "cacY": ["Hai vectơ cùng phương nếu giá của chúng song song hoặc trùng nhau.", "Hai vectơ bằng nhau khi và chỉ khi chúng cùng hướng và cùng độ dài.", "Vectơ-không \\(\\vec{0}\\) có độ dài bằng \\(0\\) và cùng hướng với mọi vectơ."]}, {"loai": "luuy", "noiDung": "Hai vectơ cùng phương có thể cùng hướng hoặc ngược hướng."}]}, {"tieuDe": "2. Tổng, hiệu và tích với một số", "khoi": [{"loai": "congthuc", "noiDung": "\\[\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC} \\qquad \\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}\\]"}, {"loai": "hinh", "svg": "\u003csvg viewBox=\"0 0 360 180\" width=\"360\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1f4fbf\"/>\u003c/marker>\u003cmarker id=\"arr2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#b3261e\"/>\u003c/marker>\u003c/defs>\u003crect width=\"360\" height=\"180\" fill=\"#f8fafc\" rx=\"8\"/>\u003cline x1=\"210\" y1=\"140\" x2=\"290\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\u003cline x1=\"130\" y1=\"50\" x2=\"290\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\u003cline x1=\"50\" y1=\"140\" x2=\"206\" y2=\"140\" stroke=\"#1f4fbf\" stroke-width=\"2.5\" marker-end=\"url(#arr)\"/>\u003cline x1=\"50\" y1=\"140\" x2=\"127\" y2=\"53\" stroke=\"#1f4fbf\" stroke-width=\"2.5\" marker-end=\"url(#arr)\"/>\u003cline x1=\"50\" y1=\"140\" x2=\"286\" y2=\"52\" stroke=\"#b3261e\" stroke-width=\"2.8\" marker-end=\"url(#arr2)\"/>\u003ccircle cx=\"50\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"210\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"130\" cy=\"50\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"290\" cy=\"50\" r=\"3.5\" fill=\"#172033\"/>\u003ctext x=\"36\" y=\"156\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">A\u003c/text>\u003ctext x=\"210\" y=\"160\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">B\u003c/text>\u003ctext x=\"115\" y=\"42\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">D\u003c/text>\u003ctext x=\"296\" y=\"46\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">C\u003c/text>\u003ctext x=\"120\" y=\"158\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" fill=\"#1f4fbf\">a\u003c/text>\u003ctext x=\"72\" y=\"90\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" fill=\"#1f4fbf\">b\u003c/text>\u003ctext x=\"175\" y=\"88\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#b3261e\">a + b\u003c/text>\u003c/svg>", "moTa": "Quy tắc hình bình hành: \\(\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}\\)."}, {"loai": "y", "cacY": ["Trung điểm \\(I\\) của đoạn \\(AB\\): \\(\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}\\).", "Trọng tâm \\(G\\) của tam giác \\(ABC\\): \\(\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}\\)."]}, {"loai": "vidu", "noiDung": "Cho hình bình hành \\(ABCD\\). Rút gọn \\(\\overrightarrow{AB} + \\overrightarrow{AD} - \\overrightarrow{AC}\\).", "loiGiai": "Theo quy tắc hình bình hành, \\(\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}\\).\nDo đó \\(\\overrightarrow{AB} + \\overrightarrow{AD} - \\overrightarrow{AC} = \\overrightarrow{AC} - \\overrightarrow{AC} = \\vec{0}\\)."}]}, {"tieuDe": "3. Tọa độ của vectơ", "khoi": [{"loai": "bang", "dau": ["Đại lượng", "Công thức"], "hang": [["\\(\\overrightarrow{AB}\\) với \\(A(x_A;y_A), B(x_B;y_B)\\)", "\\((x_B - x_A;\\, y_B - y_A)\\)"], ["Độ dài \\(\\vec{u} = (x; y)\\)", "\\(|\\vec{u}| = \\sqrt{x^2 + y^2}\\)"], ["Trung điểm \\(I\\) của \\(AB\\)", "\\(\\left(\\dfrac{x_A+x_B}{2};\\, \\dfrac{y_A+y_B}{2}\\right)\\)"], ["Trọng tâm \\(G\\) của \\(\\triangle ABC\\)", "\\(\\left(\\dfrac{x_A+x_B+x_C}{3};\\, \\dfrac{y_A+y_B+y_C}{3}\\right)\\)"]]}]}, {"tieuDe": "4. Tích vô hướng của hai vectơ", "khoi": [{"loai": "congthuc", "noiDung": "\\[\\vec{u} \\cdot \\vec{v} = |\\vec{u}|\\,|\\vec{v}|\\,\\cos(\\vec{u}, \\vec{v}) = x_1x_2 + y_1y_2\\]"}, {"loai": "luuy", "noiDung": "Hai vectơ \\(\\vec{u}, \\vec{v}\\) vuông góc khi và chỉ khi \\(\\vec{u} \\cdot \\vec{v} = 0\\)."}, {"loai": "vidu", "noiDung": "Tính tích vô hướng của \\(\\vec{u} = (3; -2)\\) và \\(\\vec{v} = (4; 6)\\).", "loiGiai": "\\(\\vec{u} \\cdot \\vec{v} = 3 \\cdot 4 + (-2) \\cdot 6 = 12 - 12 = 0\\), nên hai vectơ vuông góc."}]}], "luyenTap": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "de": "Khẳng định nào sau đây đúng về hai vectơ bằng nhau?", "pa": ["Cùng hướng và cùng độ dài", "Cùng phương và khác độ dài", "Cùng độ dài và ngược hướng", "Chỉ cần có giá song song"], "dung": 0, "giaiThich": "Theo định nghĩa, hai vectơ bằng nhau khi và chỉ khi chúng cùng hướng và cùng độ dài.", "id": "L1", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "de": "Vectơ nào sau đây cùng hướng với mọi vectơ?", "pa": ["Vectơ đơn vị", "Vectơ-không", "Vectơ đối của vectơ đơn vị", "Không có vectơ nào"], "dung": 1, "giaiThich": "Theo quy ước, vectơ-không \\(\\vec{0}\\) cùng phương, cùng hướng với mọi vectơ.", "id": "L2", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tổng, hiệu và tích với số", "de": "Với ba điểm \\(A, B, C\\) bất kì, đẳng thức nào sau đây đúng?", "pa": ["\\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CA}\\)", "\\(\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{BC}\\)", "\\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}\\)", "\\(\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}\\)"], "dung": 2, "giaiThich": "Theo quy tắc ba điểm, \\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}\\).", "id": "L3", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tổng, hiệu và tích với số", "de": "Cho hình bình hành \\(ABCD\\). Vectơ nào bằng vectơ \\(\\overrightarrow{AB} + \\overrightarrow{AD}\\)?", "pa": ["\\(\\overrightarrow{BD}\\)", "\\(\\overrightarrow{DB}\\)", "\\(\\overrightarrow{CA}\\)", "\\(\\overrightarrow{AC}\\)"], "dung": 3, "giaiThich": "Theo quy tắc hình bình hành, \\(\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}\\).", "id": "L4", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "de": "Trong mặt phẳng tọa độ \\(Oxy\\), cho \\(A(1; 2)\\) và \\(B(4; 6)\\). Độ dài vectơ \\(\\overrightarrow{AB}\\) là", "pa": ["\\(5\\)", "\\(4\\)", "\\(3\\)", "\\(7\\)"], "dung": 0, "giaiThich": "\\(\\overrightarrow{AB} = (4-1; 6-2) = (3; 4)\\), nên \\(|\\overrightarrow{AB}| = \\sqrt{3^2+4^2} = 5\\).", "id": "L5", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "de": "Cho \\(\\vec{u} = (2; -1)\\) và \\(\\vec{v} = (1; 3)\\). Tọa độ của vectơ \\(2\\vec{u} - \\vec{v}\\) là", "pa": ["\\((5; 1)\\)", "\\((3; -5)\\)", "\\((3; 1)\\)", "\\((1; -4)\\)"], "dung": 1, "giaiThich": "\\(2\\vec{u} = (4; -2)\\), suy ra \\(2\\vec{u} - \\vec{v} = (4-1; -2-3) = (3; -5)\\).", "id": "L6", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tích vô hướng", "de": "Cho \\(\\vec{u} = (3; -2)\\) và \\(\\vec{v} = (4; 6)\\). Tích vô hướng \\(\\vec{u} \\cdot \\vec{v}\\) bằng", "pa": ["\\(24\\)", "\\(-24\\)", "\\(0\\)", "\\(12\\)"], "dung": 2, "giaiThich": "\\(\\vec{u} \\cdot \\vec{v} = 3\\cdot 4 + (-2)\\cdot 6 = 12 - 12 = 0\\).", "id": "L7", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tích vô hướng", "de": "Cho \\(|\\vec{a}| = 3\\), \\(|\\vec{b}| = 4\\) và góc \\((\\vec{a}, \\vec{b}) = 60^\\circ\\). Giá trị \\(\\vec{a} \\cdot \\vec{b}\\) là", "pa": ["\\(12\\)", "\\(6\\sqrt{3}\\)", "\\(-6\\)", "\\(6\\)"], "dung": 3, "giaiThich": "\\(\\vec{a} \\cdot \\vec{b} = 3 \\cdot 4 \\cdot \\cos 60^\\circ = 12 \\cdot \\dfrac{1}{2} = 6\\).", "id": "L8", "diem": 0.25}, {"loai": "tln", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "de": "Cho tam giác \\(ABC\\) với \\(A(1; 1), B(5; 1), C(3; 4)\\). Tung độ trọng tâm \\(G\\) của tam giác bằng bao nhiêu?", "dapAn": ["2"], "giaiThich": "\\(y_G = \\dfrac{1+1+4}{3} = 2\\).", "id": "L9", "diem": 0.25}, {"loai": "tln", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "de": "Tìm số thực \\(m\\) để hai vectơ \\(\\vec{u} = (1; 2)\\) và \\(\\vec{v} = (m; -3)\\) vuông góc với nhau.", "dapAn": ["6"], "giaiThich": "\\(\\vec{u} \\perp \\vec{v} \\Leftrightarrow 1\\cdot m + 2\\cdot(-3) = 0 \\Leftrightarrow m = 6\\).", "id": "L10", "diem": 0.25}], "kiemTra": {"phut": 15, "cham": "trang", "cauHoi": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "diem": 0.25, "de": "Cho lục giác đều \\(ABCDEF\\) tâm \\(O\\). Số vectơ khác \\(\\vec{0}\\) cùng phương với \\(\\overrightarrow{OA}\\) có điểm đầu và điểm cuối là các đỉnh của lục giác là", "pa": ["\\(2\\)", "\\(3\\)", "\\(4\\)", "\\(6\\)"], "dung": 3, "giaiThich": "Các cặp điểm tạo vectơ cùng phương với \\(\\overrightarrow{OA}\\) là \\(A, D\\); \\(B, C\\); \\(E, F\\). Mỗi cặp có 2 vectơ ngược hướng, tổng cộng 6 vectơ.", "id": "K1"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "diem": 0.25, "de": "Hai vectơ \\(\\vec{a}\\) và \\(\\vec{b}\\) được gọi là đối nhau nếu chúng", "pa": ["Cùng hướng và cùng độ dài", "Ngược hướng và cùng độ dài", "Cùng phương và khác độ dài", "Vuông góc với nhau"], "dung": 1, "giaiThich": "Hai vectơ đối nhau khi chúng ngược hướng và có cùng độ dài.", "id": "K2"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.25, "de": "Với bốn điểm bất kì \\(M, N, P, Q\\), tổng \\(\\overrightarrow{MN} + \\overrightarrow{NP} + \\overrightarrow{PQ}\\) bằng", "pa": ["\\(\\overrightarrow{MQ}\\)", "\\(\\overrightarrow{QM}\\)", "\\(\\overrightarrow{MP}\\)", "\\(\\vec{0}\\)"], "dung": 0, "giaiThich": "Áp dụng quy tắc ba điểm liên tiếp: \\((\\overrightarrow{MN} + \\overrightarrow{NP}) + \\overrightarrow{PQ} = \\overrightarrow{MP} + \\overrightarrow{PQ} = \\overrightarrow{MQ}\\).", "id": "K3"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.25, "de": "Nếu \\(I\\) là trung điểm của đoạn thẳng \\(AB\\) thì với điểm \\(M\\) bất kì ta có", "pa": ["\\(\\overrightarrow{MA} + \\overrightarrow{MB} = \\overrightarrow{MI}\\)", "\\(\\overrightarrow{MA} - \\overrightarrow{MB} = 2\\overrightarrow{MI}\\)", "\\(\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}\\)", "\\(\\overrightarrow{MA} + \\overrightarrow{MB} = \\vec{0}\\)"], "dung": 2, "giaiThich": "Theo tính chất trung điểm, \\(\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}\\).", "id": "K4"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Trung điểm \\(I\\) của đoạn thẳng \\(AB\\) với \\(A(-2; 3)\\) và \\(B(4; -5)\\) có tọa độ là", "pa": ["\\((1; -1)\\)", "\\((3; -4)\\)", "\\((2; -2)\\)", "\\((-3; 4)\\)"], "dung": 0, "giaiThich": "\\(I\\left(\\dfrac{-2+4}{2}; \\dfrac{3+(-5)}{2}\\right) = (1; -1)\\).", "id": "K5"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Cho \\(\\vec{a} = (1; -2)\\) và \\(\\vec{b} = (3; 4)\\). Độ dài của vectơ \\(\\vec{a} + \\vec{b}\\) là", "pa": ["\\(20\\)", "\\(\\sqrt{10}\\)", "\\(6\\)", "\\(2\\sqrt{5}\\)"], "dung": 3, "giaiThich": "\\(\\vec{a} + \\vec{b} = (4; 2)\\), nên \\(|\\vec{a} + \\vec{b}| = \\sqrt{4^2 + 2^2} = \\sqrt{20} = 2\\sqrt{5}\\).", "id": "K6"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Tìm \\(m\\) để hai vectơ \\(\\vec{a} = (-1; 2)\\) và \\(\\vec{b} = (4; m)\\) cùng phương.", "pa": ["\\(m = 8\\)", "\\(m = -8\\)", "\\(m = 2\\)", "\\(m = -2\\)"], "dung": 1, "giaiThich": "Hai vectơ cùng phương khi \\((-1)\\cdot m - 2\\cdot 4 = 0 \\Leftrightarrow m = -8\\).", "id": "K7"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tích vô hướng", "diem": 0.25, "de": "Cho \\(\\vec{u} = (1; 3)\\) và \\(\\vec{v} = (2; -1)\\). Giá trị của \\(\\vec{u} \\cdot \\vec{v}\\) là", "pa": ["\\(5\\)", "\\(1\\)", "\\(-1\\)", "\\(-5\\)"], "dung": 2, "giaiThich": "\\(\\vec{u} \\cdot \\vec{v} = 1\\cdot 2 + 3\\cdot(-1) = -1\\).", "id": "K8"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tích vô hướng", "diem": 0.25, "de": "Cho \\(|\\vec{a}| = 2\\), \\(|\\vec{b}| = 5\\) và \\(\\cos(\\vec{a}, \\vec{b}) = \\dfrac{1}{2}\\). Giá trị của \\(|\\vec{a} + \\vec{b}|^2\\) là", "pa": ["\\(29\\)", "\\(49\\)", "\\(19\\)", "\\(39\\)"], "dung": 3, "giaiThich": "\\(|\\vec{a}+\\vec{b}|^2 = |\\vec{a}|^2 + |\\vec{b}|^2 + 2\\vec{a}\\cdot\\vec{b} = 4 + 25 + 2\\cdot 2\\cdot 5\\cdot\\dfrac{1}{2} = 39\\).", "id": "K9"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "diem": 0.25, "de": "Trong mặt phẳng \\(Oxy\\), cho tam giác \\(ABC\\) với \\(A(0; 0), B(3; 4), C(6; 0)\\). Giá trị \\(\\cos A\\) bằng", "pa": ["\\(\\dfrac{3}{5}\\)", "\\(\\dfrac{4}{5}\\)", "\\(\\dfrac{1}{2}\\)", "\\(0\\)"], "dung": 0, "giaiThich": "\\(\\overrightarrow{AB} = (3; 4)\\), \\(\\overrightarrow{AC} = (6; 0)\\). Ta có \\(\\cos A = \\dfrac{3\\cdot 6 + 4\\cdot 0}{5\\cdot 6} = \\dfrac{18}{30} = \\dfrac{3}{5}\\).", "id": "K10"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.25, "de": "Cho \\(\\vec{a} = (2; -1)\\), \\(\\vec{b} = (1; 3)\\) và \\(\\vec{c} = (4; 5)\\). Nếu \\(\\vec{c} = x\\vec{a} + y\\vec{b}\\) thì \\(x + y\\) bằng", "pa": ["\\(2\\)", "\\(4\\)", "\\(3\\)", "\\(5\\)"], "dung": 2, "giaiThich": "Giải hệ \\(2x+y=4\\) và \\(-x+3y=5\\), được \\(x=1, y=2\\). Suy ra \\(x+y=3\\).", "id": "K11"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Cho \\(A(2; 1)\\) và \\(B(6; 4)\\). Điểm \\(M\\) trên trục \\(Ox\\) sao cho \\(MA + MB\\) nhỏ nhất có hoành độ là", "pa": ["\\(2\\)", "\\(2{,}8\\)", "\\(3\\)", "\\(4\\)"], "dung": 1, "giaiThich": "Lấy \\(B'(6; -4)\\) đối xứng với \\(B\\) qua \\(Ox\\). Khi đó \\(M\\) là giao điểm của \\(AB'\\) với \\(Ox\\). Phương trình \\(AB'\\): \\(y-1 = -\\dfrac{5}{4}(x-2)\\). Cho \\(y=0\\) được \\(x = 2{,}8\\).", "id": "K12"}, {"loai": "ds", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 2.0, "svg": "\u003csvg viewBox=\"0 0 280 180\" width=\"280\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect width=\"280\" height=\"180\" fill=\"#f8fafc\" rx=\"8\"/>\u003cpolygon points=\"60,140 220,140 140,60\" fill=\"#e0e7ff\" stroke=\"#1f4fbf\" stroke-width=\"2.2\"/>\u003ccircle cx=\"60\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"140\" cy=\"60\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"220\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ctext x=\"42\" y=\"152\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#172033\">A(1;2)\u003c/text>\u003ctext x=\"120\" y=\"46\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#172033\">B(3;4)\u003c/text>\u003ctext x=\"200\" y=\"156\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#172033\">C(5;2)\u003c/text>\u003c/svg>", "de": "Trong mặt phẳng tọa độ \\(Oxy\\), cho ba điểm \\(A(1; 2), B(3; 4), C(5; 2)\\). Xét tính đúng sai của các khẳng định sau:", "y": [{"noiDung": "\\(\\overrightarrow{AB} = (2; 2)\\).", "dung": true}, {"noiDung": "\\(\\overrightarrow{AC} = (4; 2)\\).", "dung": false}, {"noiDung": "Tam giác \\(ABC\\) vuông tại \\(B\\).", "dung": true}, {"noiDung": "Tam giác \\(ABC\\) có \\(AB = BC\\).", "dung": true}], "giaiThich": "\\(\\overrightarrow{AB}=(2;2)\\), \\(\\overrightarrow{AC}=(4;0)\\), \\(\\overrightarrow{CB}=(-2;2)\\). Ta có \\(\\overrightarrow{AB}\\cdot\\overrightarrow{CB} = -4+4=0\\) và \\(|\\overrightarrow{AB}|=|\\overrightarrow{CB}|=2\\sqrt{2}\\).", "id": "K13"}, {"loai": "ds", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "diem": 2.0, "de": "Cho hai vectơ \\(\\vec{u} = (3; 4)\\) và \\(\\vec{v} = (-4; 3)\\). Xét tính đúng sai của các khẳng định sau:", "y": [{"noiDung": "\\(|\\vec{u}| = |\\vec{v}| = 5\\).", "dung": true}, {"noiDung": "\\(\\vec{u}\\) và \\(\\vec{v}\\) vuông góc với nhau.", "dung": true}, {"noiDung": "\\(|\\vec{u} + \\vec{v}| = 10\\).", "dung": false}, {"noiDung": "\\((\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) = 0\\).", "dung": true}], "giaiThich": "\\(|\\vec{u}|=|\\vec{v}|=5\\) và \\(\\vec{u}\\cdot\\vec{v}=-12+12=0\\). Do đó \\(|\\vec{u}+\\vec{v}|=\\sqrt{5^2+5^2}=5\\sqrt{2}\\), còn \\((\\vec{u}+\\vec{v})\\cdot(\\vec{u}-\\vec{v})=|\\vec{u}|^2-|\\vec{v}|^2=0\\).", "id": "K14"}, {"loai": "tln", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "diem": 0.75, "de": "Tính độ dài của vectơ \\(\\vec{u} = (6; -8)\\).", "dapAn": ["10"], "giaiThich": "\\(|\\vec{u}| = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = 10\\).", "id": "K15"}, {"loai": "tln", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 0.75, "de": "Tính khoảng cách giữa hai điểm \\(A(1; 3)\\) và \\(B(-2; 7)\\).", "dapAn": ["5"], "giaiThich": "\\(\\overrightarrow{AB} = (-3; 4)\\), nên \\(AB = \\sqrt{(-3)^2 + 4^2} = 5\\).", "id": "K16"}, {"loai": "tln", "mucDo": "Thông hiểu", "chuDe": "Tích vô hướng", "diem": 0.75, "de": "Tính tích vô hướng \\(\\vec{u} \\cdot \\vec{v}\\) biết \\(\\vec{u} = (2; 1)\\) và \\(\\vec{v} = (3; -4)\\).", "dapAn": ["2"], "giaiThich": "\\(\\vec{u} \\cdot \\vec{v} = 2\\cdot 3 + 1\\cdot(-4) = 6 - 4 = 2\\).", "id": "K17"}, {"loai": "tln", "mucDo": "Vận dụng", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.75, "de": "Hai lực \\(\\vec{F}_1, \\vec{F}_2\\) vuông góc với nhau có độ lớn lần lượt là \\(30\\text{ N}\\) và \\(40\\text{ N}\\), cùng tác dụng vào một vật. Độ lớn hợp lực bằng bao nhiêu Niutơn?", "dapAn": ["50", "50N", "50 N"], "giaiThich": "Vì \\(\\vec{F}_1 \\perp \\vec{F}_2\\) nên \\(|\\vec{F}_1 + \\vec{F}_2| = \\sqrt{30^2 + 40^2} = 50\\text{ N}\\).", "id": "K18"}]}, "ky": "Cuối kỳ 1", "nguon": "GDPT 2018 • Tự ôn tập"}, {"ma": "toan-10-chuong-5-de-1", "mon": "Toán", "lop": "10", "ky": "Cuối kỳ 1", "nguon": "Kết nối tri thức • Đề số 1", "ten": "Chương V: Các số đặc trưng của mẫu số liệu không ghép nhóm — Đề số 1", "muc": [{"tieuDe": "1. Số gần đúng và sai số", "khoi": [{"loai": "y", "cacY": ["Sai số tuyệt đối: \\(\\Delta_a = |\\bar{a} - a| \\le d\\), trong đó \\(d\\) là độ chính xác.", "Sai số tương đối: \\(\\delta_a = \\dfrac{\\Delta_a}{|a|} \\le \\dfrac{d}{|a|}\\).", "Quy tắc làm tròn số gần đúng với độ chính xác \\(d\\): làm tròn đến hàng kế trước hàng của chữ số khác 0 đầu tiên bên trái của \\(d\\) (ví dụ \\(d = 0{,}002\\) thì làm tròn đến hàng phần trăm)."]}]}, {"tieuDe": "2. Các số đặc trưng đo xu thế trung tâm", "khoi": [{"loai": "bang", "dau": ["Số đặc trưng", "Cách xác định (mẫu \\(n\\) số liệu đã sắp xếp không giảm)"], "hang": [["Số trung bình \\(\\bar{x}\\)", "\\(\\bar{x} = \\dfrac{x_1 + x_2 + \\dots + x_n}{n}\\)"], ["Trung vị \\(M_e\\) (\\(Q_2\\))", "\\(n\\) lẻ: giá trị chính giữa; \\(n\\) chẵn: trung bình cộng hai giá trị giữa"], ["Tứ phân vị \\(Q_1, Q_3\\)", "\\(Q_1\\) là trung vị nửa dữ liệu bên trái \\(Q_2\\); \\(Q_3\\) là trung vị nửa bên phải \\(Q_2\\)"], ["Mốt \\(M_o\\)", "Giá trị xuất hiện với tần số lớn nhất trong mẫu"]]}, {"loai": "luuy", "noiDung": "Khi mẫu số liệu có giá trị bất thường (quá lớn hoặc quá nhỏ), nên dùng trung vị thay cho số trung bình."}]}, {"tieuDe": "3. Các số đặc trưng đo độ phân tán", "khoi": [{"loai": "congthuc", "noiDung": "\\[R = x_{\\max} - x_{\\min} \\qquad \\Delta_Q = Q_3 - Q_1 \\qquad s^2 = \\dfrac{1}{n}\\sum_{i=1}^n (x_i - \\bar{x})^2 \\qquad s = \\sqrt{s^2}\\]"}, {"loai": "y", "cacY": ["Giá trị \\(x\\) được xem là bất thường (ngoại lệ) nếu \\(x > Q_3 + 1{,}5\\Delta_Q\\) hoặc \\(x \u003c Q_1 - 1{,}5\\Delta_Q\\)."]}, {"loai": "vidu", "noiDung": "Tính số trung bình, phương sai và độ lệch chuẩn của mẫu \\(2; 4; 6; 8; 10\\).", "loiGiai": "\\(\\bar{x} = \\dfrac{2+4+6+8+10}{5} = 6\\).\n\\(s^2 = \\dfrac{(2-6)^2+(4-6)^2+(6-6)^2+(8-6)^2+(10-6)^2}{5} = \\dfrac{40}{5} = 8\\).\n\\(s = \\sqrt{8} = 2\\sqrt{2}\\)."}]}], "luyenTap": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Số gần đúng và sai số", "de": "Cho số gần đúng \\(a = 12{,}3456\\) với độ chính xác \\(d = 0{,}002\\). Số quy tròn của \\(a\\) là", "pa": ["\\(12{,}35\\)", "\\(12{,}34\\)", "\\(12{,}3\\)", "\\(12{,}346\\)"], "dung": 0, "giaiThich": "Độ chính xác \\(d = 0{,}002\\) có chữ số khác 0 đầu tiên ở hàng phần nghìn nên làm tròn \\(a\\) đến hàng phần trăm, được \\(12{,}35\\).", "id": "L1", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Xu thế trung tâm", "de": "Mốt của mẫu số liệu \\(5; 7; 7; 8; 9; 10; 7\\) là", "pa": ["\\(8\\)", "\\(7\\)", "\\(9\\)", "\\(5\\)"], "dung": 1, "giaiThich": "Giá trị \\(7\\) xuất hiện nhiều nhất (3 lần), nên mốt \\(M_o = 7\\).", "id": "L2", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Độ phân tán", "de": "Khoảng biến thiên \\(R\\) của mẫu số liệu \\(2; 4; 6; 8; 10\\) là", "pa": ["\\(6\\)", "\\(10\\)", "\\(8\\)", "\\(4\\)"], "dung": 2, "giaiThich": "\\(R = x_{\\max} - x_{\\min} = 10 - 2 = 8\\).", "id": "L3", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Xu thế trung tâm", "de": "Số trung bình của mẫu số liệu \\(2; 4; 6; 8; 10\\) bằng", "pa": ["\\(5\\)", "\\(7\\)", "\\(8\\)", "\\(6\\)"], "dung": 3, "giaiThich": "\\(\\bar{x} = \\dfrac{2+4+6+8+10}{5} = 6\\).", "id": "L4", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Độ phân tán", "de": "Phương sai \\(s^2\\) của mẫu số liệu \\(2; 4; 6; 8; 10\\) bằng", "pa": ["\\(8\\)", "\\(10\\)", "\\(4\\)", "\\(2\\sqrt{2}\\)"], "dung": 0, "giaiThich": "\\(s^2 = \\dfrac{16+4+0+4+16}{5} = \\dfrac{40}{5} = 8\\).", "id": "L5", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Độ phân tán", "de": "Độ lệch chuẩn \\(s\\) của mẫu số liệu \\(2; 4; 6; 8; 10\\) bằng", "pa": ["\\(8\\)", "\\(2\\sqrt{2}\\)", "\\(4\\)", "\\(\\sqrt{2}\\)"], "dung": 1, "giaiThich": "\\(s = \\sqrt{s^2} = \\sqrt{8} = 2\\sqrt{2}\\).", "id": "L6", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Xu thế trung tâm", "de": "Cho mẫu số liệu đã sắp xếp: \\(1; 3; 4; 5; 7; 8; 10; 12\\). Tứ phân vị thứ nhất \\(Q_1\\) là", "pa": ["\\(3\\)", "\\(4\\)", "\\(3{,}5\\)", "\\(6\\)"], "dung": 2, "giaiThich": "Nửa dưới gồm 4 giá trị \\(1; 3; 4; 5\\), nên \\(Q_1 = \\dfrac{3+4}{2} = 3{,}5\\).", "id": "L7", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Độ phân tán", "de": "Cho mẫu số liệu \\(1; 3; 4; 5; 7; 8; 10; 12\\). Khoảng tứ phân vị \\(\\Delta_Q\\) bằng", "pa": ["\\(9\\)", "\\(11\\)", "\\(6\\)", "\\(5{,}5\\)"], "dung": 3, "giaiThich": "\\(Q_1 = 3{,}5\\), \\(Q_3 = \\dfrac{8+10}{2} = 9\\). Suy ra \\(\\Delta_Q = 9 - 3{,}5 = 5{,}5\\).", "id": "L8", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Xu thế trung tâm", "de": "Khi mẫu số liệu có chứa giá trị bất thường quá lớn, đại lượng nào ít bị ảnh hưởng nhất?", "pa": ["Trung vị", "Số trung bình", "Khoảng biến thiên", "Phương sai"], "dung": 0, "giaiThich": "Trung vị chỉ phụ thuộc vào vị trí ở giữa mẫu nên ít bị ảnh hưởng bởi giá trị ngoại lệ.", "id": "L9", "diem": 0.25}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Độ phân tán", "de": "Một mẫu số liệu có \\(Q_1 = 10\\) và \\(Q_3 = 20\\). Giá trị nào sau đây được xem là giá trị bất thường?", "pa": ["\\(30\\)", "\\(36\\)", "\\(25\\)", "\\(0\\)"], "dung": 1, "giaiThich": "\\(\\Delta_Q = 10\\). Ngưỡng trên là \\(Q_3 + 1{,}5\\Delta_Q = 35\\); ngưỡng dưới là \\(Q_1 - 1{,}5\\Delta_Q = -5\\). Vì \\(36 > 35\\) nên \\(36\\) là bất thường.", "id": "L10", "diem": 0.25}], "kiemTra": {"phut": 15, "cham": "trang", "cauHoi": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Số gần đúng và sai số", "diem": 1, "de": "Nếu \\(\\bar{a}\\) là số đúng và \\(a\\) là số gần đúng của \\(\\bar{a}\\) thì sai số tuyệt đối của \\(a\\) là", "pa": ["\\(|\\bar{a} + a|\\)", "\\(\\bar{a} - a\\)", "\\(\\dfrac{|\\bar{a}-a|}{|a|}\\)", "\\(|\\bar{a} - a|\\)"], "dung": 3, "giaiThich": "Theo định nghĩa, sai số tuyệt đối là \\(\\Delta_a = |\\bar{a} - a|\\).", "id": "K1"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Số gần đúng và sai số", "diem": 1, "de": "Phép đo cho kết quả \\(a = 25 \\pm 0{,}05\\text{ cm}\\). Sai số tương đối của phép đo không vượt quá", "pa": ["\\(0{,}2\\%\\)", "\\(0{,}5\\%\\)", "\\(2\\%\\)", "\\(0{,}05\\%\\)"], "dung": 0, "giaiThich": "\\(\\delta_a \\le \\dfrac{0{,}05}{25} = 0{,}002 = 0{,}2\\%\\).", "id": "K2"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Xu thế trung tâm", "diem": 1, "de": "Cho mẫu số liệu \\(3; 5; 5; 7; 10\\). Trung vị \\(M_e\\) của mẫu là", "pa": ["\\(6\\)", "\\(5\\)", "\\(7\\)", "\\(3\\)"], "dung": 1, "giaiThich": "Mẫu có 5 giá trị đã sắp xếp, giá trị ở chính giữa là \\(5\\).", "id": "K3"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Độ phân tán", "diem": 1, "de": "Khoảng biến thiên \\(R\\) của mẫu số liệu \\(3; 5; 5; 7; 10\\) là", "pa": ["\\(5\\)", "\\(6\\)", "\\(7\\)", "\\(10\\)"], "dung": 2, "giaiThich": "\\(R = 10 - 3 = 7\\).", "id": "K4"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Độ phân tán", "diem": 1, "de": "Phương sai \\(s^2\\) của mẫu số liệu \\(3; 5; 5; 7; 10\\) bằng", "pa": ["\\(6\\)", "\\(7\\)", "\\(4\\)", "\\(5{,}6\\)"], "dung": 3, "giaiThich": "\\(\\bar{x} = 6\\). \\(s^2 = \\dfrac{(3-6)^2+(5-6)^2+(5-6)^2+(7-6)^2+(10-6)^2}{5} = \\dfrac{28}{5} = 5{,}6\\).", "id": "K5"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Độ phân tán", "diem": 1, "de": "Độ lệch chuẩn của mẫu số liệu \\(5; 5; 5; 5\\) bằng", "pa": ["\\(0\\)", "\\(5\\)", "\\(1\\)", "\\(2{,}5\\)"], "dung": 0, "giaiThich": "Tất cả giá trị đều bằng số trung bình \\(5\\) nên độ lệch chuẩn bằng \\(0\\).", "id": "K6"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Độ phân tán", "diem": 1, "de": "Phương sai của mẫu số liệu \\(4; 6; 8; 10\\) bằng", "pa": ["\\(4\\)", "\\(5\\)", "\\(6\\)", "\\(7\\)"], "dung": 1, "giaiThich": "\\(\\bar{x} = 7\\). \\(s^2 = \\dfrac{9+1+1+9}{4} = \\dfrac{20}{4} = 5\\).", "id": "K7"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Xu thế trung tâm", "diem": 1, "de": "Cho mẫu số liệu đã sắp xếp: \\(2; 4; 5; 6; 8; 9; 12\\). Tứ phân vị thứ ba \\(Q_3\\) là", "pa": ["\\(6\\)", "\\(8\\)", "\\(9\\)", "\\(12\\)"], "dung": 2, "giaiThich": "\\(Q_2 = 6\\), nửa trên gồm \\(8; 9; 12\\) nên trung vị nửa trên là \\(Q_3 = 9\\).", "id": "K8"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Độ phân tán", "diem": 1, "de": "Khoảng tứ phân vị \\(\\Delta_Q\\) của mẫu \\(2; 4; 5; 6; 8; 9; 12\\) bằng", "pa": ["\\(10\\)", "\\(4\\)", "\\(6\\)", "\\(5\\)"], "dung": 3, "giaiThich": "\\(Q_1 = 4\\) (trung vị \\(2; 4; 5\\)), \\(Q_3 = 9\\) (trung vị \\(8; 9; 12\\)). Do đó \\(\\Delta_Q = 9 - 4 = 5\\).", "id": "K9"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Số gần đúng và sai số", "diem": 1, "de": "Quy tròn số \\(a = 3745\\) với độ chính xác \\(d = 30\\) ta được", "pa": ["\\(3700\\)", "\\(3740\\)", "\\(3750\\)", "\\(3800\\)"], "dung": 0, "giaiThich": "Chữ số khác 0 đầu tiên của \\(d = 30\\) ở hàng chục nên làm tròn \\(a\\) đến hàng trăm, được \\(3700\\).", "id": "K10"}]}}, {"ma": "toan-12-chuong-2-de-1", "mon": "Toán", "lop": "12", "ky": "Cuối kỳ 1", "nguon": "Kết nối tri thức • Đề số 1", "ten": "Chương II: Vectơ và hệ trục tọa độ trong không gian — Đề số 1", "muc": [{"tieuDe": "1. Vectơ trong không gian", "khoi": [{"loai": "doan", "noiDung": "Trong không gian, các quy tắc cộng, trừ vectơ tương tự trong mặt phẳng. Đặc biệt với hình hộp \\(ABCD.A'B'C'D'\\), ta có quy tắc hình hộp:"}, {"loai": "congthuc", "noiDung": "\\[\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}\\]"}, {"loai": "luuy", "noiDung": "Với trọng tâm \\(G\\) của tứ diện \\(ABCD\\): \\(\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}+\\overrightarrow{GD}=\\vec{0}\\)."}]}, {"tieuDe": "2. Hệ trục tọa độ Oxyz", "khoi": [{"loai": "hinh", "svg": "\u003csvg viewBox=\"0 0 320 200\" width=\"320\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1d4ed8\"/>\u003c/marker>\u003c/defs>\u003crect width=\"320\" height=\"200\" fill=\"#f8fafc\" rx=\"8\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"120\" y2=\"25\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#ax)\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"275\" y2=\"130\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#ax)\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"45\" y2=\"180\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#ax)\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"120\" y2=\"85\" stroke=\"#be123c\" stroke-width=\"2.6\" marker-end=\"url(#ax)\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"165\" y2=\"130\" stroke=\"#0f766e\" stroke-width=\"2.6\" marker-end=\"url(#ax)\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"90\" y2=\"150\" stroke=\"#c2410c\" stroke-width=\"2.6\" marker-end=\"url(#ax)\"/>\u003ctext x=\"103\" y=\"124\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#14213d\">O\u003c/text>\u003ctext x=\"128\" y=\"28\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1d4ed8\">z\u003c/text>\u003ctext x=\"278\" y=\"135\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1d4ed8\">y\u003c/text>\u003ctext x=\"30\" y=\"186\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1d4ed8\">x\u003c/text>\u003ctext x=\"128\" y=\"92\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#be123c\">k\u003c/text>\u003ctext x=\"158\" y=\"148\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">j\u003c/text>\u003ctext x=\"80\" y=\"142\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#c2410c\">i\u003c/text>\u003c/svg>", "moTa": "Hệ trục tọa độ vuông góc \\(Oxyz\\) với ba vectơ đơn vị \\(\\vec{i}, \\vec{j}, \\vec{k}\\)."}, {"loai": "doan", "noiDung": "Với \\(\\vec{u} = x\\vec{i} + y\\vec{j} + z\\vec{k}\\), ta viết \\(\\vec{u} = (x; y; z)\\). Với \\(M(x;y;z)\\) thì \\(\\overrightarrow{OM}=(x;y;z)\\)."}]}, {"tieuDe": "3. Biểu thức tọa độ các phép toán vectơ", "khoi": [{"loai": "bang", "dau": ["Phép toán / Đại lượng", "Công thức với \\(\\vec{a}=(a_1;a_2;a_3), \\vec{b}=(b_1;b_2;b_3)\\)"], "hang": [["\\(\\vec{a} \\pm \\vec{b}\\)", "\\((a_1 \\pm b_1;\\, a_2 \\pm b_2;\\, a_3 \\pm b_3)\\)"], ["\\(k\\vec{a}\\)", "\\((ka_1;\\, ka_2;\\, ka_3)\\)"], ["\\(\\vec{a} \\cdot \\vec{b}\\)", "\\(a_1b_1 + a_2b_2 + a_3b_3\\)"], ["Độ dài \\(|\\vec{a}|\\)", "\\(\\sqrt{a_1^2 + a_2^2 + a_3^2}\\)"], ["\\(\\cos(\\vec{a}, \\vec{b})\\)", "\\(\\dfrac{a_1b_1+a_2b_2+a_3b_3}{|\\vec{a}|\\,|\\vec{b}|}\\)"], ["Trung điểm \\(I\\) của \\(AB\\)", "\\(\\left(\\dfrac{x_A+x_B}{2};\\, \\dfrac{y_A+y_B}{2};\\, \\dfrac{z_A+z_B}{2}\\right)\\)"], ["Trọng tâm \\(G\\) của \\(\\triangle ABC\\)", "\\(\\left(\\dfrac{x_A+x_B+x_C}{3};\\, \\dfrac{y_A+y_B+y_C}{3};\\, \\dfrac{z_A+z_B+z_C}{3}\\right)\\)"]]}, {"loai": "vidu", "noiDung": "Cho \\(\\vec{a}=(2;-1;1)\\) và \\(\\vec{b}=(m;2;-4)\\). Tìm \\(m\\) để \\(\\vec{a}\\perp\\vec{b}\\).", "loiGiai": "\\(\\vec{a}\\perp\\vec{b} \\Leftrightarrow \\vec{a}\\cdot\\vec{b}=0 \\Leftrightarrow 2m - 2 - 4 = 0 \\Leftrightarrow m = 3\\)."}]}], "luyenTap": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Vectơ trong không gian", "de": "Cho hình hộp \\(ABCD.A'B'C'D'\\). Tổng \\(\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA'}\\) bằng vectơ nào?", "pa": ["\\(\\overrightarrow{AC'}\\)", "\\(\\overrightarrow{AC}\\)", "\\(\\overrightarrow{BD'}\\)", "\\(\\overrightarrow{CA'}\\)"], "dung": 0, "giaiThich": "Theo quy tắc hình hộp, \\(\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA'}=\\overrightarrow{AC'}\\).", "id": "L1", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Hệ trục Oxyz", "de": "Trong không gian \\(Oxyz\\), cho \\(\\vec{u} = 2\\vec{i} - 3\\vec{j} + \\vec{k}\\). Tọa độ của \\(\\vec{u}\\) là", "pa": ["\\((2; 3; 1)\\)", "\\((2; -3; 1)\\)", "\\((-2; 3; -1)\\)", "\\((2; -3; 0)\\)"], "dung": 1, "giaiThich": "Hệ số của \\(\\vec{i}, \\vec{j}, \\vec{k}\\) lần lượt là \\(2, -3, 1\\).", "id": "L2", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "de": "Cho \\(A(1; -2; 3)\\) và \\(B(4; 1; -2)\\). Tọa độ vectơ \\(\\overrightarrow{AB}\\) là", "pa": ["\\((5; -1; 1)\\)", "\\((-3; -3; 5)\\)", "\\((3; 3; -5)\\)", "\\((3; -1; -5)\\)"], "dung": 2, "giaiThich": "\\(\\overrightarrow{AB} = (4-1; 1-(-2); -2-3) = (3; 3; -5)\\).", "id": "L3", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "de": "Cho \\(\\vec{a}=(1; -2; 3)\\) và \\(\\vec{b}=(-2; 4; -1)\\). Độ dài vectơ \\(\\vec{a}+\\vec{b}\\) bằng", "pa": ["\\(\\sqrt{5}\\)", "\\(9\\)", "\\(2\\sqrt{2}\\)", "\\(3\\)"], "dung": 3, "giaiThich": "\\(\\vec{a}+\\vec{b}=(-1; 2; 2)\\) nên \\(|\\vec{a}+\\vec{b}|=\\sqrt{(-1)^2+2^2+2^2}=\\sqrt{9}=3\\).", "id": "L4", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tích vô hướng", "de": "Cho \\(\\vec{u}=(2; -1; 3)\\) và \\(\\vec{v}=(1; 4; -2)\\). Tích vô hướng \\(\\vec{u}\\cdot\\vec{v}\\) bằng", "pa": ["\\(-8\\)", "\\(8\\)", "\\(-4\\)", "\\(0\\)"], "dung": 0, "giaiThich": "\\(\\vec{u}\\cdot\\vec{v}=2\\cdot1+(-1)\\cdot4+3\\cdot(-2)=2-4-6=-8\\).", "id": "L5", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Hệ trục Oxyz", "de": "Trung điểm \\(I\\) của đoạn thẳng \\(AB\\) với \\(A(1; -2; 5)\\) và \\(B(3; 4; -1)\\) có tọa độ là", "pa": ["\\((4; 2; 4)\\)", "\\((2; 1; 2)\\)", "\\((1; 3; -3)\\)", "\\((2; 2; 2)\\)"], "dung": 1, "giaiThich": "\\(I\\left(\\dfrac{1+3}{2};\\dfrac{-2+4}{2};\\dfrac{5-1}{2}\\right)=(2; 1; 2)\\).", "id": "L6", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Hệ trục Oxyz", "de": "Trọng tâm \\(G\\) của tam giác \\(ABC\\) với \\(A(1;2;0), B(4;-1;3), C(1;5;3)\\) có tọa độ là", "pa": ["\\((6; 6; 6)\\)", "\\((2; 3; 2)\\)", "\\((2; 2; 2)\\)", "\\((3; 2; 2)\\)"], "dung": 2, "giaiThich": "\\(x_G=\\dfrac{1+4+1}{3}=2, y_G=\\dfrac{2-1+5}{3}=2, z_G=\\dfrac{0+3+3}{3}=2\\).", "id": "L7", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "de": "Độ dài của vectơ \\(\\vec{a}=(2; -2; 1)\\) là", "pa": ["\\(5\\)", "\\(\\sqrt{5}\\)", "\\(9\\)", "\\(3\\)"], "dung": 3, "giaiThich": "\\(|\\vec{a}|=\\sqrt{2^2+(-2)^2+1^2}=\\sqrt{9}=3\\).", "id": "L8", "diem": 0.25}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "de": "Góc giữa hai vectơ \\(\\vec{u}=(1; 2; -2)\\) và \\(\\vec{v}=(2; 1; 2)\\) bằng", "pa": ["\\(90^\\circ\\)", "\\(60^\\circ\\)", "\\(45^\\circ\\)", "\\(120^\\circ\\)"], "dung": 0, "giaiThich": "\\(\\vec{u}\\cdot\\vec{v}=1\\cdot2+2\\cdot1+(-2)\\cdot2=0\\), nên hai vectơ vuông góc (\\(90^\\circ\\)).", "id": "L9", "diem": 0.25}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "de": "Tìm \\(m\\) để hai vectơ \\(\\vec{a}=(2; -1; 1)\\) và \\(\\vec{b}=(m; 2; -4)\\) vuông góc.", "pa": ["\\(m=-3\\)", "\\(m=3\\)", "\\(m=2\\)", "\\(m=-1\\)"], "dung": 1, "giaiThich": "\\(\\vec{a}\\cdot\\vec{b}=2m-2-4=0 \\Leftrightarrow m=3\\).", "id": "L10", "diem": 0.25}], "kiemTra": {"phut": 15, "cham": "trang", "cauHoi": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Vectơ trong không gian", "diem": 1, "de": "Trong không gian, cho hình lập phương \\(ABCD.A'B'C'D'\\). Vectơ nào bằng vectơ \\(\\overrightarrow{AB}\\)?", "pa": ["\\(\\overrightarrow{BB'}\\)", "\\(\\overrightarrow{CD}\\)", "\\(\\overrightarrow{DA}\\)", "\\(\\overrightarrow{DC}\\)"], "dung": 3, "giaiThich": "Trong hình lập phương, \\(AB\\parallel DC\\) và \\(AB=DC\\), cùng hướng nên \\(\\overrightarrow{AB}=\\overrightarrow{DC}\\).", "id": "K1"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Hệ trục Oxyz", "diem": 1, "de": "Trong không gian \\(Oxyz\\), hình chiếu vuông góc của điểm \\(M(3; -2; 5)\\) lên mặt phẳng \\((Oxy)\\) là", "pa": ["\\((3; -2; 0)\\)", "\\((0; 0; 5)\\)", "\\((3; 0; 5)\\)", "\\((0; -2; 5)\\)"], "dung": 0, "giaiThich": "Chiếu lên \\((Oxy)\\) thì giữ nguyên \\(x, y\\) và cho \\(z = 0\\), được \\((3; -2; 0)\\).", "id": "K2"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "diem": 1, "de": "Cho hai điểm \\(P(-1; 2; 4)\\) và \\(Q(2; -3; 1)\\). Tọa độ vectơ \\(\\overrightarrow{PQ}\\) là", "pa": ["\\((1; -1; 5)\\)", "\\((3; -5; -3)\\)", "\\((-3; 5; 3)\\)", "\\((3; -1; -3)\\)"], "dung": 1, "giaiThich": "\\(\\overrightarrow{PQ}=(2-(-1); -3-2; 1-4)=(3; -5; -3)\\).", "id": "K3"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 1, "de": "Cho \\(\\vec{a}=(1; 0; -2)\\) và \\(\\vec{b}=(-1; 3; 1)\\). Tọa độ của \\(2\\vec{a}+\\vec{b}\\) là", "pa": ["\\((3; 3; -5)\\)", "\\((1; 3; -1)\\)", "\\((1; 3; -3)\\)", "\\((0; 3; -3)\\)"], "dung": 2, "giaiThich": "\\(2\\vec{a}=(2; 0; -4)\\) nên \\(2\\vec{a}+\\vec{b}=(1; 3; -3)\\).", "id": "K4"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "diem": 1, "de": "Độ dài của vectơ \\(\\vec{v}=(3; -4; 0)\\) bằng", "pa": ["\\(25\\)", "\\(7\\)", "\\(1\\)", "\\(5\\)"], "dung": 3, "giaiThich": "\\(|\\vec{v}|=\\sqrt{3^2+(-4)^2+0^2}=\\sqrt{25}=5\\).", "id": "K5"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tích vô hướng", "diem": 1, "de": "Tích vô hướng của \\(\\vec{u}=(1; -2; 2)\\) và \\(\\vec{v}=(3; 1; -1)\\) bằng", "pa": ["\\(-1\\)", "\\(3\\)", "\\(1\\)", "\\(7\\)"], "dung": 0, "giaiThich": "\\(\\vec{u}\\cdot\\vec{v}=1\\cdot3+(-2)\\cdot1+2\\cdot(-1)=3-2-2=-1\\).", "id": "K6"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Hệ trục Oxyz", "diem": 1, "de": "Trung điểm của đoạn thẳng nối \\(A(2; -1; 3)\\) và \\(B(4; 3; 1)\\) là điểm nào?", "pa": ["\\((6; 2; 4)\\)", "\\((3; 1; 2)\\)", "\\((1; 2; -1)\\)", "\\((3; 2; 2)\\)"], "dung": 1, "giaiThich": "Tọa độ trung điểm là \\(\\left(\\dfrac{2+4}{2};\\dfrac{-1+3}{2};\\dfrac{3+1}{2}\\right)=(3; 1; 2)\\).", "id": "K7"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 1, "de": "Khoảng cách giữa hai điểm \\(M(1; -2; 1)\\) và \\(N(4; 2; 1)\\) bằng", "pa": ["\\(3\\)", "\\(4\\)", "\\(5\\)", "\\(7\\)"], "dung": 2, "giaiThich": "\\(\\overrightarrow{MN}=(3; 4; 0)\\) nên \\(MN=\\sqrt{3^2+4^2+0^2}=5\\).", "id": "K8"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "diem": 1, "de": "Góc giữa hai vectơ \\(\\vec{u}=(1; 0; 1)\\) và \\(\\vec{v}=(0; 1; 1)\\) bằng", "pa": ["\\(30^\\circ\\)", "\\(90^\\circ\\)", "\\(45^\\circ\\)", "\\(60^\\circ\\)"], "dung": 3, "giaiThich": "\\(\\cos(\\vec{u},\\vec{v})=\\dfrac{1}{\\sqrt{2}\\cdot\\sqrt{2}}=\\dfrac{1}{2}\\), suy ra góc là \\(60^\\circ\\).", "id": "K9"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "diem": 1, "de": "Tìm số thực \\(m\\) để \\(\\vec{a}=(1; -2; m)\\) vuông góc với \\(\\vec{b}=(2; -1; -2)\\).", "pa": ["\\(m=2\\)", "\\(m=-2\\)", "\\(m=0\\)", "\\(m=4\\)"], "dung": 0, "giaiThich": "\\(\\vec{a}\\cdot\\vec{b}=2+2-2m=0 \\Leftrightarrow m=2\\).", "id": "K10"}]}}, {"ma": "toan-12-chuong-3-de-1", "mon": "Toán", "lop": "12", "ky": "Cuối kỳ 1", "nguon": "Kết nối tri thức • Đề số 1", "ten": "Chương III: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm — Đề số 1", "muc": [{"tieuDe": "1. Khoảng biến thiên và khoảng tứ phân vị", "khoi": [{"loai": "y", "cacY": ["Khoảng biến thiên \\(R = a_{k+1} - a_1\\) (hiệu giữa đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên).", "Khoảng tứ phân vị \\(\\Delta_Q = Q_3 - Q_1\\) đo mức độ phân tán của nửa giữa mẫu số liệu, ít bị ảnh hưởng bởi giá trị ngoại lệ hơn \\(R\\)."]}, {"loai": "congthuc", "noiDung": "\\[Q_i = u_m + \\dfrac{\\frac{in}{4} - C}{n_m}(u_{m+1} - u_m) \\quad (i = 1, 3)\\]"}]}, {"tieuDe": "2. Phương sai và độ lệch chuẩn", "khoi": [{"loai": "bang", "dau": ["Số đặc trưng", "Công thức tính"], "hang": [["Giá trị đại diện nhóm \\([a_i; a_{i+1})\\)", "\\(c_i = \\dfrac{a_i + a_{i+1}}{2}\\)"], ["Số trung bình \\(\\bar{x}\\)", "\\(\\bar{x} = \\dfrac{1}{n}\\sum n_i c_i\\)"], ["Phương sai \\(s^2\\)", "\\(s^2 = \\dfrac{1}{n}\\sum n_i(c_i - \\bar{x})^2\\)"], ["Độ lệch chuẩn \\(s\\)", "\\(s = \\sqrt{s^2}\\)"]]}, {"loai": "luuy", "noiDung": "Độ lệch chuẩn \\(s\\) có cùng đơn vị đo với mẫu số liệu. \\(s\\) càng nhỏ thì dữ liệu càng tập trung quanh số trung bình."}, {"loai": "vidu", "noiDung": "Cho mẫu ghép nhóm: \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\) (\\(n=20\\)). Tính \\(\\bar{x}, s^2, s\\).", "loiGiai": "Các giá trị đại diện: \\(5, 15, 25, 35\\).\n\\(\\bar{x} = \\dfrac{2\\cdot5+6\\cdot15+8\\cdot25+4\\cdot35}{20} = 22\\).\n\\(s^2 = \\dfrac{2(5-22)^2+6(15-22)^2+8(25-22)^2+4(35-22)^2}{20} = 81\\), nên \\(s = \\sqrt{81} = 9\\)."}]}], "luyenTap": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng biến thiên", "de": "Khoảng biến thiên \\(R\\) của mẫu số liệu ghép nhóm có nhóm đầu \\([a_1; a_2)\\) và nhóm cuối \\([a_k; a_{k+1})\\) là", "pa": ["\\(a_{k+1} - a_1\\)", "\\(a_k - a_2\\)", "\\(a_{k+1} + a_1\\)", "\\(\\dfrac{a_{k+1}-a_1}{2}\\)"], "dung": 0, "giaiThich": "Khoảng biến thiên bằng hiệu giữa đầu mút phải của nhóm cuối và đầu mút trái của nhóm đầu.", "id": "L1", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng tứ phân vị", "de": "Công thức tính khoảng tứ phân vị \\(\\Delta_Q\\) của mẫu số liệu ghép nhóm là", "pa": ["\\(Q_3 + Q_1\\)", "\\(Q_3 - Q_1\\)", "\\(Q_2 - Q_1\\)", "\\(Q_3 - Q_2\\)"], "dung": 1, "giaiThich": "Khoảng tứ phân vị được định nghĩa là \\(\\Delta_Q = Q_3 - Q_1\\).", "id": "L2", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Phương sai và độ lệch chuẩn", "de": "Số đặc trưng nào có cùng đơn vị đo với mẫu số liệu ban đầu?", "pa": ["Phương sai \\(s^2\\)", "Tần số tương đối", "Độ lệch chuẩn \\(s\\)", "Cỡ mẫu \\(n\\)"], "dung": 2, "giaiThich": "Độ lệch chuẩn \\(s = \\sqrt{s^2}\\) có cùng đơn vị đo với dữ liệu gốc.", "id": "L3", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Phương sai và độ lệch chuẩn", "de": "Khi so sánh hai mẫu số liệu cùng đơn vị có trung bình gần bằng nhau, mẫu có độ lệch chuẩn nhỏ hơn thì", "pa": ["Phân tán mạnh hơn", "Nhiều giá trị ngoại lệ hơn", "Có cỡ mẫu lớn hơn", "Đồng đều, ít phân tán hơn"], "dung": 3, "giaiThich": "Độ lệch chuẩn càng nhỏ thì các giá trị càng tập trung gần số trung bình.", "id": "L4", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng biến thiên", "de": "Cho mẫu ghép nhóm: \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\). Khoảng biến thiên \\(R\\) bằng", "pa": ["\\(40\\)", "\\(30\\)", "\\(20\\)", "\\(10\\)"], "dung": 0, "giaiThich": "\\(R = 40 - 0 = 40\\).", "id": "L5", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Khoảng tứ phân vị", "de": "Với mẫu \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\) (\\(n=20\\)), tứ phân vị thứ nhất \\(Q_1\\) bằng", "pa": ["\\(12{,}5\\)", "\\(15\\)", "\\(17{,}5\\)", "\\(20\\)"], "dung": 1, "giaiThich": "\\(\\dfrac{n}{4}=5\\), nhóm chứa \\(Q_1\\) là \\([10;20)\\) có \\(n_m=6, C=2\\). Suy ra \\(Q_1 = 10 + \\dfrac{5-2}{6}\\cdot 10 = 15\\).", "id": "L6", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Khoảng tứ phân vị", "de": "Với mẫu \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\) (\\(n=20\\)), tứ phân vị thứ ba \\(Q_3\\) bằng", "pa": ["\\(25\\)", "\\(27{,}5\\)", "\\(28{,}75\\)", "\\(30\\)"], "dung": 2, "giaiThich": "\\(\\dfrac{3n}{4}=15\\), nhóm chứa \\(Q_3\\) là \\([20;30)\\) có \\(n_m=8, C=8\\). Suy ra \\(Q_3 = 20 + \\dfrac{15-8}{8}\\cdot 10 = 28{,}75\\).", "id": "L7", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Khoảng tứ phân vị", "de": "Khoảng tứ phân vị \\(\\Delta_Q\\) của mẫu \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\) bằng", "pa": ["\\(15\\)", "\\(10\\)", "\\(12{,}75\\)", "\\(13{,}75\\)"], "dung": 3, "giaiThich": "\\(\\Delta_Q = Q_3 - Q_1 = 28{,}75 - 15 = 13{,}75\\).", "id": "L8", "diem": 0.25}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Phương sai và độ lệch chuẩn", "de": "Tính số trung bình \\(\\bar{x}\\) của mẫu \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\).", "pa": ["\\(22\\)", "\\(20\\)", "\\(24\\)", "\\(18\\)"], "dung": 0, "giaiThich": "Giá trị đại diện là \\(5, 15, 25, 35\\). \\(\\bar{x} = \\dfrac{2\\cdot5+6\\cdot15+8\\cdot25+4\\cdot35}{20} = 22\\).", "id": "L9", "diem": 0.25}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Phương sai và độ lệch chuẩn", "de": "Độ lệch chuẩn \\(s\\) của mẫu \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\) bằng", "pa": ["\\(81\\)", "\\(9\\)", "\\(8\\)", "\\(10\\)"], "dung": 1, "giaiThich": "Ta có \\(s^2 = 81\\), nên \\(s = \\sqrt{81} = 9\\).", "id": "L10", "diem": 0.25}], "kiemTra": {"phut": 15, "cham": "trang", "cauHoi": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng biến thiên", "diem": 1, "de": "Ưu điểm nổi bật của khoảng tứ phân vị \\(\\Delta_Q\\) so với khoảng biến thiên \\(R\\) là", "pa": ["Không cần xác định nhóm chứa tứ phân vị", "Luôn lớn hơn khoảng biến thiên", "Dùng tất cả mọi giá trị trong mẫu", "Ít bị ảnh hưởng bởi giá trị ngoại lệ"], "dung": 3, "giaiThich": "\\(\\Delta_Q\\) chỉ xét 50% số liệu ở giữa nên ít bị ảnh hưởng bởi các giá trị bất thường (ngoại lệ).", "id": "K1"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Khẳng định nào sau đây đúng về phương sai \\(s^2\\) của mẫu số liệu ghép nhóm?", "pa": ["Luôn không âm (\\(s^2 \\ge 0\\))", "Có thể nhận giá trị âm", "Luôn bằng độ lệch chuẩn", "Không phụ thuộc vào số trung bình"], "dung": 0, "giaiThich": "Phương sai là trung bình cộng các bình phương độ lệch nên luôn \\(s^2 \\ge 0\\).", "id": "K2"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Giá trị đại diện của nhóm \\([12; 18)\\) là", "pa": ["\\(12\\)", "\\(15\\)", "\\(18\\)", "\\(6\\)"], "dung": 1, "giaiThich": "Giá trị đại diện bằng \\(\\dfrac{12+18}{2} = 15\\).", "id": "K3"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng biến thiên", "diem": 1, "de": "Cho mẫu số liệu ghép nhóm: \\([10;20): 4,\\; [20;30): 6,\\; [30;40): 6,\\; [40;50): 4\\). Khoảng biến thiên \\(R\\) bằng", "pa": ["\\(10\\)", "\\(20\\)", "\\(40\\)", "\\(30\\)"], "dung": 2, "giaiThich": "\\(R = 50 - 10 = 40\\).", "id": "K4"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng tứ phân vị", "diem": 1, "de": "Trong công thức tính \\(Q_1\\), nhóm chứa tứ phân vị thứ nhất của mẫu có cỡ \\(n = 20\\) là nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng", "pa": ["\\(20\\)", "\\(10\\)", "\\(15\\)", "\\(5\\)"], "dung": 3, "giaiThich": "Vị trí của \\(Q_1\\) là \\(\\dfrac{n}{4} = \\dfrac{20}{4} = 5\\).", "id": "K5"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Số trung bình \\(\\bar{x}\\) của mẫu \\([10;20): 4,\\; [20;30): 6,\\; [30;40): 6,\\; [40;50): 4\\) là", "pa": ["\\(30\\)", "\\(25\\)", "\\(32\\)", "\\(35\\)"], "dung": 0, "giaiThich": "Do mẫu đối xứng quanh \\(30\\) với các giá trị đại diện \\(15, 25, 35, 45\\), nên \\(\\bar{x} = 30\\).", "id": "K6"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Phương sai \\(s^2\\) của mẫu \\([10;20): 4,\\; [20;30): 6,\\; [30;40): 6,\\; [40;50): 4\\) bằng", "pa": ["\\(85\\)", "\\(105\\)", "\\(100\\)", "\\(120\\)"], "dung": 1, "giaiThich": "\\(s^2 = \\dfrac{4(15-30)^2+6(25-30)^2+6(35-30)^2+4(45-30)^2}{20} = \\dfrac{2100}{20} = 105\\).", "id": "K7"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Khoảng tứ phân vị", "diem": 1, "de": "Với mẫu \\([10;20): 4,\\; [20;30): 6,\\; [30;40): 6,\\; [40;50): 4\\), khoảng tứ phân vị \\(\\Delta_Q\\) bằng", "pa": ["\\(\\dfrac{40}{3}\\)", "\\(15\\)", "\\(\\dfrac{50}{3}\\)", "\\(20\\)"], "dung": 2, "giaiThich": "\\(Q_1 = 20 + \\dfrac{5-4}{6}\\cdot 10 = \\dfrac{65}{3}\\); \\(Q_3 = 30 + \\dfrac{15-10}{6}\\cdot 10 = \\dfrac{115}{3}\\). Suy ra \\(\\Delta_Q = \\dfrac{50}{3}\\).", "id": "K8"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Cho mẫu ghép nhóm \\([0;4): 1,\\; [4;8): 2,\\; [8;12): 1\\). Phương sai \\(s^2\\) bằng", "pa": ["\\(16\\)", "\\(4\\)", "\\(6\\)", "\\(8\\)"], "dung": 3, "giaiThich": "Giá trị đại diện là \\(2, 6, 10\\), \\(\\bar{x}=6\\). \\(s^2 = \\dfrac{1(2-6)^2+2(6-6)^2+1(10-6)^2}{4} = \\dfrac{32}{4} = 8\\).", "id": "K9"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Độ lệch chuẩn \\(s\\) của mẫu \\([0;4): 1,\\; [4;8): 2,\\; [8;12): 1\\) bằng", "pa": ["\\(2\\sqrt{2}\\)", "\\(2\\)", "\\(4\\)", "\\(\\sqrt{2}\\)"], "dung": 0, "giaiThich": "Từ \\(s^2 = 8\\), suy ra \\(s = \\sqrt{8} = 2\\sqrt{2}\\).", "id": "K10"}]}}], "chanTrang": "GV Hồ Thị Ngọc Trinh — Trung tâm GDNN - GDTX huyện Hóc Môn, TP. Hồ Chí Minh • Bản tự ôn: đáp án nằm trong trang nên không dùng để lấy điểm chính thức."}</script>
+<script type="application/json" id="dulieu">{"tenTrang": "Toán THPT", "gioiThieu": "Hệ thống bài giảng, luyện tập trắc nghiệm, kiểm tra lấy điểm gửi về Google Sheets và thống kê trực tiếp trên website.", "tacGia": "GV Hồ Thị Ngọc Trinh", "chanTrang": "GV Hồ Thị Ngọc Trinh — Trung tâm GDNN - GDTX huyện Hóc Môn, TP. Hồ Chí Minh • Kết quả tự động chỉ để tham khảo. Giáo viên là người đánh giá cuối cùng.", "link": "https://script.google.com/macros/s/AKfycby4HJU9ualsJS9IpSXK4KPmncYN-DnD23H6vJ0yj_1SfMnn_6OqWRa9cuD9g5JRE25s/exec", "bai": [{"ma": "toan-10-vecto", "mon": "Toán", "lop": "10", "ten": "Chương IV: Vectơ", "muc": [{"tieuDe": "1. Khái niệm vectơ", "khoi": [{"loai": "doan", "noiDung": "Vectơ là một đoạn thẳng có hướng. Vectơ có điểm đầu \\(A\\) và điểm cuối \\(B\\) được kí hiệu là \\(\\overrightarrow{AB}\\), có độ dài \\(|\\overrightarrow{AB}| = AB\\)."}, {"loai": "y", "cacY": ["Hai vectơ cùng phương nếu giá của chúng song song hoặc trùng nhau.", "Hai vectơ bằng nhau khi và chỉ khi chúng cùng hướng và cùng độ dài.", "Vectơ-không \\(\\vec{0}\\) có độ dài bằng \\(0\\) và cùng hướng với mọi vectơ."]}, {"loai": "luuy", "noiDung": "Hai vectơ cùng phương có thể cùng hướng hoặc ngược hướng."}]}, {"tieuDe": "2. Tổng, hiệu và tích với một số", "khoi": [{"loai": "congthuc", "noiDung": "\\[\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC} \\qquad \\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}\\]"}, {"loai": "hinh", "svg": "\u003csvg viewBox=\"0 0 360 180\" width=\"360\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1f4fbf\"/>\u003c/marker>\u003cmarker id=\"arr2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#b3261e\"/>\u003c/marker>\u003c/defs>\u003crect width=\"360\" height=\"180\" fill=\"#f8fafc\" rx=\"8\"/>\u003cline x1=\"210\" y1=\"140\" x2=\"290\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\u003cline x1=\"130\" y1=\"50\" x2=\"290\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\u003cline x1=\"50\" y1=\"140\" x2=\"206\" y2=\"140\" stroke=\"#1f4fbf\" stroke-width=\"2.5\" marker-end=\"url(#arr)\"/>\u003cline x1=\"50\" y1=\"140\" x2=\"127\" y2=\"53\" stroke=\"#1f4fbf\" stroke-width=\"2.5\" marker-end=\"url(#arr)\"/>\u003cline x1=\"50\" y1=\"140\" x2=\"286\" y2=\"52\" stroke=\"#b3261e\" stroke-width=\"2.8\" marker-end=\"url(#arr2)\"/>\u003ccircle cx=\"50\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"210\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"130\" cy=\"50\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"290\" cy=\"50\" r=\"3.5\" fill=\"#172033\"/>\u003ctext x=\"36\" y=\"156\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">A\u003c/text>\u003ctext x=\"210\" y=\"160\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">B\u003c/text>\u003ctext x=\"115\" y=\"42\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">D\u003c/text>\u003ctext x=\"296\" y=\"46\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#172033\">C\u003c/text>\u003ctext x=\"120\" y=\"158\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" fill=\"#1f4fbf\">a\u003c/text>\u003ctext x=\"72\" y=\"90\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" fill=\"#1f4fbf\">b\u003c/text>\u003ctext x=\"175\" y=\"88\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#b3261e\">a + b\u003c/text>\u003c/svg>", "moTa": "Quy tắc hình bình hành: \\(\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}\\)."}, {"loai": "y", "cacY": ["Trung điểm \\(I\\) của đoạn \\(AB\\): \\(\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}\\).", "Trọng tâm \\(G\\) của tam giác \\(ABC\\): \\(\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}\\)."]}, {"loai": "vidu", "noiDung": "Cho hình bình hành \\(ABCD\\). Rút gọn \\(\\overrightarrow{AB} + \\overrightarrow{AD} - \\overrightarrow{AC}\\).", "loiGiai": "Theo quy tắc hình bình hành, \\(\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}\\).\nDo đó \\(\\overrightarrow{AB} + \\overrightarrow{AD} - \\overrightarrow{AC} = \\overrightarrow{AC} - \\overrightarrow{AC} = \\vec{0}\\)."}]}, {"tieuDe": "3. Tọa độ của vectơ", "khoi": [{"loai": "bang", "dau": ["Đại lượng", "Công thức"], "hang": [["\\(\\overrightarrow{AB}\\) với \\(A(x_A;y_A), B(x_B;y_B)\\)", "\\((x_B - x_A;\\, y_B - y_A)\\)"], ["Độ dài \\(\\vec{u} = (x; y)\\)", "\\(|\\vec{u}| = \\sqrt{x^2 + y^2}\\)"], ["Trung điểm \\(I\\) của \\(AB\\)", "\\(\\left(\\dfrac{x_A+x_B}{2};\\, \\dfrac{y_A+y_B}{2}\\right)\\)"], ["Trọng tâm \\(G\\) của \\(\\triangle ABC\\)", "\\(\\left(\\dfrac{x_A+x_B+x_C}{3};\\, \\dfrac{y_A+y_B+y_C}{3}\\right)\\)"]]}]}, {"tieuDe": "4. Tích vô hướng của hai vectơ", "khoi": [{"loai": "congthuc", "noiDung": "\\[\\vec{u} \\cdot \\vec{v} = |\\vec{u}|\\,|\\vec{v}|\\,\\cos(\\vec{u}, \\vec{v}) = x_1x_2 + y_1y_2\\]"}, {"loai": "luuy", "noiDung": "Hai vectơ \\(\\vec{u}, \\vec{v}\\) vuông góc khi và chỉ khi \\(\\vec{u} \\cdot \\vec{v} = 0\\)."}, {"loai": "vidu", "noiDung": "Tính tích vô hướng của \\(\\vec{u} = (3; -2)\\) và \\(\\vec{v} = (4; 6)\\).", "loiGiai": "\\(\\vec{u} \\cdot \\vec{v} = 3 \\cdot 4 + (-2) \\cdot 6 = 12 - 12 = 0\\), nên hai vectơ vuông góc."}]}], "luyenTap": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "de": "Khẳng định nào sau đây đúng về hai vectơ bằng nhau?", "pa": ["Cùng hướng và cùng độ dài", "Cùng phương và khác độ dài", "Cùng độ dài và ngược hướng", "Chỉ cần có giá song song"], "dung": 0, "giaiThich": "Theo định nghĩa, hai vectơ bằng nhau khi và chỉ khi chúng cùng hướng và cùng độ dài.", "id": "L1", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "de": "Vectơ nào sau đây cùng hướng với mọi vectơ?", "pa": ["Vectơ đơn vị", "Vectơ-không", "Vectơ đối của vectơ đơn vị", "Không có vectơ nào"], "dung": 1, "giaiThich": "Theo quy ước, vectơ-không \\(\\vec{0}\\) cùng phương, cùng hướng với mọi vectơ.", "id": "L2", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tổng, hiệu và tích với số", "de": "Với ba điểm \\(A, B, C\\) bất kì, đẳng thức nào sau đây đúng?", "pa": ["\\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CA}\\)", "\\(\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{BC}\\)", "\\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}\\)", "\\(\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}\\)"], "dung": 2, "giaiThich": "Theo quy tắc ba điểm, \\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}\\).", "id": "L3", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tổng, hiệu và tích với số", "de": "Cho hình bình hành \\(ABCD\\). Vectơ nào bằng vectơ \\(\\overrightarrow{AB} + \\overrightarrow{AD}\\)?", "pa": ["\\(\\overrightarrow{BD}\\)", "\\(\\overrightarrow{DB}\\)", "\\(\\overrightarrow{CA}\\)", "\\(\\overrightarrow{AC}\\)"], "dung": 3, "giaiThich": "Theo quy tắc hình bình hành, \\(\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}\\).", "id": "L4", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "de": "Trong mặt phẳng tọa độ \\(Oxy\\), cho \\(A(1; 2)\\) và \\(B(4; 6)\\). Độ dài vectơ \\(\\overrightarrow{AB}\\) là", "pa": ["\\(5\\)", "\\(4\\)", "\\(3\\)", "\\(7\\)"], "dung": 0, "giaiThich": "\\(\\overrightarrow{AB} = (4-1; 6-2) = (3; 4)\\), nên \\(|\\overrightarrow{AB}| = \\sqrt{3^2+4^2} = 5\\).", "id": "L5", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "de": "Cho \\(\\vec{u} = (2; -1)\\) và \\(\\vec{v} = (1; 3)\\). Tọa độ của vectơ \\(2\\vec{u} - \\vec{v}\\) là", "pa": ["\\((5; 1)\\)", "\\((3; -5)\\)", "\\((3; 1)\\)", "\\((1; -4)\\)"], "dung": 1, "giaiThich": "\\(2\\vec{u} = (4; -2)\\), suy ra \\(2\\vec{u} - \\vec{v} = (4-1; -2-3) = (3; -5)\\).", "id": "L6", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tích vô hướng", "de": "Cho \\(\\vec{u} = (3; -2)\\) và \\(\\vec{v} = (4; 6)\\). Tích vô hướng \\(\\vec{u} \\cdot \\vec{v}\\) bằng", "pa": ["\\(24\\)", "\\(-24\\)", "\\(0\\)", "\\(12\\)"], "dung": 2, "giaiThich": "\\(\\vec{u} \\cdot \\vec{v} = 3\\cdot 4 + (-2)\\cdot 6 = 12 - 12 = 0\\).", "id": "L7", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tích vô hướng", "de": "Cho \\(|\\vec{a}| = 3\\), \\(|\\vec{b}| = 4\\) và góc \\((\\vec{a}, \\vec{b}) = 60^\\circ\\). Giá trị \\(\\vec{a} \\cdot \\vec{b}\\) là", "pa": ["\\(12\\)", "\\(6\\sqrt{3}\\)", "\\(-6\\)", "\\(6\\)"], "dung": 3, "giaiThich": "\\(\\vec{a} \\cdot \\vec{b} = 3 \\cdot 4 \\cdot \\cos 60^\\circ = 12 \\cdot \\dfrac{1}{2} = 6\\).", "id": "L8", "diem": 0.25}, {"loai": "tln", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "de": "Cho tam giác \\(ABC\\) với \\(A(1; 1), B(5; 1), C(3; 4)\\). Tung độ trọng tâm \\(G\\) của tam giác bằng bao nhiêu?", "dapAn": ["2"], "giaiThich": "\\(y_G = \\dfrac{1+1+4}{3} = 2\\).", "id": "L9", "diem": 0.25}, {"loai": "tln", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "de": "Tìm số thực \\(m\\) để hai vectơ \\(\\vec{u} = (1; 2)\\) và \\(\\vec{v} = (m; -3)\\) vuông góc với nhau.", "dapAn": ["6"], "giaiThich": "\\(\\vec{u} \\perp \\vec{v} \\Leftrightarrow 1\\cdot m + 2\\cdot(-3) = 0 \\Leftrightarrow m = 6\\).", "id": "L10", "diem": 0.25}], "kiemTra": {"phut": 15, "cham": "sheet", "soLan": 1, "hanNop": "", "cauHoi": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "diem": 0.25, "de": "Cho lục giác đều \\(ABCDEF\\) tâm \\(O\\). Số vectơ khác \\(\\vec{0}\\) cùng phương với \\(\\overrightarrow{OA}\\) có điểm đầu và điểm cuối là các đỉnh của lục giác là", "pa": ["\\(2\\)", "\\(3\\)", "\\(4\\)", "\\(6\\)"], "id": "K1"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khái niệm vectơ", "diem": 0.25, "de": "Hai vectơ \\(\\vec{a}\\) và \\(\\vec{b}\\) được gọi là đối nhau nếu chúng", "pa": ["Cùng hướng và cùng độ dài", "Ngược hướng và cùng độ dài", "Cùng phương và khác độ dài", "Vuông góc với nhau"], "id": "K2"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.25, "de": "Với bốn điểm bất kì \\(M, N, P, Q\\), tổng \\(\\overrightarrow{MN} + \\overrightarrow{NP} + \\overrightarrow{PQ}\\) bằng", "pa": ["\\(\\overrightarrow{MQ}\\)", "\\(\\overrightarrow{QM}\\)", "\\(\\overrightarrow{MP}\\)", "\\(\\vec{0}\\)"], "id": "K3"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.25, "de": "Nếu \\(I\\) là trung điểm của đoạn thẳng \\(AB\\) thì với điểm \\(M\\) bất kì ta có", "pa": ["\\(\\overrightarrow{MA} + \\overrightarrow{MB} = \\overrightarrow{MI}\\)", "\\(\\overrightarrow{MA} - \\overrightarrow{MB} = 2\\overrightarrow{MI}\\)", "\\(\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}\\)", "\\(\\overrightarrow{MA} + \\overrightarrow{MB} = \\vec{0}\\)"], "id": "K4"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Trung điểm \\(I\\) của đoạn thẳng \\(AB\\) với \\(A(-2; 3)\\) và \\(B(4; -5)\\) có tọa độ là", "pa": ["\\((1; -1)\\)", "\\((3; -4)\\)", "\\((2; -2)\\)", "\\((-3; 4)\\)"], "id": "K5"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Cho \\(\\vec{a} = (1; -2)\\) và \\(\\vec{b} = (3; 4)\\). Độ dài của vectơ \\(\\vec{a} + \\vec{b}\\) là", "pa": ["\\(20\\)", "\\(\\sqrt{10}\\)", "\\(6\\)", "\\(2\\sqrt{5}\\)"], "id": "K6"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Tìm \\(m\\) để hai vectơ \\(\\vec{a} = (-1; 2)\\) và \\(\\vec{b} = (4; m)\\) cùng phương.", "pa": ["\\(m = 8\\)", "\\(m = -8\\)", "\\(m = 2\\)", "\\(m = -2\\)"], "id": "K7"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tích vô hướng", "diem": 0.25, "de": "Cho \\(\\vec{u} = (1; 3)\\) và \\(\\vec{v} = (2; -1)\\). Giá trị của \\(\\vec{u} \\cdot \\vec{v}\\) là", "pa": ["\\(5\\)", "\\(1\\)", "\\(-1\\)", "\\(-5\\)"], "id": "K8"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tích vô hướng", "diem": 0.25, "de": "Cho \\(|\\vec{a}| = 2\\), \\(|\\vec{b}| = 5\\) và \\(\\cos(\\vec{a}, \\vec{b}) = \\dfrac{1}{2}\\). Giá trị của \\(|\\vec{a} + \\vec{b}|^2\\) là", "pa": ["\\(29\\)", "\\(49\\)", "\\(19\\)", "\\(39\\)"], "id": "K9"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "diem": 0.25, "de": "Trong mặt phẳng \\(Oxy\\), cho tam giác \\(ABC\\) với \\(A(0; 0), B(3; 4), C(6; 0)\\). Giá trị \\(\\cos A\\) bằng", "pa": ["\\(\\dfrac{3}{5}\\)", "\\(\\dfrac{4}{5}\\)", "\\(\\dfrac{1}{2}\\)", "\\(0\\)"], "id": "K10"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.25, "de": "Cho \\(\\vec{a} = (2; -1)\\), \\(\\vec{b} = (1; 3)\\) và \\(\\vec{c} = (4; 5)\\). Nếu \\(\\vec{c} = x\\vec{a} + y\\vec{b}\\) thì \\(x + y\\) bằng", "pa": ["\\(2\\)", "\\(4\\)", "\\(3\\)", "\\(5\\)"], "id": "K11"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tọa độ vectơ", "diem": 0.25, "de": "Cho \\(A(2; 1)\\) và \\(B(6; 4)\\). Điểm \\(M\\) trên trục \\(Ox\\) sao cho \\(MA + MB\\) nhỏ nhất có hoành độ là", "pa": ["\\(2\\)", "\\(2{,}8\\)", "\\(3\\)", "\\(4\\)"], "id": "K12"}, {"loai": "ds", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 2.0, "svg": "\u003csvg viewBox=\"0 0 280 180\" width=\"280\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect width=\"280\" height=\"180\" fill=\"#f8fafc\" rx=\"8\"/>\u003cpolygon points=\"60,140 220,140 140,60\" fill=\"#e0e7ff\" stroke=\"#1f4fbf\" stroke-width=\"2.2\"/>\u003ccircle cx=\"60\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"140\" cy=\"60\" r=\"3.5\" fill=\"#172033\"/>\u003ccircle cx=\"220\" cy=\"140\" r=\"3.5\" fill=\"#172033\"/>\u003ctext x=\"42\" y=\"152\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#172033\">A(1;2)\u003c/text>\u003ctext x=\"120\" y=\"46\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#172033\">B(3;4)\u003c/text>\u003ctext x=\"200\" y=\"156\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#172033\">C(5;2)\u003c/text>\u003c/svg>", "de": "Trong mặt phẳng tọa độ \\(Oxy\\), cho ba điểm \\(A(1; 2), B(3; 4), C(5; 2)\\). Xét tính đúng sai của các khẳng định sau:", "y": [{"noiDung": "\\(\\overrightarrow{AB} = (2; 2)\\)."}, {"noiDung": "\\(\\overrightarrow{AC} = (4; 2)\\)."}, {"noiDung": "Tam giác \\(ABC\\) vuông tại \\(B\\)."}, {"noiDung": "Tam giác \\(ABC\\) có \\(AB = BC\\)."}], "id": "K13"}, {"loai": "ds", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "diem": 2.0, "de": "Cho hai vectơ \\(\\vec{u} = (3; 4)\\) và \\(\\vec{v} = (-4; 3)\\). Xét tính đúng sai của các khẳng định sau:", "y": [{"noiDung": "\\(|\\vec{u}| = |\\vec{v}| = 5\\)."}, {"noiDung": "\\(\\vec{u}\\) và \\(\\vec{v}\\) vuông góc với nhau."}, {"noiDung": "\\(|\\vec{u} + \\vec{v}| = 10\\)."}, {"noiDung": "\\((\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) = 0\\)."}], "id": "K14"}, {"loai": "tln", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "diem": 0.75, "de": "Tính độ dài của vectơ \\(\\vec{u} = (6; -8)\\).", "id": "K15"}, {"loai": "tln", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 0.75, "de": "Tính khoảng cách giữa hai điểm \\(A(1; 3)\\) và \\(B(-2; 7)\\).", "id": "K16"}, {"loai": "tln", "mucDo": "Thông hiểu", "chuDe": "Tích vô hướng", "diem": 0.75, "de": "Tính tích vô hướng \\(\\vec{u} \\cdot \\vec{v}\\) biết \\(\\vec{u} = (2; 1)\\) và \\(\\vec{v} = (3; -4)\\).", "id": "K17"}, {"loai": "tln", "mucDo": "Vận dụng", "chuDe": "Tổng, hiệu và tích với số", "diem": 0.75, "de": "Hai lực \\(\\vec{F}_1, \\vec{F}_2\\) vuông góc với nhau có độ lớn lần lượt là \\(30\\text{ N}\\) và \\(40\\text{ N}\\), cùng tác dụng vào một vật. Độ lớn hợp lực bằng bao nhiêu Niutơn?", "id": "K18"}]}, "ky": "Cuối kỳ 1", "nguon": "Kết nối tri thức"}, {"ma": "toan-10-chuong-5-de-1", "mon": "Toán", "lop": "10", "ky": "Cuối kỳ 1", "nguon": "Kết nối tri thức • Đề số 1", "ten": "Chương V: Các số đặc trưng của mẫu số liệu không ghép nhóm — Đề số 1", "muc": [{"tieuDe": "1. Số gần đúng và sai số", "khoi": [{"loai": "y", "cacY": ["Sai số tuyệt đối: \\(\\Delta_a = |\\bar{a} - a| \\le d\\), trong đó \\(d\\) là độ chính xác.", "Sai số tương đối: \\(\\delta_a = \\dfrac{\\Delta_a}{|a|} \\le \\dfrac{d}{|a|}\\).", "Quy tắc làm tròn số gần đúng với độ chính xác \\(d\\): làm tròn đến hàng kế trước hàng của chữ số khác 0 đầu tiên bên trái của \\(d\\) (ví dụ \\(d = 0{,}002\\) thì làm tròn đến hàng phần trăm)."]}]}, {"tieuDe": "2. Các số đặc trưng đo xu thế trung tâm", "khoi": [{"loai": "bang", "dau": ["Số đặc trưng", "Cách xác định (mẫu \\(n\\) số liệu đã sắp xếp không giảm)"], "hang": [["Số trung bình \\(\\bar{x}\\)", "\\(\\bar{x} = \\dfrac{x_1 + x_2 + \\dots + x_n}{n}\\)"], ["Trung vị \\(M_e\\) (\\(Q_2\\))", "\\(n\\) lẻ: giá trị chính giữa; \\(n\\) chẵn: trung bình cộng hai giá trị giữa"], ["Tứ phân vị \\(Q_1, Q_3\\)", "\\(Q_1\\) là trung vị nửa dữ liệu bên trái \\(Q_2\\); \\(Q_3\\) là trung vị nửa bên phải \\(Q_2\\)"], ["Mốt \\(M_o\\)", "Giá trị xuất hiện với tần số lớn nhất trong mẫu"]]}, {"loai": "luuy", "noiDung": "Khi mẫu số liệu có giá trị bất thường (quá lớn hoặc quá nhỏ), nên dùng trung vị thay cho số trung bình."}]}, {"tieuDe": "3. Các số đặc trưng đo độ phân tán", "khoi": [{"loai": "congthuc", "noiDung": "\\[R = x_{\\max} - x_{\\min} \\qquad \\Delta_Q = Q_3 - Q_1 \\qquad s^2 = \\dfrac{1}{n}\\sum_{i=1}^n (x_i - \\bar{x})^2 \\qquad s = \\sqrt{s^2}\\]"}, {"loai": "y", "cacY": ["Giá trị \\(x\\) được xem là bất thường (ngoại lệ) nếu \\(x > Q_3 + 1{,}5\\Delta_Q\\) hoặc \\(x \u003c Q_1 - 1{,}5\\Delta_Q\\)."]}, {"loai": "vidu", "noiDung": "Tính số trung bình, phương sai và độ lệch chuẩn của mẫu \\(2; 4; 6; 8; 10\\).", "loiGiai": "\\(\\bar{x} = \\dfrac{2+4+6+8+10}{5} = 6\\).\n\\(s^2 = \\dfrac{(2-6)^2+(4-6)^2+(6-6)^2+(8-6)^2+(10-6)^2}{5} = \\dfrac{40}{5} = 8\\).\n\\(s = \\sqrt{8} = 2\\sqrt{2}\\)."}]}], "luyenTap": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Số gần đúng và sai số", "de": "Cho số gần đúng \\(a = 12{,}3456\\) với độ chính xác \\(d = 0{,}002\\). Số quy tròn của \\(a\\) là", "pa": ["\\(12{,}35\\)", "\\(12{,}34\\)", "\\(12{,}3\\)", "\\(12{,}346\\)"], "dung": 0, "giaiThich": "Độ chính xác \\(d = 0{,}002\\) có chữ số khác 0 đầu tiên ở hàng phần nghìn nên làm tròn \\(a\\) đến hàng phần trăm, được \\(12{,}35\\).", "id": "L1", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Xu thế trung tâm", "de": "Mốt của mẫu số liệu \\(5; 7; 7; 8; 9; 10; 7\\) là", "pa": ["\\(8\\)", "\\(7\\)", "\\(9\\)", "\\(5\\)"], "dung": 1, "giaiThich": "Giá trị \\(7\\) xuất hiện nhiều nhất (3 lần), nên mốt \\(M_o = 7\\).", "id": "L2", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Độ phân tán", "de": "Khoảng biến thiên \\(R\\) của mẫu số liệu \\(2; 4; 6; 8; 10\\) là", "pa": ["\\(6\\)", "\\(10\\)", "\\(8\\)", "\\(4\\)"], "dung": 2, "giaiThich": "\\(R = x_{\\max} - x_{\\min} = 10 - 2 = 8\\).", "id": "L3", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Xu thế trung tâm", "de": "Số trung bình của mẫu số liệu \\(2; 4; 6; 8; 10\\) bằng", "pa": ["\\(5\\)", "\\(7\\)", "\\(8\\)", "\\(6\\)"], "dung": 3, "giaiThich": "\\(\\bar{x} = \\dfrac{2+4+6+8+10}{5} = 6\\).", "id": "L4", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Độ phân tán", "de": "Phương sai \\(s^2\\) của mẫu số liệu \\(2; 4; 6; 8; 10\\) bằng", "pa": ["\\(8\\)", "\\(10\\)", "\\(4\\)", "\\(2\\sqrt{2}\\)"], "dung": 0, "giaiThich": "\\(s^2 = \\dfrac{16+4+0+4+16}{5} = \\dfrac{40}{5} = 8\\).", "id": "L5", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Độ phân tán", "de": "Độ lệch chuẩn \\(s\\) của mẫu số liệu \\(2; 4; 6; 8; 10\\) bằng", "pa": ["\\(8\\)", "\\(2\\sqrt{2}\\)", "\\(4\\)", "\\(\\sqrt{2}\\)"], "dung": 1, "giaiThich": "\\(s = \\sqrt{s^2} = \\sqrt{8} = 2\\sqrt{2}\\).", "id": "L6", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Xu thế trung tâm", "de": "Cho mẫu số liệu đã sắp xếp: \\(1; 3; 4; 5; 7; 8; 10; 12\\). Tứ phân vị thứ nhất \\(Q_1\\) là", "pa": ["\\(3\\)", "\\(4\\)", "\\(3{,}5\\)", "\\(6\\)"], "dung": 2, "giaiThich": "Nửa dưới gồm 4 giá trị \\(1; 3; 4; 5\\), nên \\(Q_1 = \\dfrac{3+4}{2} = 3{,}5\\).", "id": "L7", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Độ phân tán", "de": "Cho mẫu số liệu \\(1; 3; 4; 5; 7; 8; 10; 12\\). Khoảng tứ phân vị \\(\\Delta_Q\\) bằng", "pa": ["\\(9\\)", "\\(11\\)", "\\(6\\)", "\\(5{,}5\\)"], "dung": 3, "giaiThich": "\\(Q_1 = 3{,}5\\), \\(Q_3 = \\dfrac{8+10}{2} = 9\\). Suy ra \\(\\Delta_Q = 9 - 3{,}5 = 5{,}5\\).", "id": "L8", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Xu thế trung tâm", "de": "Khi mẫu số liệu có chứa giá trị bất thường quá lớn, đại lượng nào ít bị ảnh hưởng nhất?", "pa": ["Trung vị", "Số trung bình", "Khoảng biến thiên", "Phương sai"], "dung": 0, "giaiThich": "Trung vị chỉ phụ thuộc vào vị trí ở giữa mẫu nên ít bị ảnh hưởng bởi giá trị ngoại lệ.", "id": "L9", "diem": 0.25}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Độ phân tán", "de": "Một mẫu số liệu có \\(Q_1 = 10\\) và \\(Q_3 = 20\\). Giá trị nào sau đây được xem là giá trị bất thường?", "pa": ["\\(30\\)", "\\(36\\)", "\\(25\\)", "\\(0\\)"], "dung": 1, "giaiThich": "\\(\\Delta_Q = 10\\). Ngưỡng trên là \\(Q_3 + 1{,}5\\Delta_Q = 35\\); ngưỡng dưới là \\(Q_1 - 1{,}5\\Delta_Q = -5\\). Vì \\(36 > 35\\) nên \\(36\\) là bất thường.", "id": "L10", "diem": 0.25}], "kiemTra": {"phut": 15, "cham": "sheet", "soLan": 1, "hanNop": "", "cauHoi": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Số gần đúng và sai số", "diem": 1, "de": "Nếu \\(\\bar{a}\\) là số đúng và \\(a\\) là số gần đúng của \\(\\bar{a}\\) thì sai số tuyệt đối của \\(a\\) là", "pa": ["\\(|\\bar{a} + a|\\)", "\\(\\bar{a} - a\\)", "\\(\\dfrac{|\\bar{a}-a|}{|a|}\\)", "\\(|\\bar{a} - a|\\)"], "id": "K1"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Số gần đúng và sai số", "diem": 1, "de": "Phép đo cho kết quả \\(a = 25 \\pm 0{,}05\\text{ cm}\\). Sai số tương đối của phép đo không vượt quá", "pa": ["\\(0{,}2\\%\\)", "\\(0{,}5\\%\\)", "\\(2\\%\\)", "\\(0{,}05\\%\\)"], "id": "K2"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Xu thế trung tâm", "diem": 1, "de": "Cho mẫu số liệu \\(3; 5; 5; 7; 10\\). Trung vị \\(M_e\\) của mẫu là", "pa": ["\\(6\\)", "\\(5\\)", "\\(7\\)", "\\(3\\)"], "id": "K3"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Độ phân tán", "diem": 1, "de": "Khoảng biến thiên \\(R\\) của mẫu số liệu \\(3; 5; 5; 7; 10\\) là", "pa": ["\\(5\\)", "\\(6\\)", "\\(7\\)", "\\(10\\)"], "id": "K4"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Độ phân tán", "diem": 1, "de": "Phương sai \\(s^2\\) của mẫu số liệu \\(3; 5; 5; 7; 10\\) bằng", "pa": ["\\(6\\)", "\\(7\\)", "\\(4\\)", "\\(5{,}6\\)"], "id": "K5"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Độ phân tán", "diem": 1, "de": "Độ lệch chuẩn của mẫu số liệu \\(5; 5; 5; 5\\) bằng", "pa": ["\\(0\\)", "\\(5\\)", "\\(1\\)", "\\(2{,}5\\)"], "id": "K6"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Độ phân tán", "diem": 1, "de": "Phương sai của mẫu số liệu \\(4; 6; 8; 10\\) bằng", "pa": ["\\(4\\)", "\\(5\\)", "\\(6\\)", "\\(7\\)"], "id": "K7"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Xu thế trung tâm", "diem": 1, "de": "Cho mẫu số liệu đã sắp xếp: \\(2; 4; 5; 6; 8; 9; 12\\). Tứ phân vị thứ ba \\(Q_3\\) là", "pa": ["\\(6\\)", "\\(8\\)", "\\(9\\)", "\\(12\\)"], "id": "K8"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Độ phân tán", "diem": 1, "de": "Khoảng tứ phân vị \\(\\Delta_Q\\) của mẫu \\(2; 4; 5; 6; 8; 9; 12\\) bằng", "pa": ["\\(10\\)", "\\(4\\)", "\\(6\\)", "\\(5\\)"], "id": "K9"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Số gần đúng và sai số", "diem": 1, "de": "Quy tròn số \\(a = 3745\\) với độ chính xác \\(d = 30\\) ta được", "pa": ["\\(3700\\)", "\\(3740\\)", "\\(3750\\)", "\\(3800\\)"], "id": "K10"}]}}, {"ma": "toan-12-chuong-2-de-1", "mon": "Toán", "lop": "12", "ky": "Cuối kỳ 1", "nguon": "Kết nối tri thức • Đề số 1", "ten": "Chương II: Vectơ và hệ trục tọa độ trong không gian — Đề số 1", "muc": [{"tieuDe": "1. Vectơ trong không gian", "khoi": [{"loai": "doan", "noiDung": "Trong không gian, các quy tắc cộng, trừ vectơ tương tự trong mặt phẳng. Đặc biệt với hình hộp \\(ABCD.A'B'C'D'\\), ta có quy tắc hình hộp:"}, {"loai": "congthuc", "noiDung": "\\[\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}\\]"}, {"loai": "luuy", "noiDung": "Với trọng tâm \\(G\\) của tứ diện \\(ABCD\\): \\(\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}+\\overrightarrow{GD}=\\vec{0}\\)."}]}, {"tieuDe": "2. Hệ trục tọa độ Oxyz", "khoi": [{"loai": "hinh", "svg": "\u003csvg viewBox=\"0 0 320 200\" width=\"320\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1d4ed8\"/>\u003c/marker>\u003c/defs>\u003crect width=\"320\" height=\"200\" fill=\"#f8fafc\" rx=\"8\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"120\" y2=\"25\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#ax)\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"275\" y2=\"130\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#ax)\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"45\" y2=\"180\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#ax)\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"120\" y2=\"85\" stroke=\"#be123c\" stroke-width=\"2.6\" marker-end=\"url(#ax)\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"165\" y2=\"130\" stroke=\"#0f766e\" stroke-width=\"2.6\" marker-end=\"url(#ax)\"/>\u003cline x1=\"120\" y1=\"130\" x2=\"90\" y2=\"150\" stroke=\"#c2410c\" stroke-width=\"2.6\" marker-end=\"url(#ax)\"/>\u003ctext x=\"103\" y=\"124\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#14213d\">O\u003c/text>\u003ctext x=\"128\" y=\"28\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1d4ed8\">z\u003c/text>\u003ctext x=\"278\" y=\"135\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1d4ed8\">y\u003c/text>\u003ctext x=\"30\" y=\"186\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1d4ed8\">x\u003c/text>\u003ctext x=\"128\" y=\"92\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#be123c\">k\u003c/text>\u003ctext x=\"158\" y=\"148\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">j\u003c/text>\u003ctext x=\"80\" y=\"142\" font-family=\"Be Vietnam Pro,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#c2410c\">i\u003c/text>\u003c/svg>", "moTa": "Hệ trục tọa độ vuông góc \\(Oxyz\\) với ba vectơ đơn vị \\(\\vec{i}, \\vec{j}, \\vec{k}\\)."}, {"loai": "doan", "noiDung": "Với \\(\\vec{u} = x\\vec{i} + y\\vec{j} + z\\vec{k}\\), ta viết \\(\\vec{u} = (x; y; z)\\). Với \\(M(x;y;z)\\) thì \\(\\overrightarrow{OM}=(x;y;z)\\)."}]}, {"tieuDe": "3. Biểu thức tọa độ các phép toán vectơ", "khoi": [{"loai": "bang", "dau": ["Phép toán / Đại lượng", "Công thức với \\(\\vec{a}=(a_1;a_2;a_3), \\vec{b}=(b_1;b_2;b_3)\\)"], "hang": [["\\(\\vec{a} \\pm \\vec{b}\\)", "\\((a_1 \\pm b_1;\\, a_2 \\pm b_2;\\, a_3 \\pm b_3)\\)"], ["\\(k\\vec{a}\\)", "\\((ka_1;\\, ka_2;\\, ka_3)\\)"], ["\\(\\vec{a} \\cdot \\vec{b}\\)", "\\(a_1b_1 + a_2b_2 + a_3b_3\\)"], ["Độ dài \\(|\\vec{a}|\\)", "\\(\\sqrt{a_1^2 + a_2^2 + a_3^2}\\)"], ["\\(\\cos(\\vec{a}, \\vec{b})\\)", "\\(\\dfrac{a_1b_1+a_2b_2+a_3b_3}{|\\vec{a}|\\,|\\vec{b}|}\\)"], ["Trung điểm \\(I\\) của \\(AB\\)", "\\(\\left(\\dfrac{x_A+x_B}{2};\\, \\dfrac{y_A+y_B}{2};\\, \\dfrac{z_A+z_B}{2}\\right)\\)"], ["Trọng tâm \\(G\\) của \\(\\triangle ABC\\)", "\\(\\left(\\dfrac{x_A+x_B+x_C}{3};\\, \\dfrac{y_A+y_B+y_C}{3};\\, \\dfrac{z_A+z_B+z_C}{3}\\right)\\)"]]}, {"loai": "vidu", "noiDung": "Cho \\(\\vec{a}=(2;-1;1)\\) và \\(\\vec{b}=(m;2;-4)\\). Tìm \\(m\\) để \\(\\vec{a}\\perp\\vec{b}\\).", "loiGiai": "\\(\\vec{a}\\perp\\vec{b} \\Leftrightarrow \\vec{a}\\cdot\\vec{b}=0 \\Leftrightarrow 2m - 2 - 4 = 0 \\Leftrightarrow m = 3\\)."}]}], "luyenTap": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Vectơ trong không gian", "de": "Cho hình hộp \\(ABCD.A'B'C'D'\\). Tổng \\(\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA'}\\) bằng vectơ nào?", "pa": ["\\(\\overrightarrow{AC'}\\)", "\\(\\overrightarrow{AC}\\)", "\\(\\overrightarrow{BD'}\\)", "\\(\\overrightarrow{CA'}\\)"], "dung": 0, "giaiThich": "Theo quy tắc hình hộp, \\(\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA'}=\\overrightarrow{AC'}\\).", "id": "L1", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Hệ trục Oxyz", "de": "Trong không gian \\(Oxyz\\), cho \\(\\vec{u} = 2\\vec{i} - 3\\vec{j} + \\vec{k}\\). Tọa độ của \\(\\vec{u}\\) là", "pa": ["\\((2; 3; 1)\\)", "\\((2; -3; 1)\\)", "\\((-2; 3; -1)\\)", "\\((2; -3; 0)\\)"], "dung": 1, "giaiThich": "Hệ số của \\(\\vec{i}, \\vec{j}, \\vec{k}\\) lần lượt là \\(2, -3, 1\\).", "id": "L2", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "de": "Cho \\(A(1; -2; 3)\\) và \\(B(4; 1; -2)\\). Tọa độ vectơ \\(\\overrightarrow{AB}\\) là", "pa": ["\\((5; -1; 1)\\)", "\\((-3; -3; 5)\\)", "\\((3; 3; -5)\\)", "\\((3; -1; -5)\\)"], "dung": 2, "giaiThich": "\\(\\overrightarrow{AB} = (4-1; 1-(-2); -2-3) = (3; 3; -5)\\).", "id": "L3", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "de": "Cho \\(\\vec{a}=(1; -2; 3)\\) và \\(\\vec{b}=(-2; 4; -1)\\). Độ dài vectơ \\(\\vec{a}+\\vec{b}\\) bằng", "pa": ["\\(\\sqrt{5}\\)", "\\(9\\)", "\\(2\\sqrt{2}\\)", "\\(3\\)"], "dung": 3, "giaiThich": "\\(\\vec{a}+\\vec{b}=(-1; 2; 2)\\) nên \\(|\\vec{a}+\\vec{b}|=\\sqrt{(-1)^2+2^2+2^2}=\\sqrt{9}=3\\).", "id": "L4", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tích vô hướng", "de": "Cho \\(\\vec{u}=(2; -1; 3)\\) và \\(\\vec{v}=(1; 4; -2)\\). Tích vô hướng \\(\\vec{u}\\cdot\\vec{v}\\) bằng", "pa": ["\\(-8\\)", "\\(8\\)", "\\(-4\\)", "\\(0\\)"], "dung": 0, "giaiThich": "\\(\\vec{u}\\cdot\\vec{v}=2\\cdot1+(-1)\\cdot4+3\\cdot(-2)=2-4-6=-8\\).", "id": "L5", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Hệ trục Oxyz", "de": "Trung điểm \\(I\\) của đoạn thẳng \\(AB\\) với \\(A(1; -2; 5)\\) và \\(B(3; 4; -1)\\) có tọa độ là", "pa": ["\\((4; 2; 4)\\)", "\\((2; 1; 2)\\)", "\\((1; 3; -3)\\)", "\\((2; 2; 2)\\)"], "dung": 1, "giaiThich": "\\(I\\left(\\dfrac{1+3}{2};\\dfrac{-2+4}{2};\\dfrac{5-1}{2}\\right)=(2; 1; 2)\\).", "id": "L6", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Hệ trục Oxyz", "de": "Trọng tâm \\(G\\) của tam giác \\(ABC\\) với \\(A(1;2;0), B(4;-1;3), C(1;5;3)\\) có tọa độ là", "pa": ["\\((6; 6; 6)\\)", "\\((2; 3; 2)\\)", "\\((2; 2; 2)\\)", "\\((3; 2; 2)\\)"], "dung": 2, "giaiThich": "\\(x_G=\\dfrac{1+4+1}{3}=2, y_G=\\dfrac{2-1+5}{3}=2, z_G=\\dfrac{0+3+3}{3}=2\\).", "id": "L7", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "de": "Độ dài của vectơ \\(\\vec{a}=(2; -2; 1)\\) là", "pa": ["\\(5\\)", "\\(\\sqrt{5}\\)", "\\(9\\)", "\\(3\\)"], "dung": 3, "giaiThich": "\\(|\\vec{a}|=\\sqrt{2^2+(-2)^2+1^2}=\\sqrt{9}=3\\).", "id": "L8", "diem": 0.25}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "de": "Góc giữa hai vectơ \\(\\vec{u}=(1; 2; -2)\\) và \\(\\vec{v}=(2; 1; 2)\\) bằng", "pa": ["\\(90^\\circ\\)", "\\(60^\\circ\\)", "\\(45^\\circ\\)", "\\(120^\\circ\\)"], "dung": 0, "giaiThich": "\\(\\vec{u}\\cdot\\vec{v}=1\\cdot2+2\\cdot1+(-2)\\cdot2=0\\), nên hai vectơ vuông góc (\\(90^\\circ\\)).", "id": "L9", "diem": 0.25}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "de": "Tìm \\(m\\) để hai vectơ \\(\\vec{a}=(2; -1; 1)\\) và \\(\\vec{b}=(m; 2; -4)\\) vuông góc.", "pa": ["\\(m=-3\\)", "\\(m=3\\)", "\\(m=2\\)", "\\(m=-1\\)"], "dung": 1, "giaiThich": "\\(\\vec{a}\\cdot\\vec{b}=2m-2-4=0 \\Leftrightarrow m=3\\).", "id": "L10", "diem": 0.25}], "kiemTra": {"phut": 15, "cham": "sheet", "soLan": 1, "hanNop": "", "cauHoi": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Vectơ trong không gian", "diem": 1, "de": "Trong không gian, cho hình lập phương \\(ABCD.A'B'C'D'\\). Vectơ nào bằng vectơ \\(\\overrightarrow{AB}\\)?", "pa": ["\\(\\overrightarrow{BB'}\\)", "\\(\\overrightarrow{CD}\\)", "\\(\\overrightarrow{DA}\\)", "\\(\\overrightarrow{DC}\\)"], "id": "K1"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Hệ trục Oxyz", "diem": 1, "de": "Trong không gian \\(Oxyz\\), hình chiếu vuông góc của điểm \\(M(3; -2; 5)\\) lên mặt phẳng \\((Oxy)\\) là", "pa": ["\\((3; -2; 0)\\)", "\\((0; 0; 5)\\)", "\\((3; 0; 5)\\)", "\\((0; -2; 5)\\)"], "id": "K2"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "diem": 1, "de": "Cho hai điểm \\(P(-1; 2; 4)\\) và \\(Q(2; -3; 1)\\). Tọa độ vectơ \\(\\overrightarrow{PQ}\\) là", "pa": ["\\((1; -1; 5)\\)", "\\((3; -5; -3)\\)", "\\((-3; 5; 3)\\)", "\\((3; -1; -3)\\)"], "id": "K3"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 1, "de": "Cho \\(\\vec{a}=(1; 0; -2)\\) và \\(\\vec{b}=(-1; 3; 1)\\). Tọa độ của \\(2\\vec{a}+\\vec{b}\\) là", "pa": ["\\((3; 3; -5)\\)", "\\((1; 3; -1)\\)", "\\((1; 3; -3)\\)", "\\((0; 3; -3)\\)"], "id": "K4"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tọa độ vectơ", "diem": 1, "de": "Độ dài của vectơ \\(\\vec{v}=(3; -4; 0)\\) bằng", "pa": ["\\(25\\)", "\\(7\\)", "\\(1\\)", "\\(5\\)"], "id": "K5"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Tích vô hướng", "diem": 1, "de": "Tích vô hướng của \\(\\vec{u}=(1; -2; 2)\\) và \\(\\vec{v}=(3; 1; -1)\\) bằng", "pa": ["\\(-1\\)", "\\(3\\)", "\\(1\\)", "\\(7\\)"], "id": "K6"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Hệ trục Oxyz", "diem": 1, "de": "Trung điểm của đoạn thẳng nối \\(A(2; -1; 3)\\) và \\(B(4; 3; 1)\\) là điểm nào?", "pa": ["\\((6; 2; 4)\\)", "\\((3; 1; 2)\\)", "\\((1; 2; -1)\\)", "\\((3; 2; 2)\\)"], "id": "K7"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Tọa độ vectơ", "diem": 1, "de": "Khoảng cách giữa hai điểm \\(M(1; -2; 1)\\) và \\(N(4; 2; 1)\\) bằng", "pa": ["\\(3\\)", "\\(4\\)", "\\(5\\)", "\\(7\\)"], "id": "K8"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "diem": 1, "de": "Góc giữa hai vectơ \\(\\vec{u}=(1; 0; 1)\\) và \\(\\vec{v}=(0; 1; 1)\\) bằng", "pa": ["\\(30^\\circ\\)", "\\(90^\\circ\\)", "\\(45^\\circ\\)", "\\(60^\\circ\\)"], "id": "K9"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Tích vô hướng", "diem": 1, "de": "Tìm số thực \\(m\\) để \\(\\vec{a}=(1; -2; m)\\) vuông góc với \\(\\vec{b}=(2; -1; -2)\\).", "pa": ["\\(m=2\\)", "\\(m=-2\\)", "\\(m=0\\)", "\\(m=4\\)"], "id": "K10"}]}}, {"ma": "toan-12-chuong-3-de-1", "mon": "Toán", "lop": "12", "ky": "Cuối kỳ 1", "nguon": "Kết nối tri thức • Đề số 1", "ten": "Chương III: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm — Đề số 1", "muc": [{"tieuDe": "1. Khoảng biến thiên và khoảng tứ phân vị", "khoi": [{"loai": "y", "cacY": ["Khoảng biến thiên \\(R = a_{k+1} - a_1\\) (hiệu giữa đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên).", "Khoảng tứ phân vị \\(\\Delta_Q = Q_3 - Q_1\\) đo mức độ phân tán của nửa giữa mẫu số liệu, ít bị ảnh hưởng bởi giá trị ngoại lệ hơn \\(R\\)."]}, {"loai": "congthuc", "noiDung": "\\[Q_i = u_m + \\dfrac{\\frac{in}{4} - C}{n_m}(u_{m+1} - u_m) \\quad (i = 1, 3)\\]"}]}, {"tieuDe": "2. Phương sai và độ lệch chuẩn", "khoi": [{"loai": "bang", "dau": ["Số đặc trưng", "Công thức tính"], "hang": [["Giá trị đại diện nhóm \\([a_i; a_{i+1})\\)", "\\(c_i = \\dfrac{a_i + a_{i+1}}{2}\\)"], ["Số trung bình \\(\\bar{x}\\)", "\\(\\bar{x} = \\dfrac{1}{n}\\sum n_i c_i\\)"], ["Phương sai \\(s^2\\)", "\\(s^2 = \\dfrac{1}{n}\\sum n_i(c_i - \\bar{x})^2\\)"], ["Độ lệch chuẩn \\(s\\)", "\\(s = \\sqrt{s^2}\\)"]]}, {"loai": "luuy", "noiDung": "Độ lệch chuẩn \\(s\\) có cùng đơn vị đo với mẫu số liệu. \\(s\\) càng nhỏ thì dữ liệu càng tập trung quanh số trung bình."}, {"loai": "vidu", "noiDung": "Cho mẫu ghép nhóm: \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\) (\\(n=20\\)). Tính \\(\\bar{x}, s^2, s\\).", "loiGiai": "Các giá trị đại diện: \\(5, 15, 25, 35\\).\n\\(\\bar{x} = \\dfrac{2\\cdot5+6\\cdot15+8\\cdot25+4\\cdot35}{20} = 22\\).\n\\(s^2 = \\dfrac{2(5-22)^2+6(15-22)^2+8(25-22)^2+4(35-22)^2}{20} = 81\\), nên \\(s = \\sqrt{81} = 9\\)."}]}], "luyenTap": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng biến thiên", "de": "Khoảng biến thiên \\(R\\) của mẫu số liệu ghép nhóm có nhóm đầu \\([a_1; a_2)\\) và nhóm cuối \\([a_k; a_{k+1})\\) là", "pa": ["\\(a_{k+1} - a_1\\)", "\\(a_k - a_2\\)", "\\(a_{k+1} + a_1\\)", "\\(\\dfrac{a_{k+1}-a_1}{2}\\)"], "dung": 0, "giaiThich": "Khoảng biến thiên bằng hiệu giữa đầu mút phải của nhóm cuối và đầu mút trái của nhóm đầu.", "id": "L1", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng tứ phân vị", "de": "Công thức tính khoảng tứ phân vị \\(\\Delta_Q\\) của mẫu số liệu ghép nhóm là", "pa": ["\\(Q_3 + Q_1\\)", "\\(Q_3 - Q_1\\)", "\\(Q_2 - Q_1\\)", "\\(Q_3 - Q_2\\)"], "dung": 1, "giaiThich": "Khoảng tứ phân vị được định nghĩa là \\(\\Delta_Q = Q_3 - Q_1\\).", "id": "L2", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Phương sai và độ lệch chuẩn", "de": "Số đặc trưng nào có cùng đơn vị đo với mẫu số liệu ban đầu?", "pa": ["Phương sai \\(s^2\\)", "Tần số tương đối", "Độ lệch chuẩn \\(s\\)", "Cỡ mẫu \\(n\\)"], "dung": 2, "giaiThich": "Độ lệch chuẩn \\(s = \\sqrt{s^2}\\) có cùng đơn vị đo với dữ liệu gốc.", "id": "L3", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Phương sai và độ lệch chuẩn", "de": "Khi so sánh hai mẫu số liệu cùng đơn vị có trung bình gần bằng nhau, mẫu có độ lệch chuẩn nhỏ hơn thì", "pa": ["Phân tán mạnh hơn", "Nhiều giá trị ngoại lệ hơn", "Có cỡ mẫu lớn hơn", "Đồng đều, ít phân tán hơn"], "dung": 3, "giaiThich": "Độ lệch chuẩn càng nhỏ thì các giá trị càng tập trung gần số trung bình.", "id": "L4", "diem": 0.25}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng biến thiên", "de": "Cho mẫu ghép nhóm: \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\). Khoảng biến thiên \\(R\\) bằng", "pa": ["\\(40\\)", "\\(30\\)", "\\(20\\)", "\\(10\\)"], "dung": 0, "giaiThich": "\\(R = 40 - 0 = 40\\).", "id": "L5", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Khoảng tứ phân vị", "de": "Với mẫu \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\) (\\(n=20\\)), tứ phân vị thứ nhất \\(Q_1\\) bằng", "pa": ["\\(12{,}5\\)", "\\(15\\)", "\\(17{,}5\\)", "\\(20\\)"], "dung": 1, "giaiThich": "\\(\\dfrac{n}{4}=5\\), nhóm chứa \\(Q_1\\) là \\([10;20)\\) có \\(n_m=6, C=2\\). Suy ra \\(Q_1 = 10 + \\dfrac{5-2}{6}\\cdot 10 = 15\\).", "id": "L6", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Khoảng tứ phân vị", "de": "Với mẫu \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\) (\\(n=20\\)), tứ phân vị thứ ba \\(Q_3\\) bằng", "pa": ["\\(25\\)", "\\(27{,}5\\)", "\\(28{,}75\\)", "\\(30\\)"], "dung": 2, "giaiThich": "\\(\\dfrac{3n}{4}=15\\), nhóm chứa \\(Q_3\\) là \\([20;30)\\) có \\(n_m=8, C=8\\). Suy ra \\(Q_3 = 20 + \\dfrac{15-8}{8}\\cdot 10 = 28{,}75\\).", "id": "L7", "diem": 0.25}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Khoảng tứ phân vị", "de": "Khoảng tứ phân vị \\(\\Delta_Q\\) của mẫu \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\) bằng", "pa": ["\\(15\\)", "\\(10\\)", "\\(12{,}75\\)", "\\(13{,}75\\)"], "dung": 3, "giaiThich": "\\(\\Delta_Q = Q_3 - Q_1 = 28{,}75 - 15 = 13{,}75\\).", "id": "L8", "diem": 0.25}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Phương sai và độ lệch chuẩn", "de": "Tính số trung bình \\(\\bar{x}\\) của mẫu \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\).", "pa": ["\\(22\\)", "\\(20\\)", "\\(24\\)", "\\(18\\)"], "dung": 0, "giaiThich": "Giá trị đại diện là \\(5, 15, 25, 35\\). \\(\\bar{x} = \\dfrac{2\\cdot5+6\\cdot15+8\\cdot25+4\\cdot35}{20} = 22\\).", "id": "L9", "diem": 0.25}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Phương sai và độ lệch chuẩn", "de": "Độ lệch chuẩn \\(s\\) của mẫu \\([0;10): 2,\\; [10;20): 6,\\; [20;30): 8,\\; [30;40): 4\\) bằng", "pa": ["\\(81\\)", "\\(9\\)", "\\(8\\)", "\\(10\\)"], "dung": 1, "giaiThich": "Ta có \\(s^2 = 81\\), nên \\(s = \\sqrt{81} = 9\\).", "id": "L10", "diem": 0.25}], "kiemTra": {"phut": 15, "cham": "sheet", "soLan": 1, "hanNop": "", "cauHoi": [{"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng biến thiên", "diem": 1, "de": "Ưu điểm nổi bật của khoảng tứ phân vị \\(\\Delta_Q\\) so với khoảng biến thiên \\(R\\) là", "pa": ["Không cần xác định nhóm chứa tứ phân vị", "Luôn lớn hơn khoảng biến thiên", "Dùng tất cả mọi giá trị trong mẫu", "Ít bị ảnh hưởng bởi giá trị ngoại lệ"], "id": "K1"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Khẳng định nào sau đây đúng về phương sai \\(s^2\\) của mẫu số liệu ghép nhóm?", "pa": ["Luôn không âm (\\(s^2 \\ge 0\\))", "Có thể nhận giá trị âm", "Luôn bằng độ lệch chuẩn", "Không phụ thuộc vào số trung bình"], "id": "K2"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Giá trị đại diện của nhóm \\([12; 18)\\) là", "pa": ["\\(12\\)", "\\(15\\)", "\\(18\\)", "\\(6\\)"], "id": "K3"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng biến thiên", "diem": 1, "de": "Cho mẫu số liệu ghép nhóm: \\([10;20): 4,\\; [20;30): 6,\\; [30;40): 6,\\; [40;50): 4\\). Khoảng biến thiên \\(R\\) bằng", "pa": ["\\(10\\)", "\\(20\\)", "\\(40\\)", "\\(30\\)"], "id": "K4"}, {"loai": "tn", "mucDo": "Nhận biết", "chuDe": "Khoảng tứ phân vị", "diem": 1, "de": "Trong công thức tính \\(Q_1\\), nhóm chứa tứ phân vị thứ nhất của mẫu có cỡ \\(n = 20\\) là nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng", "pa": ["\\(20\\)", "\\(10\\)", "\\(15\\)", "\\(5\\)"], "id": "K5"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Số trung bình \\(\\bar{x}\\) của mẫu \\([10;20): 4,\\; [20;30): 6,\\; [30;40): 6,\\; [40;50): 4\\) là", "pa": ["\\(30\\)", "\\(25\\)", "\\(32\\)", "\\(35\\)"], "id": "K6"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Phương sai \\(s^2\\) của mẫu \\([10;20): 4,\\; [20;30): 6,\\; [30;40): 6,\\; [40;50): 4\\) bằng", "pa": ["\\(85\\)", "\\(105\\)", "\\(100\\)", "\\(120\\)"], "id": "K7"}, {"loai": "tn", "mucDo": "Thông hiểu", "chuDe": "Khoảng tứ phân vị", "diem": 1, "de": "Với mẫu \\([10;20): 4,\\; [20;30): 6,\\; [30;40): 6,\\; [40;50): 4\\), khoảng tứ phân vị \\(\\Delta_Q\\) bằng", "pa": ["\\(\\dfrac{40}{3}\\)", "\\(15\\)", "\\(\\dfrac{50}{3}\\)", "\\(20\\)"], "id": "K8"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Cho mẫu ghép nhóm \\([0;4): 1,\\; [4;8): 2,\\; [8;12): 1\\). Phương sai \\(s^2\\) bằng", "pa": ["\\(16\\)", "\\(4\\)", "\\(6\\)", "\\(8\\)"], "id": "K9"}, {"loai": "tn", "mucDo": "Vận dụng", "chuDe": "Phương sai và độ lệch chuẩn", "diem": 1, "de": "Độ lệch chuẩn \\(s\\) của mẫu \\([0;4): 1,\\; [4;8): 2,\\; [8;12): 1\\) bằng", "pa": ["\\(2\\sqrt{2}\\)", "\\(2\\)", "\\(4\\)", "\\(\\sqrt{2}\\)"], "id": "K10"}]}}]}</script>
 <script>
 // Phần chấm điểm dùng chung cho trang web và Google Apps Script.
 function chuanHoa(s) {
@@ -247,13 +247,13 @@ function chamBai(ds, traLoi) {
 'use strict';
 var D = JSON.parse(document.getElementById('dulieu').textContent), main = document.getElementById('main'), hen = null, keyHandler = null;
 var PHAN = { tn: 'Trắc nghiệm nhiều lựa chọn', ds: 'Trắc nghiệm đúng sai', tln: 'Trả lời ngắn' };
-var COVER_BG = ['linear-gradient(135deg,#1d4ed8,#0284c7)','linear-gradient(135deg,#0f766e,#0d9488)','linear-gradient(135deg,#c2410c,#ea580c)','linear-gradient(135deg,#6d28d9,#9333ea)','linear-gradient(135deg,#be123c,#e11d48)'];
-var COVER_SYM = ['→','∫','Δ','∑','π'];
+var COVER_BG = ['linear-gradient(135deg,#1d4ed8,#0284c7)','linear-gradient(135deg,#0f766e,#0d9488)','linear-gradient(135deg,#c2410c,#ea580c)','linear-gradient(135deg,#6d28d9,#9333ea)'];
+var COVER_SYM = ['→','∑','Δ','π'];
 var TERMS = ['Tất cả', 'Giữa kỳ 1', 'Cuối kỳ 1', 'Giữa kỳ 2', 'Cuối kỳ 2'];
 var state = { lop: '10', ky: 'Tất cả' };
 
 document.getElementById('tacgia').textContent = D.tacGia || '';
-document.getElementById('chan').textContent = D.chanTrang || 'Bản tự ôn: đáp án nằm trong trang nên không dùng để lấy điểm chính thức.';
+document.getElementById('chan').textContent = D.chanTrang || '';
 
 function h(tag, tt) {
   var e = document.createElement(tag), k;
@@ -270,6 +270,7 @@ function so(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
 function luu(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function doc(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 function clearKey() { if (keyHandler) { removeEventListener('keydown', keyHandler); keyHandler = null; } }
+function apiLink() { return D.link || doc('wht:sheet-link') || ''; }
 
 var coToan = /\\\\[(\[]/.test(document.getElementById('dulieu').textContent);
 if (coToan) {
@@ -282,32 +283,25 @@ function toan(e) {
   }
 }
 function hien() { clearInterval(hen); clearKey(); main.replaceChildren.apply(main, [].slice.call(arguments).flat()); toan(main); }
-
-function countBai(b) {
-  return (b.luyenTap ? b.luyenTap.length : 0) + (b.kiemTra && b.kiemTra.cauHoi ? b.kiemTra.cauHoi.length : 0);
-}
+function countBai(b) { return (b.luyenTap ? b.luyenTap.length : 0) + (b.kiemTra && b.kiemTra.cauHoi ? b.kiemTra.cauHoi.length : 0); }
 
 function trangChu() {
   document.title = D.tenTrang + ' — ' + (D.tacGia || '');
-  var totalDe = D.bai.length;
-  var totalCau = D.bai.reduce(function (s, b) { return s + countBai(b); }, 0);
-  var filtered = D.bai.filter(function (b) {
-    return b.lop === state.lop && (state.ky === 'Tất cả' || b.ky === state.ky);
-  });
+  var totalDe = D.bai.length, totalCau = D.bai.reduce(function (s, b) { return s + countBai(b); }, 0);
+  var filtered = D.bai.filter(function (b) { return b.lop === state.lop && (state.ky === 'Tất cả' || b.ky === state.ky); });
 
   var hero = h('section', { class: 'hero' },
     h('span', { class: 'hero-sym', style: 'top:1rem;right:7%;font-size:6.5rem' }, '∫'),
     h('span', { class: 'hero-sym', style: 'bottom:-1.2rem;right:20%;font-size:5rem' }, '√x'),
     h('span', { class: 'hero-sym', style: 'top:1.5rem;right:31%;font-size:2.6rem' }, 'π'),
-    h('span', { class: 'hero-sym', style: 'bottom:2rem;left:3%;font-size:2rem' }, 'u·v = |u||v|cos φ'),
     h('div', { class: 'khung' },
-      h('span', { class: 'hero-badge' }, 'Chương trình GDPT 2018'),
-      h('h1', 0, 'Toán THPT — Ôn tập & Trình chiếu'),
+      h('span', { class: 'hero-badge' }, 'Chế độ lấy điểm • Google Sheets'),
+      h('h1', 0, 'Toán THPT — Ôn tập & Kiểm tra'),
       h('p', 0, D.gioiThieu || ''),
       h('div', { class: 'kpi-row' },
-        h('div', { class: 'kpi' }, h('b', 0, totalDe + ' chuyên đề'), h('span', 0, 'Cập nhật liên tục')),
-        h('div', { class: 'kpi' }, h('b', 0, totalCau + ' câu hỏi'), h('span', 0, 'Kèm lời giải chi tiết')),
-        h('div', { class: 'kpi' }, h('b', 0, '4 chế độ'), h('span', 0, 'Bài giảng · Luyện tập · Làm bài · Trình chiếu'))
+        h('div', { class: 'kpi' }, h('b', 0, totalDe + ' chuyên đề'), h('span', 0, 'Toán 10 & Toán 12')),
+        h('div', { class: 'kpi' }, h('b', 0, totalCau + ' câu hỏi'), h('span', 0, 'Đáp án kiểm tra bảo mật ở Sheets')),
+        h('div', { class: 'kpi' }, h('b', 0, 'Thống kê live'), h('span', 0, 'Tổng hợp ngay trên website'))
       )
     )
   );
@@ -315,40 +309,24 @@ function trangChu() {
   var grades = h('div', { class: 'khung' },
     h('div', { class: 'grades' }, ['10', '11', '12'].map(function (lop) {
       var n = D.bai.filter(function (b) { return b.lop === lop; }).length;
-      var card = h('div', {
+      return h('div', {
         class: 'gcard' + (state.lop === lop ? ' active' : ''),
-        on: { click: function (e) {
-          if (e.target.tagName === 'BUTTON') return;
-          state.lop = lop; state.ky = 'Tất cả'; trangChu();
-        } }
+        on: { click: function (e) { if (e.target.tagName === 'BUTTON') return; state.lop = lop; state.ky = 'Tất cả'; trangChu(); } }
       },
-        h('div', { class: 'gcard-top' },
-          h('h2', 0, 'Toán ' + lop),
-          h('span', { class: 'cnt' }, n ? n + ' chuyên đề' : 'Sắp ra mắt')
-        ),
+        h('div', { class: 'gcard-top' }, h('h2', 0, 'Toán ' + lop), h('span', { class: 'cnt' }, n ? n + ' chuyên đề' : 'Sắp ra mắt')),
         h('p', 0, 'Rê chuột hoặc bấm để chọn kỳ ôn tập'),
         h('div', { class: 'gmenu' }, TERMS.map(function (ky) {
-          return h('button', {
-            type: 'button',
-            class: (state.lop === lop && state.ky === ky) ? 'on' : '',
-            on: { click: function (ev) {
-              ev.stopPropagation(); state.lop = lop; state.ky = ky; trangChu();
-            } }
-          }, ky);
+          return h('button', { type: 'button', class: (state.lop === lop && state.ky === ky) ? 'on' : '', on: { click: function (ev) { ev.stopPropagation(); state.lop = lop; state.ky = ky; trangChu(); } } }, ky);
         }))
       );
-      return card;
     }))
   );
 
   var label = 'TOÁN ' + state.lop + (state.ky !== 'Tất cả' ? ' · ' + state.ky.toUpperCase() : '');
   var list = h('div', { class: 'khung' },
-    h('div', { class: 'sec-head' },
-      h('h2', 0, label),
-      h('span', 0, filtered.length + ' bài / đề hiển thị')
-    ),
+    h('div', { class: 'sec-head' }, h('h2', 0, label), h('span', 0, filtered.length + ' bài / đề hiển thị')),
     filtered.length ? h('div', { class: 'grid' }, filtered.map(function (b, idx) {
-      var phut = b.kiemTra ? b.kiemTra.phut + ' phút kiểm tra' : 'Tự luyện tập';
+      var phut = b.kiemTra ? b.kiemTra.phut + ' phút lấy điểm' : 'Tự luyện tập';
       return h('article', { class: 'card' },
         h('div', { class: 'cover', style: 'background:' + COVER_BG[idx % COVER_BG.length] },
           h('span', { class: 'cover-sym' }, COVER_SYM[idx % COVER_SYM.length]),
@@ -357,8 +335,8 @@ function trangChu() {
         ),
         h('div', { class: 'card-body' },
           h('div', { class: 'card-title' }, b.ten),
-          h('div', { class: 'card-meta' }, countBai(b) + ' câu hỏi · ' + phut + ' · Toán ' + b.lop),
-          h('div', { class: 'card-src' }, b.nguon || 'GDPT 2018 • Tự ôn tập'),
+          h('div', { class: 'card-meta' }, countBai(b) + ' câu hỏi · ' + phut),
+          h('div', { class: 'card-src' }, b.nguon || 'GDPT 2018'),
           h('div', { class: 'acts' },
             b.muc && b.muc.length && h('a', { class: 'act hoc', href: '#/' + b.ma + '/hoc' }, 'Bài giảng'),
             b.luyenTap && b.luyenTap.length && h('a', { class: 'act luyen', href: '#/' + b.ma + '/luyen' }, 'Luyện tập'),
@@ -367,9 +345,8 @@ function trangChu() {
           )
         )
       );
-    })) : h('div', { class: 'empty' }, h('b', 0, 'Chưa có chuyên đề nào ở mục ' + label + '.'), h('p', 0, 'Hãy chọn khối Toán 10 hoặc thêm dữ liệu mới vào file JSON.'))
+    })) : h('div', { class: 'empty' }, h('b', 0, 'Chưa có chuyên đề nào ở mục ' + label + '.'))
   );
-
   hien(hero, grades, list);
 }
 
@@ -394,10 +371,10 @@ function veCau(q, so_, gt, doi, tienTo, thuTu) {
     var v = Array.isArray(gt) ? gt.slice() : [null, null, null, null];
     than = q.y.map(function (y, i) {
       return h('div', { class: 'ds', role: 'radiogroup', 'aria-label': 'Ý ' + 'abcd'[i] }, h('span', 0, 'abcd'[i] + ') ', y.noiDung), [true, false].map(function (b) {
-        return h('label', { title: b ? 'Đúng' : 'Sai' }, h('input', { type: 'radio', name: ten + i, 'aria-label': b ? 'Đúng' : 'Sai', checked: v[i] === b, on: { change: function () { v[i] = b; doi(v.slice()); } } }), h('span', { class: 'o', 'data-y': i, 'data-b': String(b) }, b ? 'Đ' : 'S'));
+        return h('label', { title: b ? 'Đúng' : 'Sai' }, h('input', { type: 'radio', name: ten + i, checked: v[i] === b, on: { change: function () { v[i] = b; doi(v.slice()); } } }), h('span', { class: 'o', 'data-y': i, 'data-b': String(b) }, b ? 'Đ' : 'S'));
       }));
     });
-  } else than = h('input', { class: 'tln', type: 'text', maxlength: 100, autocomplete: 'off', 'aria-label': 'Đáp án câu ' + so_, placeholder: 'Nhập đáp án', value: gt || '', on: { input: function (e) { doi(e.target.value); } } });
+  } else than = h('input', { class: 'tln', type: 'text', maxlength: 100, autocomplete: 'off', placeholder: 'Nhập đáp án', value: gt || '', on: { input: function (e) { doi(e.target.value); } } });
   return h('fieldset', { class: 'cau', id: ten }, h('legend', 0, h('b', 0, 'Câu ' + so_ + '.'), h('span', { class: 'de' }, q.de)), q.svg && svg(q.svg), than);
 }
 function chua(el, q, tl) {
@@ -425,7 +402,7 @@ function danhGia(kq, b, them) {
 
 function luyenTap(b) {
   var tl = {}, xong = 0, cuoi = h('div'), ds = b.luyenTap;
-  return h('div', { class: 'lam don' }, h('div', 0, h('p', { style: 'color:var(--phu);margin-bottom:1rem' }, 'Làm từng câu theo thứ tự gốc và xem giải thích ngay.'), ds.map(function (q, i) {
+  return h('div', { class: 'lam don' }, h('div', 0, h('p', { style: 'color:var(--phu);margin-bottom:1rem' }, 'Phần luyện tập giúp tự ôn và xem giải thích ngay.'), ds.map(function (q, i) {
     var nut = h('button', { class: 'nut nhat', type: 'button', disabled: true, on: { click: function () {
       nut.remove(); chua(el, q, tl[q.id]);
       if (++xong === ds.length) cuoi.replaceChildren(danhGia(chamBai(ds, tl), b, h('button', { class: 'nut nhat', type: 'button', on: { click: dinhTuyen } }, 'Làm lại từ đầu')));
@@ -436,34 +413,49 @@ function luyenTap(b) {
 }
 
 function kiemTra(b) {
-  var K = b.kiemTra, o = h('div'), khoa = 'wht-pro:' + b.ma;
+  var K = b.kiemTra, o = h('div'), khoa = 'wht-sheet:' + b.ma, link = apiLink();
   var tt = doc(khoa);
+  if (!link) {
+    o.append(h('div', { class: 'paper' },
+      h('h2', 0, 'Bài kiểm tra lấy điểm chưa được kết nối'),
+      h('p', { class: 'bao' }, 'Giáo viên cần dán file Code.gs vào Google Sheets, triển khai ứng dụng web để lấy link /exec rồi gửi link đó gắn vào website (hoặc cấu hình trong mục Thống kê GV).')
+    ));
+    return o;
+  }
   if (tt && tt.kq) xemKQ(tt.kq, tt.dapAn); else if (tt) lam(); else moDau();
   return o;
 
   function moDau() {
+    var ten = h('input', { id: 'ten', required: true, maxlength: 60, autocomplete: 'name', placeholder: 'Ví dụ: Nguyễn Văn An' });
+    var lop = h('input', { id: 'lop', required: true, maxlength: 20, autocomplete: 'off', placeholder: 'Ví dụ: 10A2' });
     o.replaceChildren(h('div', { class: 'paper' },
-      h('h2', 0, 'Kiểm tra: ' + b.ten),
-      h('p', { style: 'margin:.6rem 0' }, K.cauHoi.length + ' câu, ' + K.phut + ' phút. Thứ tự câu và phương án được trộn tự động. Hết giờ bài tự nộp.'),
-      h('p', { style: 'color:var(--phu);margin-bottom:1.25rem' }, 'Bản tự ôn: chấm ngay trên máy, không gửi đi đâu.'),
-      h('button', { class: 'nut', type: 'button', on: { click: function () {
-        tt = { bd: Date.now(), tl: {}, pa: {}, cau: [] };
+      h('h2', 0, 'Kiểm tra lấy điểm: ' + b.ten),
+      h('p', { style: 'margin:.5rem 0' }, K.cauHoi.length + ' câu · ' + K.phut + ' phút. Thứ tự câu và phương án được trộn tự động.'),
+      h('p', { style: 'color:var(--phu);font-size:.92rem' }, 'Họ tên, lớp và bài làm sẽ được gửi về bảng điểm của giáo viên. Đáp án không lưu trong trang web này.'),
+      h('form', { class: 'form', on: { submit: function (e) {
+        e.preventDefault();
+        if (!(ten.value.trim() && lop.value.trim())) return;
+        tt = { ten: ten.value.trim(), lop: lop.value.trim(), bd: Date.now(), tl: {}, ma: (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random()), pa: {}, cau: [] };
         ['tn', 'ds', 'tln'].forEach(function (l) { tt.cau = tt.cau.concat(tron(K.cauHoi.filter(function (q) { return q.loai === l; }).map(function (q) { return q.id; }))); });
         K.cauHoi.forEach(function (q) { if (q.loai === 'tn') tt.pa[q.id] = tron([0, 1, 2, 3]); });
         luu(khoa, tt); lam();
-      } } }, 'Bắt đầu làm bài')
+      } } },
+        h('div', 0, h('label', { for: 'ten' }, 'Họ và tên'), ten),
+        h('div', 0, h('label', { for: 'lop' }, 'Lớp'), lop),
+        h('button', { class: 'nut' }, 'Bắt đầu làm bài')
+      )
     ));
   }
   function lam() {
     var ds = tt.cau.map(function (id) { return K.cauHoi.filter(function (q) { return q.id === id; })[0]; });
     if (ds.some(function (q) { return !q; }) || ds.length !== K.cauHoi.length) { luu(khoa, null); return moDau(); }
-    var gio = h('div', { class: 'gio', role: 'timer' }), dem = h('p', { style: 'color:var(--phu);font-size:.9rem' }), truoc = '';
+    var gio = h('div', { class: 'gio', role: 'timer' }), dem = h('p', { style: 'color:var(--phu);font-size:.9rem' }), bao = h('div', { role: 'alert' }), dang = false, truoc = '';
     var o_ = ds.map(function (q, i) { return h('a', { href: '#kt-' + q.id, on: { click: function (e) { e.preventDefault(); document.getElementById('kt-' + q.id).scrollIntoView(); } } }, i + 1); });
     var nut = h('button', { class: 'nut', type: 'button', on: { click: function () {
       var con = ds.filter(function (q) { return !daLam(q, tt.tl[q.id]); }).length;
-      if (confirm(con ? 'Còn ' + con + ' câu chưa làm xong. Bạn vẫn muốn nộp?' : 'Nộp bài ngay?')) xong();
+      if (tt.het || confirm(con ? 'Còn ' + con + ' câu chưa làm xong. Bạn vẫn muốn nộp?' : 'Nộp bài về bảng điểm?')) nop();
     } } }, 'Nộp bài');
-    var de = h('div', 0, ds.map(function (q, i) {
+    var de = h('div', 0, bao, ds.map(function (q, i) {
       var dau = q.loai !== truoc; truoc = q.loai;
       return [dau && h('h2', { class: 'phan' }, PHAN[q.loai]), veCau(q, i + 1, tt.tl[q.id], function (v) { tt.tl[q.id] = v; luu(khoa, tt); capNhat(); }, 'kt-', tt.pa[q.id])];
     }));
@@ -475,81 +467,65 @@ function kiemTra(b) {
       var s = Math.max(0, Math.ceil((tt.bd + K.phut * 60000 - Date.now()) / 1000));
       gio.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
       gio.classList.toggle('gap', s <= 60);
-      if (!s) xong();
+      if (!s && !tt.het) { tt.het = true; luu(khoa, tt); khoaBai(); nop(); }
     }
-    function xong() { clearInterval(hen); tt.kq = chamBai(K.cauHoi, tt.tl); tt.dapAn = K.cauHoi; luu(khoa, tt); xemKQ(tt.kq, tt.dapAn); toan(o); scrollTo(0, 0); }
+    function khoaBai() { de.querySelectorAll('input').forEach(function (i) { i.disabled = true; }); }
+    function nop() {
+      if (dang) return;
+      dang = true; nut.disabled = true; nut.textContent = 'Đang nộp...'; khoaBai(); bao.replaceChildren();
+      tt.phut = tt.phut || Math.round(Math.min(K.phut, (Date.now() - tt.bd) / 60000) * 10) / 10;
+      fetch(link, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ bai: b.ma, ten: tt.ten, lop: tt.lop, traLoi: tt.tl, phut: tt.phut, maNop: tt.ma }) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) { if (r.ok) { clearInterval(hen); tt.kq = r.kq; tt.dapAn = r.dapAn; luu(khoa, tt); xemKQ(r.kq, r.dapAn); toan(o); scrollTo(0, 0); } else loi(r.loi); })
+        .catch(function () { loi('Chưa gửi được bài. Kiểm tra mạng rồi bấm Nộp lại.'); });
+    }
+    function loi(s) {
+      dang = false; nut.disabled = false; nut.textContent = 'Nộp lại';
+      if (!tt.het) de.querySelectorAll('input').forEach(function (i) { i.disabled = false; });
+      bao.replaceChildren(h('p', { class: 'bao' }, s)); bao.scrollIntoView({ block: 'center' });
+    }
     o.replaceChildren(h('div', { class: 'lam' }, de, h('aside', { class: 'phieu' }, h('div', 0, gio, dem), h('div', { class: 'luoi' }, o_), nut)));
-    capNhat(); clearInterval(hen); hen = setInterval(tich, 500); tich(); toan(o);
+    capNhat(); clearInterval(hen); hen = setInterval(tich, 500);
+    if (tt.het) { khoaBai(); gio.textContent = '00:00'; nut.textContent = 'Nộp lại'; } else tich();
+    toan(o);
   }
   function xemKQ(kq, dapAn) {
-    var lai = h('button', { class: 'nut nhat', type: 'button', on: { click: function () { luu(khoa, null); tt = null; moDau(); } } }, 'Làm lại');
-    o.replaceChildren(h('div', { class: 'bai', style: 'max-width:52rem' }, danhGia(kq, b, lai),
-      h('h2', { class: 'phan' }, 'Chữa bài chi tiết'),
-      tt.cau.map(function (id, i) {
-        var q = dapAn.filter(function (x) { return x.id === id; })[0], el = veCau(q, i + 1, tt.tl[id], function () {}, 'cb-', tt.pa[id]); chua(el, q, tt.tl[id]); return el;
-      })
+    o.replaceChildren(h('div', { class: 'bai', style: 'max-width:52rem' },
+      h('p', { class: 'okbox' }, 'Đã nộp bài thành công cho ', h('b', 0, tt.ten + ' (lớp ' + tt.lop + ')'), '. Kết quả đã lưu về bảng điểm giáo viên.'),
+      danhGia(kq, b, null),
+      !dapAn && h('p', { style: 'color:var(--phu)' }, 'Đáp án được ẩn để bảo mật. Giáo viên sẽ chữa bài sau.')
     ));
   }
 }
 
 function trinhChieu(b) {
-  var src = 'lt', idx = 0, showAns = false, wrap = h('div', { class: 'slide-wrap' });
-  function getList() {
-    if (src === 'kt' && b.kiemTra && b.kiemTra.cauHoi) return b.kiemTra.cauHoi;
-    return b.luyenTap || [];
-  }
+  var idx = 0, showAns = false, wrap = h('div', { class: 'slide-wrap' });
+  var ds = b.luyenTap || [];
   function render() {
-    var ds = getList();
-    if (!ds.length) { wrap.replaceChildren(h('div', { class: 'empty' }, 'Chưa có câu hỏi để trình chiếu.')); return; }
-    if (idx >= ds.length) idx = ds.length - 1;
-    if (idx < 0) idx = 0;
+    if (!ds.length) { wrap.replaceChildren(h('div', { class: 'empty' }, 'Chưa có câu hỏi luyện tập để trình chiếu.')); return; }
+    idx = Math.max(0, Math.min(ds.length - 1, idx));
     var q = ds[idx];
-
-    var body = null;
-    if (q.loai === 'tn') {
-      body = h('div', { class: 'slide-opts' }, q.pa.map(function (p, i) {
-        return h('div', { class: 'slide-opt' + (showAns && i === q.dung ? ' right' : '') },
-          h('span', { class: 'k' }, 'ABCD'[i]), h('span', 0, p)
-        );
-      }));
-    } else if (q.loai === 'ds') {
-      body = h('div', { class: 'slide-ds' }, q.y.map(function (y, i) {
-        return h('div', { class: 'slide-ds-row' },
-          h('span', 0, 'abcd'[i] + ') ', y.noiDung),
-          showAns && h('span', { class: 'tag ' + (y.dung ? 'd' : 's') }, y.dung ? 'ĐÚNG' : 'SAI')
-        );
-      }));
-    }
-
+    var body = q.loai === 'tn' ? h('div', { class: 'slide-opts' }, q.pa.map(function (p, i) {
+      return h('div', { class: 'slide-opt' + (showAns && i === q.dung ? ' right' : '') }, h('span', { class: 'k' }, 'ABCD'[i]), h('span', 0, p));
+    })) : null;
     var ansBox = showAns && h('div', { class: 'slide-ans' },
-      h('b', 0, 'Đáp án: '),
-      q.loai === 'tn' ? 'ABCD'[q.dung] : q.loai === 'tln' ? q.dapAn[0] : q.y.map(function (y, i) { return 'abcd'[i] + ': ' + (y.dung ? 'Đ' : 'S'); }).join(' · '),
+      h('b', 0, 'Đáp án: '), q.loai === 'tn' ? 'ABCD'[q.dung] : q.dapAn[0],
       q.giaiThich && h('p', { style: 'margin-top:.45rem;white-space:pre-line' }, q.giaiThich)
     );
-
     var bar = h('div', { class: 'slide-bar' },
-      h('div', { class: 'slide-modes' },
-        b.luyenTap && b.luyenTap.length && h('button', { type: 'button', class: src === 'lt' ? 'on' : '', on: { click: function () { src = 'lt'; idx = 0; showAns = false; render(); } } }, 'Luyện tập (' + b.luyenTap.length + ' câu)'),
-        b.kiemTra && b.kiemTra.cauHoi && h('button', { type: 'button', class: src === 'kt' ? 'on' : '', on: { click: function () { src = 'kt'; idx = 0; showAns = false; render(); } } }, 'Đề kiểm tra (' + b.kiemTra.cauHoi.length + ' câu)')
-      ),
+      h('span', { class: 'pill lv' }, 'Trình chiếu Luyện tập (đề kiểm tra đã bảo mật)'),
       h('span', { class: 'slide-count' }, 'Câu ' + (idx + 1) + ' / ' + ds.length),
       h('button', { type: 'button', class: 'nut nhat', style: 'min-height:2.4rem;padding:.3rem .85rem;font-size:.88rem', on: { click: function () {
         if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
         else document.exitFullscreen && document.exitFullscreen();
       } } }, '⛶ Toàn màn hình')
     );
-
     var stage = h('div', { class: 'slide-stage' },
       h('div', 0,
-        h('div', { class: 'slide-q-head' },
-          h('span', { class: 'pill' }, PHAN[q.loai]),
-          h('span', { class: 'pill lv' }, q.mucDo),
-          h('span', { class: 'pill', style: 'background:#f1f5f9;color:var(--phu)' }, q.chuDe)
-        ),
+        h('div', { class: 'slide-q-head' }, h('span', { class: 'pill' }, PHAN[q.loai]), h('span', { class: 'pill lv' }, q.mucDo), h('span', { class: 'pill', style: 'background:#f1f5f9;color:var(--phu)' }, q.chuDe)),
         h('div', { class: 'de', style: 'font-weight:600;color:var(--navy)' }, 'Câu ' + (idx + 1) + '. ' + q.de),
         q.svg && h('div', { style: 'margin:1rem 0' }, svg(q.svg)),
-        body,
-        ansBox
+        body, ansBox
       ),
       h('div', { class: 'slide-nav' },
         h('button', { type: 'button', class: 'nut nhat', disabled: idx === 0, on: { click: function () { idx--; showAns = false; render(); } } }, '← Câu trước'),
@@ -557,11 +533,9 @@ function trinhChieu(b) {
         h('button', { type: 'button', class: 'nut nhat', disabled: idx === ds.length - 1, on: { click: function () { idx++; showAns = false; render(); } } }, 'Câu sau →')
       )
     );
-
-    wrap.replaceChildren(bar, stage, h('p', { class: 'slide-hint' }, 'Phím tắt khi trình chiếu: ← / → để chuyển câu · Phím Space để hiện/ẩn đáp án'));
+    wrap.replaceChildren(bar, stage, h('p', { class: 'slide-hint' }, 'Phím tắt: ← / → chuyển câu · Space hiện/ẩn đáp án'));
     toan(wrap);
   }
-
   clearKey();
   keyHandler = function (e) {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
@@ -574,8 +548,153 @@ function trinhChieu(b) {
   return wrap;
 }
 
+/* === Dashboard Thống kê Giáo viên trực tiếp trên website === */
+function thongKeGV() {
+  document.title = 'Thống kê kết quả | ' + D.tenTrang;
+  var box = h('div', { class: 'khung' });
+  var inpLink = h('input', { id: 'gv-link', type: 'url', placeholder: 'https://script.google.com/macros/s/.../exec', value: apiLink() });
+  var inpPass = h('input', { id: 'gv-pass', type: 'password', placeholder: 'Nhập MAT_KHAU_GV đã đặt trong Apps Script' });
+  var msg = h('div');
+
+  function exportCSV(rows, filename) {
+    var esc = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+    var csv = '\uFEFF' + rows.map(function (r) { return r.map(esc).join(','); }).join('\n');
+    var a = h('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), download: filename });
+    document.body.append(a); a.click(); a.remove();
+  }
+
+  function renderData(res) {
+    var maList = Object.keys(res.de || {});
+    var selDe = maList[0] || '';
+    var selLop = 'Tất cả';
+    var view = h('div');
+
+    function draw() {
+      var info = res.de[selDe];
+      var allForDe = res.baiNop.filter(function (r) { return r.maBai === selDe; });
+      var lops = ['Tất cả'].concat(Array.from(new Set(allForDe.map(function (r) { return r.lop; }))).sort());
+      if (lops.indexOf(selLop) === -1) selLop = 'Tất cả';
+      var rs = selLop === 'Tất cả' ? allForDe : allForDe.filter(function (r) { return r.lop === selLop; });
+      var n = rs.length;
+      var avg = n ? (rs.reduce(function (s, r) { return s + r.diem; }, 0) / n) : 0;
+      var dem = function (a, b) { return rs.filter(function (r) { return r.diem >= a && r.diem < b; }).length; };
+      var datCount = dem(5, 11), totCount = dem(8, 11);
+
+      var filterBar = h('div', { class: 'filters' },
+        h('div', 0, h('label', 0, 'Chọn chuyên đề / đề'),
+          h('select', { on: { change: function (e) { selDe = e.target.value; selLop = 'Tất cả'; draw(); } } },
+            maList.map(function (m) { return h('option', { value: m, selected: m === selDe }, res.de[m].ten); })
+          )
+        ),
+        h('div', 0, h('label', 0, 'Lọc theo lớp'),
+          h('select', { on: { change: function (e) { selLop = e.target.value; draw(); } } },
+            lops.map(function (l) { return h('option', { value: l, selected: l === selLop }, l); })
+          )
+        ),
+        h('button', { type: 'button', class: 'nut nhat', style: 'min-height:2.5rem;padding:.35rem .9rem;font-size:.88rem', on: { click: function () {
+          var rows = [['Thời gian', 'Họ tên', 'Lớp', 'Điểm', 'Số câu đúng', 'Số phút', 'Xếp loại', 'Cần ôn']];
+          rs.forEach(function (r) { rows.push([new Date(r.thoiGian).toLocaleString('vi-VN'), r.ten, r.lop, so(r.diem), r.soDung, so(r.phut), r.xepLoai, r.canOn]); });
+          exportCSV(rows, 'diem-' + selDe + (selLop !== 'Tất cả' ? '-' + selLop : '') + '.csv');
+        } } }, '⬇ Xuất Excel (CSV)')
+      );
+
+      var kpis = h('div', { class: 'stat-kpis' },
+        h('div', { class: 'stat-kpi' }, h('b', 0, n), h('span', 0, 'Tổng bài nộp')),
+        h('div', { class: 'stat-kpi' }, h('b', 0, n ? so(avg) : '—'), h('span', 0, 'Điểm trung bình')),
+        h('div', { class: 'stat-kpi' }, h('b', 0, n ? Math.round(datCount / n * 100) + '%' : '—'), h('span', 0, 'Tỉ lệ Đạt (≥ 5)')),
+        h('div', { class: 'stat-kpi' }, h('b', 0, n ? Math.round(totCount / n * 100) + '%' : '—'), h('span', 0, 'Tỉ lệ Tốt (≥ 8)'))
+      );
+
+      var dist = h('div', { class: 'paper', style: 'margin-bottom:1.25rem' },
+        h('h3', { style: 'margin-bottom:.75rem;color:var(--navy)' }, 'Phân bố xếp loại'),
+        [['Tốt (từ 8)', dem(8, 11)], ['Khá (6,5 đến < 8)', dem(6.5, 8)], ['Đạt (5 đến < 6,5)', dem(5, 6.5)], ['Chưa đạt (< 5)', dem(0, 5)]].map(function (it) {
+          var pct = n ? Math.round(it[1] / n * 100) : 0;
+          return h('div', { class: 'thanh' }, h('span', 0, it[0] + ' — ' + it[1] + ' em'), h('span', 0, pct + '%'), h('i', { style: '--p:' + pct + '%' }));
+        })
+      );
+
+      var qTable = info && h('div', { class: 'paper', style: 'margin-bottom:1.25rem' },
+        h('h3', { style: 'margin-bottom:.75rem;color:var(--navy)' }, 'Tỉ lệ đúng theo từng câu'),
+        h('div', { class: 'cuon' }, h('table', 0,
+          h('thead', 0, h('tr', 0, h('th', 0, 'Câu'), h('th', 0, 'Chủ đề'), h('th', 0, 'Mức độ'), h('th', 0, '% đạt'), h('th', 0, 'Gợi ý'))),
+          h('tbody', 0, info.cauHoi.map(function (q) {
+            var p = n ? Math.round(rs.reduce(function (s, r) { return s + (r.chiTiet[q.id] || 0); }, 0) / n * 100) : 0;
+            return h('tr', 0,
+              h('td', 0, 'Câu ' + q.stt), h('td', 0, q.chuDe), h('td', 0, q.mucDo),
+              h('td', 0, h('b', 0, p + '%')),
+              h('td', 0, n ? (p < 50 ? h('span', { class: 'badge-warn' }, 'Nên dạy lại') : h('span', { class: 'badge-ok' }, 'Ổn')) : '—')
+            );
+          }))
+        ))
+      );
+
+      var sTable = h('div', { class: 'paper' },
+        h('h3', { style: 'margin-bottom:.75rem;color:var(--navy)' }, 'Danh sách bài nộp (' + n + ')'),
+        n ? h('div', { class: 'cuon' }, h('table', 0,
+          h('thead', 0, h('tr', 0, h('th', 0, 'Thời gian'), h('th', 0, 'Họ tên'), h('th', 0, 'Lớp'), h('th', 0, 'Điểm'), h('th', 0, 'Số câu đúng'), h('th', 0, 'Phút'), h('th', 0, 'Xếp loại'))),
+          h('tbody', 0, rs.slice().reverse().map(function (r) {
+            return h('tr', 0,
+              h('td', 0, new Date(r.thoiGian).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })),
+              h('td', 0, h('b', 0, r.ten)), h('td', 0, r.lop), h('td', 0, h('b', 0, so(r.diem))),
+              h('td', 0, r.soDung), h('td', 0, so(r.phut)), h('td', 0, r.xepLoai)
+            );
+          }))
+        )) : h('p', { style: 'color:var(--phu)' }, 'Chưa có bài nộp nào ở bộ lọc này.')
+      );
+
+      view.replaceChildren(filterBar, kpis, dist, qTable, sTable);
+    }
+    draw();
+    box.replaceChildren(
+      h('div', { style: 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem' },
+        h('h2', { style: 'color:var(--navy)' }, 'Bảng thống kê kết quả trực tiếp'),
+        h('button', { type: 'button', class: 'nut nhat', style: 'min-height:2.4rem;padding:.3rem .85rem;font-size:.86rem', on: { click: thongKeGV } }, '↻ Làm mới / Đổi tài khoản')
+      ),
+      view
+    );
+  }
+
+  var form = h('div', { class: 'paper' },
+    h('h2', { style: 'color:var(--navy);margin-bottom:.5rem' }, 'Đăng nhập xem thống kê giáo viên'),
+    h('p', { style: 'color:var(--phu);font-size:.94rem' }, 'Dữ liệu được tải trực tiếp từ Google Sheets của bạn (không lưu mật khẩu trong trang web công khai).'),
+    msg,
+    h('form', { class: 'form', on: { submit: function (e) {
+      e.preventDefault();
+      var lk = inpLink.value.trim(), pw = inpPass.value;
+      if (!lk || !pw) return;
+      if (!D.link) luu('wht:sheet-link', lk);
+      msg.replaceChildren(h('p', { style: 'color:var(--mon);font-weight:600' }, 'Đang tải dữ liệu từ Google Sheets...'));
+      var url = lk + (lk.indexOf('?') >= 0 ? '&' : '?') + 'action=stats&key=' + encodeURIComponent(pw);
+      fetch(url).then(function (r) { return r.json(); }).then(function (r) {
+        if (r.ok) renderData(r);
+        else msg.replaceChildren(h('p', { class: 'bao' }, r.loi || 'Không tải được thống kê.'));
+      }).catch(function () {
+        msg.replaceChildren(h('p', { class: 'bao' }, 'Không kết nối được link /exec. Kiểm tra lại quyền truy cập "Bất kỳ ai" khi triển khai Apps Script.'));
+      });
+    } } },
+      h('div', 0, h('label', { for: 'gv-link' }, 'URL ứng dụng web (/exec)'), inpLink),
+      h('div', 0, h('label', { for: 'gv-pass' }, 'Mật khẩu giáo viên (MAT_KHAU_GV)'), inpPass),
+      h('button', { class: 'nut' }, 'Xem thống kê ngay')
+    )
+  );
+  box.append(form);
+
+  hien(
+    h('div', { class: 'dau', style: 'background:linear-gradient(135deg,#0f2347 0%,#0f766e 100%);padding-bottom:1.5rem' },
+      h('div', { class: 'khung' },
+        h('a', { class: 'back', href: '#/' }, '← Quay về trang chính'),
+        h('h1', 0, 'Thống kê kết quả học sinh'),
+        h('div', { class: 'sub' }, 'Tổng hợp điểm trung bình, phân bố xếp loại, câu sai nhiều và xuất CSV')
+      )
+    ),
+    box
+  );
+}
+
 function dinhTuyen() {
-  var p = location.hash.replace(/^#\//, '').split('/'), b = D.bai.filter(function (x) { return x.ma === p[0]; })[0];
+  var p = location.hash.replace(/^#\//, '').split('/');
+  if (p[0] === 'thong-ke') return thongKeGV();
+  var b = D.bai.filter(function (x) { return x.ma === p[0]; })[0];
   scrollTo(0, 0);
   if (!b) return trangChu();
   document.title = b.ten + ' | ' + D.tenTrang;
@@ -587,34 +706,13 @@ function dinhTuyen() {
   ].filter(Boolean);
   var t = tab.some(function (x) { return x[0] === p[1]; }) ? p[1] : tab[0][0];
   clearInterval(hen); clearKey();
-
-  var than = null;
-  if (t === 'hoc') {
-    var ltCount = b.luyenTap ? b.luyenTap.length : 0;
-    var ktCount = b.kiemTra && b.kiemTra.cauHoi ? b.kiemTra.cauHoi.length : 0;
-    than = h('div', { class: 'paper bai' },
-      h('section', 0,
-        h('h2', 0, 'Cấu trúc chuyên đề'),
-        h('table', 0,
-          h('thead', 0, h('tr', 0, h('th', 0, 'Phần'), h('th', 0, 'Số câu'), h('th', 0, 'Ghi chú'))),
-          h('tbody', 0,
-            h('tr', 0, h('td', 0, 'Luyện tập'), h('td', 0, ltCount + ' câu'), h('td', 0, 'Giải thích ngay sau mỗi câu')),
-            b.kiemTra && h('tr', 0, h('td', 0, 'Kiểm tra tính giờ'), h('td', 0, ktCount + ' câu'), h('td', 0, b.kiemTra.phut + ' phút · Tự trộn câu & phương án'))
-          )
-        )
-      ),
-      b.muc.map(function (m) { return h('section', 0, h('h2', 0, m.tieuDe), (m.khoi || []).map(khoi)); })
-    );
-  }
-
+  var than = t === 'hoc' ? h('div', { class: 'paper bai' }, b.muc.map(function (m) { return h('section', 0, h('h2', 0, m.tieuDe), (m.khoi || []).map(khoi)); })) : null;
   hien(
     h('div', { class: 'dau' }, h('div', { class: 'khung' },
       h('a', { class: 'back', href: '#/' }, '← Quay về trang chính'),
       h('h1', 0, b.ten),
-      h('div', { class: 'sub' }, b.mon + ' ' + b.lop + ' · ' + (b.ky || 'Ôn tập') + ' · ' + countBai(b) + ' câu hỏi'),
-      h('nav', { class: 'tab', 'aria-label': 'Chế độ học' }, tab.map(function (x) {
-        return h('a', { href: '#/' + b.ma + '/' + x[0], 'aria-current': x[0] === t && 'page' }, x[1]);
-      }))
+      h('div', { class: 'sub' }, b.mon + ' ' + b.lop + ' · ' + (b.ky || 'Ôn tập') + ' · Kiểm tra lấy điểm'),
+      h('nav', { class: 'tab', 'aria-label': 'Chế độ học' }, tab.map(function (x) { return h('a', { href: '#/' + b.ma + '/' + x[0], 'aria-current': x[0] === t && 'page' }, x[1]); }))
     )),
     h('div', { class: 'khung', id: 'than' }, than)
   );
